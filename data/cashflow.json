@@ -1,9 +1,9 @@
 {
   "company": "주식회사 투핸즈",
   "source": "농협 통장 · 현대카드",
-  "asOf": "2026-11-29",
+  "asOf": "2026-11-30",
   "currency": "KRW",
-  "cashNow": 29172844,
+  "cashNow": 29206082,
   "deposits": [
     {
       "principal": 50000000,
@@ -256,7 +256,7 @@
           "amount": 22000
         }
       ],
-      "endCash": 29172844
+      "endCash": 29206082
     }
   ],
   "balances": {
@@ -270,7 +270,7 @@
     "2026-08": 40997862,
     "2026-09": 33571393,
     "2026-10": 26965137,
-    "2026-11": 29172844
+    "2026-11": 29206082
   },
   "cardMix": [
     {
@@ -339,7 +339,7 @@
   "cardMixNote": "11월 25일 결제 예정 6,534,400원, 12월 25일 결제 예정 1,457,638원입니다. 11월 17일에 450,600원을 선결제해서 통장에서 이미 나갔습니다.",
   "cardAsOf": "2026-11-24",
   "cardFallback": true,
-  "updatedAt": "2026-11-29T07:15:51+09:00",
+  "updatedAt": "2026-11-30T07:22:25+09:00",
   "assumptions": [
     "통장 잔액과 통장 입출금은 농협 법인통장(****6481) 빠른조회입니다. 자비스의 통장 숫자는 쓰지 않습니다.",
     "카드 사용액은 자비스 카드 내역입니다. 자비스를 읽지 못하면 마지막으로 저장한 카드 금액을 유지합니다.",
@@ -356,13 +356,13 @@
     "적요에 정기예금이 들어 있는 출금은 지출이 아닙니다. 원금과 세후 이자는 만기에 통장으로 돌아오는 것으로 보고, 세전 이자에서 법인세 원천징수 14%와 지방소득세 1.4%(합계 15.4%)를 뗍니다. 금리는 data/deposits.json에 둡니다.",
     "이번 계산은 자비스를 읽지 못해, 카드 사용액과 카드 구성을 마지막으로 저장한 금액으로 유지합니다."
   ],
-  "baseExpense": 4397291,
+  "baseExpense": 4664229,
   "currentMonthCard": 7992038,
-  "monthComplete": false,
+  "monthComplete": true,
   "depletion": {
     "year": 2029,
-    "month": 10,
-    "day": 8
+    "month": 9,
+    "day": 12
   },
   "plans": [
     {
@@ -413,7 +413,7 @@
       "note": "가족여행"
     }
   ],
-  "totalFunds": 79172844,
+  "totalFunds": 79206082,
   "rows": [
     {
       "year": 2026,
@@ -631,13 +631,13 @@
     {
       "year": 2026,
       "month": 11,
-      "status": "예정",
+      "status": "실제",
       "sales": 56000000,
-      "purchase": 4500000,
+      "purchase": 0,
       "card": 7992038,
       "bankIn": 61600000,
-      "bankOut": 14342293,
-      "endCash": 24222844,
+      "bankOut": 9392293,
+      "endCash": 29206082,
       "income": [
         {
           "name": "(주)더린킨",
@@ -660,11 +660,6 @@
           "name": "NH기업카드",
           "amount": 22000,
           "note": "통장 출금"
-        },
-        {
-          "name": "침대구입",
-          "amount": 4950000,
-          "note": "30일 · 공급가 4,500,000원 · 부가세 450,000원"
         }
       ]
     },
@@ -674,10 +669,10 @@
       "status": "예정",
       "sales": 0,
       "purchase": 1800000,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
       "bankOut": 9972038,
-      "endCash": 14250806,
+      "endCash": 19234044,
       "income": [],
       "expense": [
         {
@@ -698,10 +693,10 @@
       "status": "예정",
       "sales": 27000000,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 29700000,
-      "bankOut": 9997291,
-      "endCash": 33953515,
+      "bankOut": 10264229,
+      "endCash": 38669815,
       "income": [
         {
           "name": "NRV",
@@ -712,7 +707,7 @@
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         },
         {
@@ -728,15 +723,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 29556224,
+      "bankOut": 4664229,
+      "endCash": 34005586,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -747,15 +742,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 25158933,
+      "bankOut": 4664229,
+      "endCash": 29341357,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -766,10 +761,10 @@
       "status": "예정",
       "sales": 42000000,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 46200000,
-      "bankOut": 7097291,
-      "endCash": 64261642,
+      "bankOut": 7364229,
+      "endCash": 68177128,
       "income": [
         {
           "name": "AX 잔금",
@@ -780,7 +775,7 @@
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         },
         {
@@ -796,15 +791,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 59864351,
+      "bankOut": 4664229,
+      "endCash": 63512899,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -815,15 +810,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 55467060,
+      "bankOut": 4664229,
+      "endCash": 58848670,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -834,15 +829,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 8597291,
-      "endCash": 46869769,
+      "bankOut": 8864229,
+      "endCash": 49984441,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         },
         {
@@ -858,15 +853,15 @@
       "status": "예정",
       "sales": 0,
       "purchase": 10000000,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 15397291,
-      "endCash": 31472478,
+      "bankOut": 15664229,
+      "endCash": 34320212,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         },
         {
@@ -882,15 +877,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 27075187,
+      "bankOut": 4664229,
+      "endCash": 29655983,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -901,10 +896,10 @@
       "status": "예정",
       "sales": 50000000,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 55000000,
-      "bankOut": 4397291,
-      "endCash": 77677896,
+      "bankOut": 4664229,
+      "endCash": 79991754,
       "income": [
         {
           "name": "MES",
@@ -915,7 +910,7 @@
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -926,10 +921,10 @@
       "status": "예정",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 51535490,
-      "bankOut": 4397291,
-      "endCash": 124816095,
+      "bankOut": 4664229,
+      "endCash": 126863015,
       "income": [
         {
           "name": "정기예금",
@@ -945,7 +940,7 @@
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -956,15 +951,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 120418804,
+      "bankOut": 4664229,
+      "endCash": 122198786,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -975,15 +970,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 9397291,
-      "endCash": 111021513,
+      "bankOut": 9664229,
+      "endCash": 112534557,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         },
         {
@@ -999,15 +994,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 106624222,
+      "bankOut": 4664229,
+      "endCash": 107870328,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1018,15 +1013,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 102226931,
+      "bankOut": 4664229,
+      "endCash": 103206099,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1037,15 +1032,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 97829640,
+      "bankOut": 4664229,
+      "endCash": 98541870,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1056,15 +1051,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 93432349,
+      "bankOut": 4664229,
+      "endCash": 93877641,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1075,15 +1070,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 89035058,
+      "bankOut": 4664229,
+      "endCash": 89213412,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1094,15 +1089,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 84637767,
+      "bankOut": 4664229,
+      "endCash": 84549183,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1113,15 +1108,15 @@
       "status": "예정",
       "sales": 0,
       "purchase": 10000000,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 15397291,
-      "endCash": 69240476,
+      "bankOut": 15664229,
+      "endCash": 68884954,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         },
         {
@@ -1137,15 +1132,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 64843185,
+      "bankOut": 4664229,
+      "endCash": 64220725,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1156,15 +1151,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 60445894,
+      "bankOut": 4664229,
+      "endCash": 59556496,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1175,15 +1170,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 56048603,
+      "bankOut": 4664229,
+      "endCash": 54892267,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1194,15 +1189,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 51651312,
+      "bankOut": 4664229,
+      "endCash": 50228038,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1213,15 +1208,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 47254021,
+      "bankOut": 4664229,
+      "endCash": 45563809,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1232,15 +1227,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 42856730,
+      "bankOut": 4664229,
+      "endCash": 40899580,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1251,15 +1246,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 38459439,
+      "bankOut": 4664229,
+      "endCash": 36235351,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1270,15 +1265,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 34062148,
+      "bankOut": 4664229,
+      "endCash": 31571122,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1289,15 +1284,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 29664857,
+      "bankOut": 4664229,
+      "endCash": 26906893,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1308,15 +1303,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 25267566,
+      "bankOut": 4664229,
+      "endCash": 22242664,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1327,15 +1322,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 20870275,
+      "bankOut": 4664229,
+      "endCash": 17578435,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1346,15 +1341,15 @@
       "status": "예정",
       "sales": 0,
       "purchase": 10000000,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 15397291,
-      "endCash": 5472984,
+      "bankOut": 15664229,
+      "endCash": 1914206,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         },
         {
@@ -1370,15 +1365,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": 1075693,
+      "bankOut": 4664229,
+      "endCash": -2750023,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1389,15 +1384,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": -3321598,
+      "bankOut": 4664229,
+      "endCash": -7414252,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1408,15 +1403,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": -7718889,
+      "bankOut": 4664229,
+      "endCash": -12078481,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
@@ -1427,15 +1422,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 4397291,
+      "card": 4664229,
       "bankIn": 0,
-      "bankOut": 4397291,
-      "endCash": -12116180,
+      "bankOut": 4664229,
+      "endCash": -16742710,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 4397291,
+          "amount": 4664229,
           "note": "예상"
         }
       ]
