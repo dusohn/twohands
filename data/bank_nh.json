@@ -1,48 +1,7 @@
 {
   "account": "****6481",
-  "queriedAt": "2026-11-30T06:37:28+09:00",
+  "queriedAt": "2026-12-01T06:40:28+09:00",
   "balance": 29206082,
   "available": 29206082,
-  "transactions": [
-    {
-      "datetime": "2026-11-26T09:19:00+09:00",
-      "deposit": 0,
-      "withdrawal": 50000000,
-      "balanceAfter": 29172844,
-      "description": "정기예금",
-      "memo": "정기예금 가입 (1년, 만기 2027-11-25)"
-    },
-    {
-      "datetime": "2026-11-25T19:31:11+09:00",
-      "deposit": 0,
-      "withdrawal": 8919693,
-      "balanceAfter": 79172844,
-      "description": "카드대금",
-      "memo": "현대카드대금"
-    },
-    {
-      "datetime": "2026-11-25T17:14:12+09:00",
-      "deposit": 0,
-      "withdrawal": 22000,
-      "balanceAfter": 88092537,
-      "description": "NH카드대금",
-      "memo": "NH기업카드"
-    },
-    {
-      "datetime": "2026-11-18T20:03:16+09:00",
-      "deposit": 61600000,
-      "withdrawal": 0,
-      "balanceAfter": 88114537,
-      "description": "E-하나은행",
-      "memo": "(주)더린킨"
-    },
-    {
-      "datetime": "2026-11-17T08:42:30+09:00",
-      "deposit": 0,
-      "withdrawal": 450600,
-      "balanceAfter": 26514537,
-      "description": "실시간이체",
-      "memo": "현대카드"
-    }
-  ]
+  "transactions": []
 }
