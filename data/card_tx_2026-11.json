@@ -1,0 +1,422 @@
+{
+  "source": "현대카드 매출내역 (11월 이용분, 사용자가 보낸 파일)",
+  "card": "****4200",
+  "coverage": {
+    "from": "2026-11-01",
+    "to": "2026-11-30"
+  },
+  "note": "금액은 이용금액(원)입니다. 취소·환불은 음수입니다. 해외이용수수료는 overseasFee에 따로 적고 이용금액에 더하지 않습니다.",
+  "transactions": [
+    {
+      "date": "2026-11-02",
+      "time": "13:32:58",
+      "merchant": "한국정보통신 - 쿠팡",
+      "amount": 20700,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-11-25"
+    },
+    {
+      "date": "2026-11-02",
+      "time": "15:45:29",
+      "merchant": "대한항공_온라인",
+      "amount": 6091600,
+      "category": "항공사",
+      "status": "정상",
+      "billDate": "2026-11-25"
+    },
+    {
+      "date": "2026-11-03",
+      "time": "15:14:25",
+      "merchant": "대한항공_온라인",
+      "amount": 200000,
+      "category": "항공사",
+      "status": "정상",
+      "billDate": "2026-11-25"
+    },
+    {
+      "date": "2026-11-05",
+      "time": "11:16:27",
+      "merchant": "KCP - Apple",
+      "amount": 11100,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-11-25"
+    },
+    {
+      "date": "2026-11-06",
+      "time": "19:07:51",
+      "merchant": "KCP - 주식회사 우아한형제들",
+      "amount": 34400,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-06",
+      "time": "19:55:39",
+      "merchant": "GS25송도현대점",
+      "amount": 16800,
+      "category": "편의점",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-07",
+      "time": "15:43:25",
+      "merchant": "나이스 - (주)우아한형제들",
+      "amount": 19500,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-07",
+      "time": "16:12:57",
+      "merchant": "GS25송도현대점",
+      "amount": 18500,
+      "category": "편의점",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-07",
+      "time": "20:13:13",
+      "merchant": "GS25송도현대점",
+      "amount": 20700,
+      "category": "편의점",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-08",
+      "time": "09:59:17",
+      "merchant": "한국정보통신 - 쿠팡",
+      "amount": 17960,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-08",
+      "time": "10:31:54",
+      "merchant": "해월커피송도점",
+      "amount": 41000,
+      "category": "커피숍",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-08",
+      "time": "13:34:43",
+      "merchant": "한샘푸드마켓",
+      "amount": 15800,
+      "category": "슈퍼마켓",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-08",
+      "time": "13:38:45",
+      "merchant": "오케이목장",
+      "amount": 161200,
+      "category": "정육점",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-09",
+      "time": "10:17:48",
+      "merchant": "나이스 - 무신사페이먼츠",
+      "amount": 104120,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "10:14:52",
+      "merchant": "한국정보통신 - (주)학산",
+      "amount": 26600,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "15:00:19",
+      "merchant": "KCP - Apple",
+      "amount": 20900,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "21:27:16",
+      "merchant": "한샘푸드마켓",
+      "amount": 43800,
+      "category": "슈퍼마켓",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-11",
+      "time": "21:27:27",
+      "merchant": "빅토리월드",
+      "amount": 5900,
+      "category": "기타식품",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-12",
+      "time": "20:02:11",
+      "merchant": "더바른곱한우곱창부평시장역본점",
+      "amount": 69000,
+      "category": "일반한식",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-13",
+      "time": "17:31:53",
+      "merchant": "KCP - 주식회사 우아한형제들",
+      "amount": 36500,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-14",
+      "time": "08:39:11",
+      "merchant": "#SKT 11월-**11-1694",
+      "amount": 124970,
+      "category": "전화요금/통신비",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-14",
+      "time": "11:42:03",
+      "merchant": "KCP - 쿠팡페이 주식회사",
+      "amount": 50000,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-14",
+      "time": "18:30:35",
+      "merchant": "칭칭차이나",
+      "amount": 63000,
+      "category": "중국식",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-14",
+      "time": "18:36:15",
+      "merchant": "루드",
+      "amount": 20000,
+      "category": "제과점",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-14",
+      "time": "18:37:10",
+      "merchant": "루드",
+      "amount": 900,
+      "category": "제과점",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-15",
+      "time": "",
+      "merchant": "CURSOR, AI POWERED IDE",
+      "amount": 31966,
+      "category": "컴퓨터소프트웨어매장",
+      "status": "정상",
+      "billDate": "2026-12-25",
+      "local": {
+        "amount": 31120.0,
+        "currency": "KRW"
+      },
+      "overseasFee": 56
+    },
+    {
+      "date": "2026-11-15",
+      "time": "18:04:05",
+      "merchant": "임시정부",
+      "amount": 114000,
+      "category": "일반한식",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-16",
+      "time": "21:57:04",
+      "merchant": "KCP - 쿠팡페이 주식회사",
+      "amount": 15610,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-17",
+      "time": "",
+      "merchant": "ANTHROPIC* CLAUDE SUB",
+      "amount": 29996,
+      "category": "컴퓨터소프트웨어매장",
+      "status": "정상",
+      "billDate": "2026-12-25",
+      "local": {
+        "amount": 22.0,
+        "currency": "USD"
+      },
+      "overseasFee": 53
+    },
+    {
+      "date": "2026-11-17",
+      "time": "12:42:03",
+      "merchant": "오토김밥인천송도점",
+      "amount": 6000,
+      "category": "일반한식",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-17",
+      "time": "15:48:33",
+      "merchant": "보나비아티제",
+      "amount": 11000,
+      "category": "커피숍",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-20",
+      "time": "",
+      "merchant": "X CORP. PAID FEATURES",
+      "amount": 1356,
+      "category": "디지털 어플 (게임제외)",
+      "status": "정상",
+      "billDate": "2026-12-25",
+      "local": {
+        "amount": 1318.0,
+        "currency": "KRW"
+      },
+      "overseasFee": 2
+    },
+    {
+      "date": "2026-11-20",
+      "time": "21:43:13",
+      "merchant": "한샘푸드마켓",
+      "amount": 94890,
+      "category": "슈퍼마켓",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-20",
+      "time": "21:43:25",
+      "merchant": "빅토리월드",
+      "amount": 13900,
+      "category": "기타식품",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-21",
+      "time": "14:14:35",
+      "merchant": "오케이목장",
+      "amount": 164800,
+      "category": "정육점",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-21",
+      "time": "14:37:04",
+      "merchant": "현대아울렛송도점",
+      "amount": 12000,
+      "category": "백화점",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-21",
+      "time": "23:21:02",
+      "merchant": "나이스 - 쿠팡",
+      "amount": 50570,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-23",
+      "time": "00:12:20",
+      "merchant": "한국정보통신 - (주)학산",
+      "amount": 45600,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-26",
+      "time": "15:56:21",
+      "merchant": "카페그라시아",
+      "amount": 10300,
+      "category": "커피숍",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-27",
+      "time": "13:03:20",
+      "merchant": "코스트코코리아",
+      "amount": 152600,
+      "category": "대형할인매장",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-27",
+      "time": "21:15:34",
+      "merchant": "GS25송도현대점",
+      "amount": 26600,
+      "category": "편의점",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-28",
+      "time": "09:18:06",
+      "merchant": "(주)이니시스 - (주)스타벅스커피코리아",
+      "amount": 50000,
+      "category": "PG_상품권",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-28",
+      "time": "14:42:35",
+      "merchant": "KCP - 쿠팡페이 주식회사",
+      "amount": 4000,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-11-28",
+      "time": "23:32:04",
+      "merchant": "나이스 - 쿠팡",
+      "amount": 192930,
+      "category": "PG쇼핑몰",
+      "status": "정상",
+      "billDate": "2026-12-25"
+    }
+  ]
+}

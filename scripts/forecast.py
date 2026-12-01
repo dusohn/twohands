@@ -204,8 +204,8 @@ def build_forecast(
     # average of the last three finished cycles.
     base = _average_recent_cycles(by_month, known, as_of)
     current_bill, current_source = _current_bill(by_month, known, as_of, base)
-    next_key = _add_month(as_of.year, as_of.month, 1)
-    next_bill = _open_cycle_estimate(known.get(next_key), base)
+    # Every bill after this month's is the three-month average.
+    next_bill = base
     cycles = _cycle_summary(by_month, known, as_of, base, current_bill, current_source, next_bill)
 
     booked = _booked_plans(plans, by_month, as_of, month_complete)
@@ -358,16 +358,17 @@ def _average_recent_cycles(
     known: dict[tuple[int, int], CardCycle],
     as_of: date,
 ) -> int:
-    """Half-up average of up to three finished billing cycles.
+    """Half-up average of the three bills before this month's bill.
 
-    The newest finished cycle is the one before the cycle as_of falls in. A
-    finished cycle whose amount is not known yet is skipped.
+    Owner's rule: months after the current month use the average of the three
+    months before it, the current month excluded. For a December as_of that is
+    the September, October and November bills. A bill whose amount is unknown
+    is skipped.
     """
-    open_year, open_month = open_bill_month(as_of)
     amounts: list[int] = []
-    cursor = _add_month(open_year, open_month, -1)
-    for _ in range(4):
-        if len(amounts) == 3 or cursor not in by_month:
+    cursor = _add_month(as_of.year, as_of.month, -1)
+    for _ in range(3):
+        if cursor not in by_month:
             break
         settled = _cycle_actual(cursor, by_month, known, as_of)
         if settled is not None:
@@ -376,15 +377,6 @@ def _average_recent_cycles(
     if not amounts:
         return 0
     return half_up(Decimal(sum(amounts)) / Decimal(len(amounts)))
-
-
-def _open_cycle_estimate(item: CardCycle | None, base: int) -> int:
-    """An unfinished cycle is the larger of the average and the usage so far."""
-    if item is None:
-        return base
-    if item.complete:
-        return item.amount
-    return max(base, item.amount)
 
 
 def _current_bill(
@@ -398,10 +390,11 @@ def _current_bill(
     if settled is not None:
         return settled
     item = known.get(key)
-    amount = _open_cycle_estimate(item, base)
-    if item is not None and not item.complete and item.amount >= base:
-        return amount, "사용액"
-    return amount, "예상"
+    if item is not None:
+        # Owner's rule: this month's bill is the card usage actually recorded
+        # for its cycle, not max(average, usage).
+        return item.amount, "실제 사용액"
+    return base, "예상"
 
 
 def _cycle_summary(
@@ -425,7 +418,23 @@ def _cycle_summary(
             "from": start.isoformat(),
             "to": end.isoformat(),
         }
-        if step < 0 or (step == 0 and current_source not in ("예상", "사용액")):
+        if step == 0 and current_source == "실제 사용액" and item is not None:
+            _, cycle_end = cycle_range(*key)
+            covered = item.as_of.isoformat() if item.as_of else ""
+            whole = item.complete or (item.as_of is not None and item.as_of >= cycle_end)
+            entry.update(
+                {
+                    "amount": item.amount,
+                    "status": "실제" if whole else "실제(진행)",
+                    "source": item.source or "카드 사용내역",
+                    "usedSoFar": item.amount,
+                    "usedAsOf": covered,
+                    "usedSource": item.source,
+                }
+            )
+            out.append(entry)
+            continue
+        if step < 0 or (step == 0 and current_source not in ("예상", "실제 사용액")):
             settled = _cycle_actual(key, by_month, known, as_of)
             if settled is None:
                 continue
@@ -433,8 +442,8 @@ def _cycle_summary(
             entry.update({"amount": settled[0], "status": status, "source": settled[1]})
         else:
             amount = current_bill if step == 0 else next_bill
-            entry.update({"amount": amount, "status": "예상", "source": "최근 3개 결제주기 평균과 사용액 중 큰 금액"})
-            if item is not None:
+            entry.update({"amount": amount, "status": "예상", "source": "당월 제외 최근 3개월 결제분 평균"})
+            if item is not None and step == 0:
                 entry["usedSoFar"] = item.amount
                 entry["usedAsOf"] = item.as_of.isoformat() if item.as_of else ""
                 entry["usedSource"] = item.source

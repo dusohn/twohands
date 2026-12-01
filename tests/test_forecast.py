@@ -111,7 +111,7 @@ class ForecastTest(unittest.TestCase):
         self.assertEqual(open_bill_month(date(2026, 12, 5)), (2026, 12))
         self.assertEqual(open_bill_month(date(2026, 12, 6)), (2027, 1))
 
-    def test_december_bill_is_the_november_6_to_december_5_cycle_not_november_usage(self):
+    def test_december_bill_is_the_actual_november_7_to_december_5_usage(self):
         actuals = [
             month(2026, 8, card=7_191_225, bank_out=5_628_584, card_paid=5_628_584),
             month(2026, 9, card=2_949_981, bank_out=7_456_887, card_paid=7_456_887),
@@ -121,19 +121,24 @@ class ForecastTest(unittest.TestCase):
         ]
         so_far = CardCycle(2026, 12, 1_457_638, date(2026, 11, 24), False, "현대카드 매출내역")
         forecast = build_forecast(actuals, date(2026, 12, 1), 29_206_082, [], card_cycles=[so_far])
-        # Average of the Sep, Oct, Nov bills, not the Sep–Nov calendar usage.
+        # Later months: average of the Sep, Oct, Nov bills (December excluded).
         self.assertEqual(forecast["baseExpense"], 6_645_774)
-        self.assertEqual(forecast["currentMonthCard"], 6_645_774)
+        # December itself is the usage actually recorded, not max(average, usage).
+        self.assertEqual(forecast["currentMonthCard"], 1_457_638)
+        self.assertEqual(forecast["nextMonthCard"], 6_645_774)
         by = {(row["year"], row["month"]): row for row in forecast["rows"]}
         self.assertNotEqual(by[(2026, 12)]["card"], 7_992_038)
-        self.assertEqual(by[(2026, 12)]["bankOut"], 6_645_774)
-        self.assertEqual(by[(2026, 12)]["expense"][0]["note"], "11/07~12/05 사용분 · 예상")
+        self.assertEqual(by[(2026, 12)]["bankOut"], 1_457_638)
+        self.assertEqual(by[(2026, 12)]["expense"][0]["note"], "11/07~12/05 사용분 · 실제 사용액")
+        self.assertEqual(by[(2027, 1)]["bankOut"], 6_645_774)
         self.assertEqual(by[(2026, 11)]["card"], 9_392_293)
         cycles = {item["billMonth"]: item for item in forecast["cardCycles"]}
         self.assertEqual(cycles["2026-12"]["usedSoFar"], 1_457_638)
+        self.assertEqual(cycles["2026-12"]["status"], "실제(진행)")
+        self.assertEqual(cycles["2027-01"]["status"], "예상")
         self.assertEqual(cycles["2026-11"]["amount"], 9_392_293)
 
-        # Usage above the average is the bill.
+        # Usage above the average is the bill too.
         big = CardCycle(2026, 12, 8_000_000, date(2026, 12, 3), False, "자비스")
         heavy = build_forecast(actuals, date(2026, 12, 3), 29_206_082, [], card_cycles=[big])
         self.assertEqual(heavy["currentMonthCard"], 8_000_000)
@@ -144,8 +149,8 @@ class ForecastTest(unittest.TestCase):
         self.assertEqual(closed["currentMonthCard"], 2_100_000)
         december = next(row for row in closed["rows"] if (row["year"], row["month"]) == (2026, 12))
         self.assertEqual(december["bankOut"], 2_100_000)
-        # The finished December cycle now counts in the average (Oct, Nov, Dec).
-        self.assertEqual(closed["baseExpense"], 4_860_145)
+        # The current month stays out of the average (Sep, Oct, Nov).
+        self.assertEqual(closed["baseExpense"], 6_645_774)
 
         # After the 25th the bill paid from the bank is the bill; nothing more is added.
         paid = [*actuals[:-1], month(2026, 12, bank_out=2_000_000, card_paid=2_000_000, card_bill_paid=2_000_000)]
@@ -196,7 +201,9 @@ class ForecastTest(unittest.TestCase):
         below = build_forecast(
             actuals, date(2026, 11, 2), 26_965_137, [], card_cycles=[CardCycle(2026, 11, 100_000)]
         )
-        self.assertEqual(below["currentMonthCard"], 3_713_735)
+        # Recorded usage is the bill even below the average.
+        self.assertEqual(below["currentMonthCard"], 100_000)
+        self.assertEqual(below["nextMonthCard"], 3_713_735)
 
     def test_booked_sale_is_not_added_twice(self):
         actuals = [month(2026, 11, sales=56_000_000, card=3_000_000, bank_in=61_600_000)]
@@ -214,7 +221,7 @@ class ForecastTest(unittest.TestCase):
 
     def test_closed_october_keeps_the_bank_balance(self):
         actuals = [
-            month(2026, 9, card=2_949_981),
+            month(2026, 9, card=2_949_981, card_paid=2_949_981),
             month(
                 2026,
                 10,
@@ -268,8 +275,8 @@ class ForecastTest(unittest.TestCase):
         )
         self.assertEqual(closed["bankOut"], 6_635_391)
         november = next(row for row in forecast["rows"] if row["month"] == 11)
-        # The November bill is the Oct cycle average: only the October bill paid from the bank is known.
-        self.assertEqual(november["bankOut"], 3_088_141 + 4_950_000)
+        # As of 10/31 the November bill is the average of the bills before October (only Sep is known).
+        self.assertEqual(november["bankOut"], 2_949_981 + 4_950_000)
         self.assertEqual(november["endCash"], 26_965_137 - november["bankOut"] + 61_600_000)
 
     def test_output_vat_is_paid_in_january_april_july_october(self):
@@ -403,7 +410,7 @@ class ForecastTest(unittest.TestCase):
 
     def test_time_deposit_principal_returns_in_the_maturity_month(self):
         actuals = [
-            month(2026, 10, card=3_000_000),
+            month(2026, 10, card=3_000_000, card_paid=3_000_000),
             month(2026, 11, card=3_000_000, bank_out=200_000, card_paid=200_000, card_bill_paid=200_000),
         ]
         forecast = build_forecast(
@@ -415,8 +422,8 @@ class ForecastTest(unittest.TestCase):
                 TimeDeposit(50_000_000, date(2026, 11, 26), date(2027, 11, 25), "정기예금"),
             ],
         )
-        # Only the November bill paid from the bank (200,000) is a finished cycle here.
-        self.assertEqual(forecast["baseExpense"], 200_000)
+        # The October bill is the only month before November with a known bill.
+        self.assertEqual(forecast["baseExpense"], 3_000_000)
         november = next(row for row in forecast["rows"] if row["year"] == 2026 and row["month"] == 11)
         self.assertNotIn(50_000_000, [line["amount"] for line in november["expense"]])
         matured = next(row for row in forecast["rows"] if row["year"] == 2027 and row["month"] == 11)
@@ -428,7 +435,7 @@ class ForecastTest(unittest.TestCase):
     def test_time_deposit_interest_uses_one_year_simple_rate_and_15_4_percent_tax(self):
         self.assertEqual(time_deposit_interest(50_000_000, Decimal("3.63")), (1_815_000, 279_510, 1_535_490))
         actuals = [
-            month(2026, 10, card=3_000_000),
+            month(2026, 10, card=3_000_000, card_paid=3_000_000),
             month(2026, 11, card=3_000_000, bank_out=200_000, card_paid=200_000, card_bill_paid=200_000),
         ]
         gross, tax, net = time_deposit_interest(50_000_000, Decimal("3.63"))

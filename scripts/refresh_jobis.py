@@ -29,6 +29,7 @@ from forecast import (
     TimeDeposit,
     apply_actual_balances,
     CARD_PAY_DAY,
+    billing_month,
     build_forecast,
     cycle_range,
     time_deposit_interest,
@@ -40,6 +41,7 @@ PLANS_PATH = ROOT / "data" / "plans.json"
 VAT_SETTLED_PATH = ROOT / "data" / "vat_settled.json"
 DEPOSITS_PATH = ROOT / "data" / "deposits.json"
 CARD_CYCLES_PATH = ROOT / "data" / "card_cycles.json"
+CARD_TX_GLOB = "card_tx_*.json"
 BANK_PATH = ROOT / "data" / "bank_nh.json"
 OUTPUT_PATH = ROOT / "data" / "cashflow.json"
 KST = ZoneInfo("Asia/Seoul")
@@ -52,8 +54,8 @@ ASSUMPTIONS = [
     "카드 사용액은 자비스 카드 내역입니다. 자비스를 읽지 못하면 마지막으로 저장한 카드 금액을 유지합니다.",
     "카드 대금은 결제 기준입니다. 당월 25일 통장에서 나가는 카드대금은 전월 7일부터 당월 5일까지의 사용분입니다. 매월 6일 사용분은 어느 결제주기에도 넣지 않습니다(정한 규칙).",
     "끝난 결제주기의 금액은 그 달 통장에서 실제로 나간 카드대금입니다. 일별 사용 자료가 없는 달만 전월 사용액으로 대신합니다.",
-    "예상 카드 금액은 끝난 최근 3개 결제주기 카드대금의 평균입니다.",
-    "아직 끝나지 않은 결제주기는 그 평균과 지금까지 쓴 금액 중 큰 금액으로 보고, 그 주기가 끝나는 달 25일에 출금됩니다. 지금까지 쓴 금액은 data/card_cycles.json 또는 자비스 카드 승인일 기준입니다.",
+    "당월 25일 카드대금은 그 결제주기의 실제 사용액입니다. 카드 사용내역 파일(data/card_tx_*.json), data/card_cycles.json, 자비스 승인 내역 중 가장 최근 것을 쓰고, 파일이 끝난 뒤부터 주기 마지막 날까지는 아직 들어 있지 않습니다. 사용액 자료가 없으면 아래 평균을 씁니다.",
+    "당월 이후 달의 카드대금 예상은 당월을 제외한 최근 3개월 결제분(12월 기준 9·10·11월 25일 결제분)의 평균입니다.",
     "예정 매출의 통장 입금은 공급가액에 부가세 10%를 더한 금액입니다.",
     "예정 지출의 통장 출금은 공급가액에 부가세 10%를 더한 금액입니다.",
     "예정 매출과 예정 지출은 화면에서 저장하면 data/plans.json에 기록됩니다.",
@@ -149,6 +151,7 @@ def forecast_document(
     plans_doc: dict,
     deposits_doc: list | dict | None = None,
     card_cycles_doc: list | dict | None = None,
+    card_tx_docs: list[dict] | None = None,
 ) -> dict:
     """Rebuild forecast rows from cashflow actuals and a plans document.
 
@@ -174,6 +177,7 @@ def forecast_document(
     cycle_usage = _merge_cycle_usage(
         _configured_card_cycles(card_cycles_doc),
         cash.get("cardCycleUsage") or [],
+        _card_tx_cycle_usage(card_tx_docs),
         as_of=as_of,
     )
     forecast = build_forecast(
@@ -324,6 +328,7 @@ def assemble_cashflow(
     plans_doc: dict | None = None,
     deposits_doc: list | dict | None = None,
     card_cycles_doc: list | dict | None = None,
+    card_tx_docs: list[dict] | None = None,
 ) -> dict:
     """Build a cashflow document from the last file, the NH account, and optional Jobis cards."""
     if "queriedOn" not in bank:
@@ -337,7 +342,13 @@ def assemble_cashflow(
     plans_doc = normalize_plans(plans_doc)
     configured = _configured_deposits(deposits_doc)
     merged = _merge_bank_and_cards(previous, bank, cards, plans_doc["sales"], configured)
-    return forecast_document(merged, plans_doc, deposits_doc=configured, card_cycles_doc=card_cycles_doc)
+    return forecast_document(
+        merged,
+        plans_doc,
+        deposits_doc=configured,
+        card_cycles_doc=card_cycles_doc,
+        card_tx_docs=card_tx_docs,
+    )
 
 
 def _merge_bank_and_cards(
@@ -429,6 +440,64 @@ def load_card_cycles(path: Path | None = None) -> list[dict]:
     if not isinstance(items, list):
         raise ValueError("card_cycles.json의 cycles는 목록이어야 합니다.")
     return items
+
+
+def load_card_transactions(folder: Path | None = None) -> list[dict]:
+    """Card usage files (data/card_tx_*.json), e.g. a 현대카드 매출내역 export."""
+    base = folder or (ROOT / "data")
+    return [json.loads(path.read_text(encoding="utf-8")) for path in sorted(base.glob(CARD_TX_GLOB))]
+
+
+def _card_tx_cycle_usage(docs: list[dict] | None) -> list[dict]:
+    """Billing-cycle sums from card usage files.
+
+    The bill paid on the 25th of M is usage from M-1/07 through M/05; usage on
+    the 6th is in no cycle (the owner's rule). A cycle is reported only when the
+    file covers its first day. asOf is the last covered day of the cycle, and
+    complete means the file covers the whole cycle.
+    """
+    if docs is None:
+        docs = load_card_transactions()
+    totals: dict[tuple[int, int], int] = defaultdict(int)
+    covered: dict[tuple[int, int], tuple[date, str]] = {}
+    for doc in docs:
+        coverage = doc.get("coverage") or {}
+        start_raw, end_raw = str(coverage.get("from") or ""), str(coverage.get("to") or "")
+        if not _valid_date(start_raw) or not _valid_date(end_raw):
+            raise ValueError("카드 사용내역 파일에는 coverage.from과 coverage.to가 있어야 합니다.")
+        start, end = date.fromisoformat(start_raw), date.fromisoformat(end_raw)
+        source = str(doc.get("source") or "카드 사용내역")
+        for tx in doc.get("transactions") or []:
+            raw = str(tx.get("date") or "")
+            amount = tx.get("amount")
+            if not _valid_date(raw) or isinstance(amount, bool) or not isinstance(amount, int):
+                continue
+            day = date.fromisoformat(raw)
+            bill = billing_month(day)
+            if bill is None or not start <= day <= end:
+                continue
+            cycle_start, _ = cycle_range(*bill)
+            if cycle_start < start:
+                continue
+            totals[bill] += amount
+            if bill not in covered or covered[bill][0] < end:
+                covered[bill] = (end, source)
+    rows = []
+    for bill, amount in sorted(totals.items()):
+        end, source = covered.get(bill, (None, "카드 사용내역"))
+        if end is None:
+            continue
+        _, cycle_end = cycle_range(*bill)
+        rows.append(
+            {
+                "billMonth": f"{bill[0]}-{bill[1]:02d}",
+                "amount": amount,
+                "asOf": min(end, cycle_end).isoformat(),
+                "complete": end >= cycle_end,
+                "source": f"{source} · {cycle_range(*bill)[0].strftime('%m/%d')}~{min(end, cycle_end).strftime('%m/%d')}",
+            }
+        )
+    return rows
 
 
 def _configured_card_cycles(doc: list | dict | None) -> list[dict]:
