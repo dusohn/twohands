@@ -364,7 +364,7 @@
       "source": "현대카드 매출내역 (11월 이용분, 사용자가 보낸 파일) · 11/06~11/30"
     }
   ],
-  "updatedAt": "2026-12-01T14:51:00+09:00",
+  "updatedAt": "2026-12-01T14:52:54+09:00",
   "assumptions": [
     "통장 잔액과 통장 입출금은 농협 법인통장(****6481) 빠른조회입니다. 자비스의 통장 숫자는 쓰지 않습니다.",
     "카드 사용액은 자비스 카드 내역입니다. 자비스를 읽지 못하면 마지막으로 저장한 카드 금액을 유지합니다.",
@@ -445,8 +445,8 @@
   "monthComplete": false,
   "depletion": {
     "year": 2029,
-    "month": 3,
-    "day": 10
+    "month": 6,
+    "day": 23
   },
   "plans": [
     {
@@ -470,21 +470,6 @@
       "date": "2026-12-25",
       "supply": 1800000,
       "note": "현탁 핸드폰"
-    },
-    {
-      "date": "2027-08-31",
-      "supply": 10000000,
-      "note": "가족여행"
-    },
-    {
-      "date": "2028-08-31",
-      "supply": 10000000,
-      "note": "가족여행"
-    },
-    {
-      "date": "2029-08-31",
-      "supply": 10000000,
-      "note": "가족여행"
     }
   ],
   "totalFunds": 79206082,
@@ -924,24 +909,19 @@
     {
       "year": 2027,
       "month": 8,
-      "status": "예정",
+      "status": "예상",
       "sales": 0,
-      "purchase": 10000000,
+      "purchase": 0,
       "card": 6391476,
       "bankIn": 0,
-      "bankOut": 17391476,
-      "endCash": 26554606,
+      "bankOut": 6391476,
+      "endCash": 37554606,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
           "amount": 6391476,
           "note": "7/06~8/05 사용분 · 예상"
-        },
-        {
-          "name": "가족여행",
-          "amount": 11000000,
-          "note": "31일 · 공급가 10,000,000원 · 부가세 1,000,000원"
         }
       ]
     },
@@ -954,7 +934,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 20163130,
+      "endCash": 31163130,
       "income": [],
       "expense": [
         {
@@ -973,7 +953,7 @@
       "card": 6391476,
       "bankIn": 55000000,
       "bankOut": 6391476,
-      "endCash": 68771654,
+      "endCash": 79771654,
       "income": [
         {
           "name": "MES",
@@ -998,7 +978,7 @@
       "card": 6391476,
       "bankIn": 51535490,
       "bankOut": 6391476,
-      "endCash": 113915668,
+      "endCash": 124915668,
       "income": [
         {
           "name": "정기예금",
@@ -1028,7 +1008,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 107524192,
+      "endCash": 118524192,
       "income": [],
       "expense": [
         {
@@ -1047,7 +1027,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 11391476,
-      "endCash": 96132716,
+      "endCash": 107132716,
       "income": [],
       "expense": [
         {
@@ -1071,7 +1051,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 89741240,
+      "endCash": 100741240,
       "income": [],
       "expense": [
         {
@@ -1090,7 +1070,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 83349764,
+      "endCash": 94349764,
       "income": [],
       "expense": [
         {
@@ -1109,7 +1089,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 76958288,
+      "endCash": 87958288,
       "income": [],
       "expense": [
         {
@@ -1128,7 +1108,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 70566812,
+      "endCash": 81566812,
       "income": [],
       "expense": [
         {
@@ -1147,7 +1127,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 64175336,
+      "endCash": 75175336,
       "income": [],
       "expense": [
         {
@@ -1166,7 +1146,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 57783860,
+      "endCash": 68783860,
       "income": [],
       "expense": [
         {
@@ -1179,24 +1159,19 @@
     {
       "year": 2028,
       "month": 8,
-      "status": "예정",
+      "status": "예상",
       "sales": 0,
-      "purchase": 10000000,
+      "purchase": 0,
       "card": 6391476,
       "bankIn": 0,
-      "bankOut": 17391476,
-      "endCash": 40392384,
+      "bankOut": 6391476,
+      "endCash": 62392384,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
           "amount": 6391476,
           "note": "7/06~8/05 사용분 · 예상"
-        },
-        {
-          "name": "가족여행",
-          "amount": 11000000,
-          "note": "31일 · 공급가 10,000,000원 · 부가세 1,000,000원"
         }
       ]
     },
@@ -1209,7 +1184,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 34000908,
+      "endCash": 56000908,
       "income": [],
       "expense": [
         {
@@ -1228,7 +1203,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 27609432,
+      "endCash": 49609432,
       "income": [],
       "expense": [
         {
@@ -1247,7 +1222,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 21217956,
+      "endCash": 43217956,
       "income": [],
       "expense": [
         {
@@ -1266,7 +1241,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 14826480,
+      "endCash": 36826480,
       "income": [],
       "expense": [
         {
@@ -1285,7 +1260,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 8435004,
+      "endCash": 30435004,
       "income": [],
       "expense": [
         {
@@ -1304,7 +1279,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 2043528,
+      "endCash": 24043528,
       "income": [],
       "expense": [
         {
@@ -1323,7 +1298,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": -4347948,
+      "endCash": 17652052,
       "income": [],
       "expense": [
         {
@@ -1342,7 +1317,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": -10739424,
+      "endCash": 11260576,
       "income": [],
       "expense": [
         {
@@ -1361,7 +1336,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": -17130900,
+      "endCash": 4869100,
       "income": [],
       "expense": [
         {
@@ -1380,7 +1355,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": -23522376,
+      "endCash": -1522376,
       "income": [],
       "expense": [
         {
@@ -1399,7 +1374,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": -29913852,
+      "endCash": -7913852,
       "income": [],
       "expense": [
         {
@@ -1412,24 +1387,19 @@
     {
       "year": 2029,
       "month": 8,
-      "status": "예정",
+      "status": "예상",
       "sales": 0,
-      "purchase": 10000000,
+      "purchase": 0,
       "card": 6391476,
       "bankIn": 0,
-      "bankOut": 17391476,
-      "endCash": -47305328,
+      "bankOut": 6391476,
+      "endCash": -14305328,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
           "amount": 6391476,
           "note": "7/06~8/05 사용분 · 예상"
-        },
-        {
-          "name": "가족여행",
-          "amount": 11000000,
-          "note": "31일 · 공급가 10,000,000원 · 부가세 1,000,000원"
         }
       ]
     },
@@ -1442,7 +1412,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": -53696804,
+      "endCash": -20696804,
       "income": [],
       "expense": [
         {
@@ -1461,7 +1431,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": -60088280,
+      "endCash": -27088280,
       "income": [],
       "expense": [
         {
@@ -1480,7 +1450,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": -66479756,
+      "endCash": -33479756,
       "income": [],
       "expense": [
         {
@@ -1499,7 +1469,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": -72871232,
+      "endCash": -39871232,
       "income": [],
       "expense": [
         {
