@@ -150,7 +150,7 @@ class RefreshTest(unittest.TestCase):
         self.assertEqual(updated["source"], "농협 통장 · 현대카드")
         self.assertTrue(updated["cardFallback"])
         self.assertEqual(updated["cardAsOf"], "2026-11-24")
-        # The November bill (10/06~11/05) is not paid yet on the 25th morning:
+        # The November bill (10/07~11/05) is not paid yet on the 25th morning:
         # the average of the Aug, Sep, Oct bills paid from the bank.
         self.assertEqual(updated["currentMonthCard"], 5_391_204)
         self.assertEqual(updated["baseExpense"], 5_391_204)
@@ -183,9 +183,9 @@ class RefreshTest(unittest.TestCase):
         self.assertEqual(paid["name"], "현대카드")
 
         december = next(row for row in updated["rows"] if row["year"] == 2026 and row["month"] == 12)
-        # December bill = 11/06~12/05 usage: max(average, 1,457,638 so far).
+        # December bill = 11/07~12/05 usage: max(average, 1,457,638 so far).
         self.assertEqual(december["bankOut"], 5_391_204 + 1_980_000)
-        self.assertEqual(december["expense"][0]["note"], "11/06~12/05 사용분 · 예상")
+        self.assertEqual(december["expense"][0]["note"], "11/07~12/05 사용분 · 예상")
         self.assertEqual(previous["cashNow"], 26_965_137)
         self.assertEqual(previous["actuals"][-1]["bankIn"], 0)
 
@@ -409,7 +409,7 @@ class CardCycleTest(unittest.TestCase):
         by = {item["billMonth"]: item for item in updated["cardCycles"]}
         self.assertEqual(by["2026-11"]["amount"], 9_392_293)
         self.assertEqual(by["2026-11"]["status"], "실제")
-        self.assertEqual(by["2026-11"]["from"], "2026-10-06")
+        self.assertEqual(by["2026-11"]["from"], "2026-10-07")
         self.assertEqual(by["2026-11"]["to"], "2026-11-05")
         # Sep, Oct, Nov bills from the bank.
         self.assertEqual(updated["baseExpense"], 6_645_774)
@@ -419,7 +419,7 @@ class CardCycleTest(unittest.TestCase):
         december = next(row for row in updated["rows"] if (row["year"], row["month"]) == (2026, 12))
         self.assertEqual(december["card"], 6_645_774)
         self.assertEqual(updated["cardCycleUsage"][0]["billMonth"], "2026-12")
-        self.assertIn("전월 6일부터 당월 5일까지", " ".join(updated["assumptions"]))
+        self.assertIn("전월 7일부터 당월 5일까지", " ".join(updated["assumptions"]))
 
     def test_newer_cycle_usage_wins_and_jobis_cycles_are_kept_through_an_outage(self):
         cards = {
@@ -449,8 +449,9 @@ class CardCycleTest(unittest.TestCase):
         from jobis_client import _billing_month
 
         self.assertEqual(_billing_month(date(2026, 11, 5)), (2026, 11))
-        self.assertEqual(_billing_month(date(2026, 11, 6)), (2026, 12))
-        self.assertEqual(_billing_month(date(2026, 12, 6)), (2027, 1))
+        self.assertIsNone(_billing_month(date(2026, 11, 6)))
+        self.assertEqual(_billing_month(date(2026, 11, 7)), (2026, 12))
+        self.assertEqual(_billing_month(date(2026, 12, 7)), (2027, 1))
 
 
 class JobisOutageTest(unittest.TestCase):

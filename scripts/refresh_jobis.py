@@ -50,7 +50,7 @@ CARD_FALLBACK_NOTE = "이번 계산은 자비스를 읽지 못해, 카드 사용
 ASSUMPTIONS = [
     "통장 잔액과 통장 입출금은 농협 법인통장(****6481) 빠른조회입니다. 자비스의 통장 숫자는 쓰지 않습니다.",
     "카드 사용액은 자비스 카드 내역입니다. 자비스를 읽지 못하면 마지막으로 저장한 카드 금액을 유지합니다.",
-    "카드 대금은 결제 기준입니다. 당월 25일 통장에서 나가는 카드대금은 전월 6일부터 당월 5일까지의 사용분입니다.",
+    "카드 대금은 결제 기준입니다. 당월 25일 통장에서 나가는 카드대금은 전월 7일부터 당월 5일까지의 사용분입니다. 매월 6일 사용분은 어느 결제주기에도 넣지 않습니다(정한 규칙).",
     "끝난 결제주기의 금액은 그 달 통장에서 실제로 나간 카드대금입니다. 일별 사용 자료가 없는 달만 전월 사용액으로 대신합니다.",
     "예상 카드 금액은 끝난 최근 3개 결제주기 카드대금의 평균입니다.",
     "아직 끝나지 않은 결제주기는 그 평균과 지금까지 쓴 금액 중 큰 금액으로 보고, 그 주기가 끝나는 달 25일에 출금됩니다. 지금까지 쓴 금액은 data/card_cycles.json 또는 자비스 카드 승인일 기준입니다.",
@@ -488,7 +488,7 @@ def _merge_cycle_usage(*groups: list, as_of: date | None = None) -> list[dict]:
 
 
 def _jobis_cycle_usage(cards: dict) -> list[dict]:
-    """Jobis card approvals bucketed by billing cycle (전월 6일~당월 5일)."""
+    """Jobis card approvals bucketed by billing cycle (전월 7일~당월 5일, 6일은 제외)."""
     as_of = str(cards.get("asOf") or "")
     if not _valid_date(as_of):
         return []
