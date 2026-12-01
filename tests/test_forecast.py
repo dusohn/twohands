@@ -73,7 +73,7 @@ class ForecastTest(unittest.TestCase):
         forecast = build_forecast(actuals, date(2026, 10, 12), 33_571_393, plans)
         apply_actual_balances(forecast["rows"], balances)
         # Finished cycles are the card bills paid from the bank in Jul, Aug, Sep.
-        # The Oct cycle (9/07~10/05) ended but has no statement, so it is skipped.
+        # The Oct cycle (9/06~10/05) ended but has no statement, so it is skipped.
         self.assertEqual(forecast["baseExpense"], 4_415_517)
         self.assertEqual(forecast["currentMonthCard"], 4_415_517)
         by = {(row["year"], row["month"]): row for row in forecast["rows"]}
@@ -94,20 +94,19 @@ class ForecastTest(unittest.TestCase):
         self.assertEqual(by[(2027, 7)]["bankOut"], 4_415_517 + 4_200_000)
         self.assertEqual(forecast["depletion"], {"year": 2029, "month": 2, "day": 24})
         cycles = {item["billMonth"]: item for item in forecast["cardCycles"]}
-        self.assertEqual(cycles["2026-09"]["from"], "2026-08-07")
+        self.assertEqual(cycles["2026-09"]["from"], "2026-08-06")
         self.assertEqual(cycles["2026-09"]["to"], "2026-09-05")
         self.assertEqual(cycles["2026-09"]["status"], "실제")
         self.assertEqual(cycles["2026-10"]["status"], "예상")
 
     def test_bill_is_usage_from_the_sixth_of_last_month_to_the_fifth(self):
         self.assertEqual(billing_month(date(2026, 11, 5)), (2026, 11))
-        # The 6th is in no cycle (the owner's rule).
-        self.assertIsNone(billing_month(date(2026, 11, 6)))
+        self.assertEqual(billing_month(date(2026, 11, 6)), (2026, 12))
         self.assertEqual(billing_month(date(2026, 11, 7)), (2026, 12))
         self.assertEqual(billing_month(date(2026, 12, 31)), (2027, 1))
-        self.assertEqual(cycle_range(2026, 12), (date(2026, 11, 7), date(2026, 12, 5)))
-        self.assertEqual(cycle_range(2027, 1), (date(2026, 12, 7), date(2027, 1, 5)))
-        # On the 6th the cycle ending on the 5th is finished; the next opens on the 7th.
+        self.assertEqual(cycle_range(2026, 12), (date(2026, 11, 6), date(2026, 12, 5)))
+        self.assertEqual(cycle_range(2027, 1), (date(2026, 12, 6), date(2027, 1, 5)))
+        # On the 6th the cycle ending on the 5th is finished and the next one opens.
         self.assertEqual(open_bill_month(date(2026, 12, 5)), (2026, 12))
         self.assertEqual(open_bill_month(date(2026, 12, 6)), (2027, 1))
 
@@ -129,7 +128,7 @@ class ForecastTest(unittest.TestCase):
         by = {(row["year"], row["month"]): row for row in forecast["rows"]}
         self.assertNotEqual(by[(2026, 12)]["card"], 7_992_038)
         self.assertEqual(by[(2026, 12)]["bankOut"], 1_457_638)
-        self.assertEqual(by[(2026, 12)]["expense"][0]["note"], "11/07~12/05 사용분 · 실제 사용액")
+        self.assertEqual(by[(2026, 12)]["expense"][0]["note"], "11/06~12/05 사용분 · 실제 사용액")
         self.assertEqual(by[(2027, 1)]["bankOut"], 6_645_774)
         self.assertEqual(by[(2026, 11)]["card"], 9_392_293)
         cycles = {item["billMonth"]: item for item in forecast["cardCycles"]}
@@ -182,7 +181,7 @@ class ForecastTest(unittest.TestCase):
             month(2026, 10, card=3_050_668, card_paid=2_949_981),
             month(2026, 11, card=6_323_300),
         ]
-        # As of 11/02 the November cycle (10/07~11/05) is still open.
+        # As of 11/02 the November cycle (10/06~11/05) is still open.
         forecast = build_forecast(actuals, date(2026, 11, 2), 26_965_137, [])
         self.assertEqual(forecast["baseExpense"], 3_713_735)
         self.assertEqual(forecast["currentMonthCard"], 3_713_735)
@@ -350,7 +349,7 @@ class ForecastTest(unittest.TestCase):
             by[(2026, 10)]["expense"],
             [
                 {"name": "부가세납부", "amount": 3_542_780, "note": "통장 출금"},
-                {"name": "카드 대금", "amount": 6_542_736, "note": "9/07~10/05 사용분 · 예상"},
+                {"name": "카드 대금", "amount": 6_542_736, "note": "9/06~10/05 사용분 · 예상"},
                 {"name": "침대구입", "amount": 4_950_000, "note": "30일 · 공급가 4,500,000원 · 부가세 450,000원"},
             ],
         )
@@ -365,7 +364,7 @@ class ForecastTest(unittest.TestCase):
             ],
         )
         self.assertEqual(
-            by[(2026, 11)]["expense"], [{"name": "카드 대금", "amount": 6_542_736, "note": "10/07~11/05 사용분 · 예상"}]
+            by[(2026, 11)]["expense"], [{"name": "카드 대금", "amount": 6_542_736, "note": "10/06~11/05 사용분 · 예상"}]
         )
         self.assertEqual(
             by[(2026, 12)]["expense"][1],

@@ -268,7 +268,7 @@ function cycleWindow(billMonth) {
   const [year, month] = String(billMonth || "").split("-").map(Number);
   if (!year || !month) return "";
   const prev = month === 1 ? 12 : month - 1;
-  return `${prev}/07~${month}/05 사용분`;
+  return `${prev}/06~${month}/05 사용분`;
 }
 
 function cardBillKpi(data) {
@@ -346,7 +346,7 @@ function renderDashboard(data, rows) {
     </div>
     <div class="cf-card"><h2>계산</h2>
       <ul class="assumptions">${(data.assumptions || []).map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
-      <p class="cf-note">당월 이후 월 카드대금 예상 ${fmt(data.baseExpense)}원 (당월 제외 최근 3개월 결제분 평균, 결제 기준 전월 7일~당월 5일 사용분, 매월 6일은 제외).</p>
+      <p class="cf-note">당월 이후 월 카드대금 예상 ${fmt(data.baseExpense)}원 (당월 제외 최근 3개월 결제분 평균, 결제 기준 전월 6일~당월 5일 사용분).</p>
     </div>`;
 }
 
@@ -372,7 +372,7 @@ function renderCashflow(data, rows) {
   return `
     <div class="cf-card">
       <h2>Cashflow — 월별 현금흐름 12개월 전망</h2>
-      <p class="cf-note">농협 법인통장, 카드 사용액, 화면에서 저장한 예정 매출과 예정 지출로 집계합니다. 지출은 음수로 표시합니다. 카드 대금은 결제 기준으로, 전월 7일부터 당월 5일까지의 사용분이 당월 25일 통장에서 나갑니다(매월 6일 사용분은 어느 주기에도 넣지 않음). 매출 부가세는 1·4·7·10월 통장 출금에 포함됩니다. 2026년 7–9월분은 10월 통장 출금 3,542,780원으로 이미 나갔고, 공급가액의 10%를 그 위에 다시 빼지 않습니다. 예정 지출은 그 달 통장 출금에 공급가액과 부가세 10%가 함께 나갑니다. 매출·매입은 발생 기준, 카드 대금은 결제 기준 참고 금액입니다.</p>
+      <p class="cf-note">농협 법인통장, 카드 사용액, 화면에서 저장한 예정 매출과 예정 지출로 집계합니다. 지출은 음수로 표시합니다. 카드 대금은 결제 기준으로, 전월 6일부터 당월 5일까지의 사용분이 당월 25일 통장에서 나갑니다. 매출 부가세는 1·4·7·10월 통장 출금에 포함됩니다. 2026년 7–9월분은 10월 통장 출금 3,542,780원으로 이미 나갔고, 공급가액의 10%를 그 위에 다시 빼지 않습니다. 예정 지출은 그 달 통장 출금에 공급가액과 부가세 10%가 함께 나갑니다. 매출·매입은 발생 기준, 카드 대금은 결제 기준 참고 금액입니다.</p>
       <div class="tbl-wrap" style="max-height:72vh; overflow:auto;">
       <table class="cf">
         <tr><th class="sticky-col" style="z-index:2; text-align:center">구분</th>${rows
@@ -388,7 +388,7 @@ function renderCashflow(data, rows) {
         ${section("참고 (매출·매입 발생 기준, 카드 결제 기준)")}
         ${matrixRow("매출 공급가액", sales)}
         ${matrixRow("매입", purchase)}
-        ${matrixRow("카드 대금 (전월 7일~당월 5일 사용분)", card)}
+        ${matrixRow("카드 대금 (전월 6일~당월 5일 사용분)", card)}
         ${matrixRow("월 순현금흐름", net, "row-sum")}
         ${matrixRow("기말 현금", close, "row-final")}
       </table></div>
@@ -474,8 +474,8 @@ function cycleTable(data) {
     .join("");
   return `
     <div class="cf-card">
-      <h2>결제주기별 카드대금 <span class="file-tag">전월 7일~당월 5일 사용분</span></h2>
-      <p class="cf-note">당월 25일 통장에서 나가는 카드대금은 전월 7일부터 당월 5일까지의 사용분입니다. 매월 6일 사용분은 어느 주기에도 넣지 않습니다. 지난 결제분의 실제는 그 달 통장에서 나간 카드대금입니다. 당월 결제분은 카드 사용내역의 실제 사용액이고, 실제(진행)는 사용내역이 주기 마지막 날 전에 끝난 경우입니다. 당월 이후는 당월을 제외한 최근 3개월 결제분 평균입니다.</p>
+      <h2>결제주기별 카드대금 <span class="file-tag">전월 6일~당월 5일 사용분</span></h2>
+      <p class="cf-note">당월 25일 통장에서 나가는 카드대금은 전월 6일부터 당월 5일까지의 사용분입니다. 지난 결제분의 실제는 그 달 통장에서 나간 카드대금입니다. 당월 결제분은 카드 사용내역의 실제 사용액이고, 실제(진행)는 사용내역이 주기 마지막 날 전에 끝난 경우입니다. 당월 이후는 당월을 제외한 최근 3개월 결제분 평균입니다.</p>
       <div class="tbl-wrap"><table class="cf">
         <tr><th style="text-align:left">결제일</th><th style="text-align:left">사용 기간</th><th class="num">금액</th><th style="text-align:center">구분</th><th style="text-align:left">근거</th></tr>
         ${body}

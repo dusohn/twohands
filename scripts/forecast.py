@@ -74,8 +74,8 @@ class PlannedExpense:
 class CardCycle:
     """Card usage known for one billing cycle, keyed by the month the bill is paid.
 
-    The bill paid on the 25th of month M is the usage from the 7th of M-1
-    through the 5th of M. The 6th belongs to no cycle (the owner's rule). `complete` means the amount is the whole cycle
+    The bill paid on the 25th of month M is the usage from the 6th of M-1
+    through the 5th of M. `complete` means the amount is the whole cycle
     (a statement or a finished cycle); otherwise it is usage so far.
     """
 
@@ -87,20 +87,17 @@ class CardCycle:
     source: str = ""
 
 
-# Owner's rule: the bill paid on the 25th of M covers M-1/07 through M/05.
-# The 6th of each month falls in no cycle; it is not moved to another bucket.
-CYCLE_START_DAY = 7
+# Owner's rule: the bill paid on the 25th of M covers M-1/06 through M/05.
+CYCLE_START_DAY = 6
 CYCLE_END_DAY = 5
 CARD_PAY_DAY = 25
 
 
-def billing_month(day: date) -> tuple[int, int] | None:
-    """Month whose card bill includes a purchase made on `day`; None on the 6th."""
+def billing_month(day: date) -> tuple[int, int]:
+    """Month whose card bill includes a purchase made on `day`."""
     if day.day >= CYCLE_START_DAY:
         return _add_month(day.year, day.month, 1)
-    if day.day <= CYCLE_END_DAY:
-        return day.year, day.month
-    return None
+    return day.year, day.month
 
 
 def open_bill_month(as_of: date) -> tuple[int, int]:
@@ -111,7 +108,7 @@ def open_bill_month(as_of: date) -> tuple[int, int]:
 
 
 def cycle_range(year: int, month: int) -> tuple[date, date]:
-    """Usage window of the bill paid in (year, month): M-1/07 through M/05."""
+    """Usage window of the bill paid in (year, month): M-1/06 through M/05."""
     prev_year, prev_month = _add_month(year, month, -1)
     return date(prev_year, prev_month, CYCLE_START_DAY), date(year, month, CYCLE_END_DAY)
 
@@ -200,7 +197,7 @@ def build_forecast(
     current_row = by_month[current]
     known = {_key(item.year, item.month): item for item in (card_cycles or [])}
     # Card bills follow the billing cycle: the bill paid on the 25th of month M
-    # is the usage from M-1/07 through M/05 (the 6th is in no cycle). The forecast card amount is the
+    # is the usage from M-1/06 through M/05. The forecast card amount is the
     # average of the last three finished cycles.
     base = _average_recent_cycles(by_month, known, as_of)
     current_bill, current_source = _current_bill(by_month, known, as_of, base)
