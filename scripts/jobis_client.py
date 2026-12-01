@@ -249,6 +249,24 @@ def reduce_snapshot(
         amount = won(row.get("ack_amt") if rate != 1 else row.get("tx_tot_amt"))
         mix[row.get("cate_name") or "미분류"] += amount
 
+    # Card approvals by billing cycle: the bill paid on the 25th of month M is
+    # the usage from M-1/06 through M/05. Only cycles that start on or after the
+    # first fetched day are complete enough to report.
+    fetch_start = date(mix_key[0], mix_key[1], 1)
+    cycles: dict[tuple[int, int], int] = defaultdict(int)
+    for row in card:
+        stamp = str(row.get("ack_date") or "")
+        if len(stamp) < 8 or not stamp[:8].isdigit():
+            continue
+        if (row.get("tx_sts") or row.get("ack_sts_nm")) == "취소":
+            continue
+        day = date(int(stamp[0:4]), int(stamp[4:6]), int(stamp[6:8]))
+        bill = _billing_month(day)
+        if _cycle_start(bill) < fetch_start:
+            continue
+        rate = Decimal(str(row.get("exchange_rate") or "1"))
+        cycles[bill] += won(row.get("ack_amt") if rate != 1 else row.get("tx_tot_amt"))
+
     if (as_of.year, as_of.month) not in balances:
         raise RuntimeError("Jobis balance series has no current month")
     cash_now = balances[(as_of.year, as_of.month)]
@@ -286,4 +304,17 @@ def reduce_snapshot(
             if amount
         ],
         "cardMixMonth": f"{mix_key[0]}-{mix_key[1]:02d}",
+        "cardCycles": {f"{y}-{m:02d}": amount for (y, m), amount in sorted(cycles.items())},
     }
+
+
+def _billing_month(day: date) -> tuple[int, int]:
+    if day.day >= 6:
+        return (day.year + 1, 1) if day.month == 12 else (day.year, day.month + 1)
+    return day.year, day.month
+
+
+def _cycle_start(bill: tuple[int, int]) -> date:
+    year, month = bill
+    year, month = (year - 1, 12) if month == 1 else (year, month - 1)
+    return date(year, month, 6)

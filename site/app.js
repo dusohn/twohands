@@ -264,6 +264,22 @@ function depositKpis(data) {
       <div class="kpi"><div class="k">통장+정기예금</div><div class="v">${fmt(total)}원</div></div>`;
 }
 
+function cycleWindow(billMonth) {
+  const [year, month] = String(billMonth || "").split("-").map(Number);
+  if (!year || !month) return "";
+  const prev = month === 1 ? 12 : month - 1;
+  return `${prev}/06~${month}/05 사용분`;
+}
+
+function cardBillKpi(data) {
+  if (data.currentMonthCard == null) return "";
+  const label = String(data.asOf || "").slice(0, 7);
+  const month = Number(label.slice(5, 7));
+  const cycle = (data.cardCycles || []).find((item) => item.billMonth === label);
+  const status = cycle && cycle.status && cycle.status !== "예상" ? "" : " 예상";
+  return `<div class="kpi"><div class="k">${month}월 25일 카드대금${status} (${esc(cycleWindow(label))})</div><div class="v neg">${fmt(data.currentMonthCard)}원</div></div>`;
+}
+
 function renderDashboard(data, rows) {
   const opening = rows.map((_, index) => openingCash(data, rows, index));
   const net = rows.map((row) => row.bankIn - row.bankOut);
@@ -280,6 +296,7 @@ function renderDashboard(data, rows) {
     <div class="kpis">
       <div class="kpi"><div class="k">${esc(data.asOf)} 통장 잔고</div><div class="v">${fmt(data.cashNow)}원</div></div>
       ${depositKpis(data)}
+      ${cardBillKpi(data)}
       <div class="kpi"><div class="k">${state.year} 매출 공급가액</div><div class="v pos">${fmt(yearSales)}원</div></div>
       <div class="kpi"><div class="k">12월말 현금</div><div class="v ${endCash < 0 ? "neg" : ""}">${fmt(endCash)}원</div></div>
       <div class="kpi"><div class="k">연중 최저 현금</div><div class="v ${minCash < 0 ? "neg" : ""}">${fmt(minCash)}원</div></div>
@@ -327,7 +344,7 @@ function renderDashboard(data, rows) {
     </div>
     <div class="cf-card"><h2>계산</h2>
       <ul class="assumptions">${(data.assumptions || []).map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
-      <p class="cf-note">월 지출 예상 ${fmt(data.baseExpense)}원.</p>
+      <p class="cf-note">월 카드대금 예상 ${fmt(data.baseExpense)}원 (끝난 최근 3개 결제주기 평균, 결제 기준 전월 6일~당월 5일 사용분).</p>
     </div>`;
 }
 
@@ -353,7 +370,7 @@ function renderCashflow(data, rows) {
   return `
     <div class="cf-card">
       <h2>Cashflow — 월별 현금흐름 12개월 전망</h2>
-      <p class="cf-note">농협 법인통장, 카드 사용액, 화면에서 저장한 예정 매출과 예정 지출로 집계합니다. 지출은 음수로 표시합니다. 카드 대금은 사용 다음 달 통장 출금이고, 매출 부가세는 1·4·7·10월 통장 출금에 포함됩니다. 2026년 7–9월분은 10월 통장 출금 3,542,780원으로 이미 나갔고, 공급가액의 10%를 그 위에 다시 빼지 않습니다. 예정 지출은 그 달 통장 출금에 공급가액과 부가세 10%가 함께 나갑니다. 매출·매입·카드는 발생 기준 참고 금액입니다.</p>
+      <p class="cf-note">농협 법인통장, 카드 사용액, 화면에서 저장한 예정 매출과 예정 지출로 집계합니다. 지출은 음수로 표시합니다. 카드 대금은 결제 기준으로, 전월 6일부터 당월 5일까지의 사용분이 당월 25일 통장에서 나갑니다. 매출 부가세는 1·4·7·10월 통장 출금에 포함됩니다. 2026년 7–9월분은 10월 통장 출금 3,542,780원으로 이미 나갔고, 공급가액의 10%를 그 위에 다시 빼지 않습니다. 예정 지출은 그 달 통장 출금에 공급가액과 부가세 10%가 함께 나갑니다. 매출·매입은 발생 기준, 카드 대금은 결제 기준 참고 금액입니다.</p>
       <div class="tbl-wrap" style="max-height:72vh; overflow:auto;">
       <table class="cf">
         <tr><th class="sticky-col" style="z-index:2; text-align:center">구분</th>${rows
@@ -366,10 +383,10 @@ function renderCashflow(data, rows) {
         ${section("영업 현금유출")}
         ${matrixRow("통장 출금", outflow)}
         ${matrixRow("영업 현금유출 합계", outflow, "row-sum")}
-        ${section("발생 기준 참고")}
+        ${section("참고 (매출·매입 발생 기준, 카드 결제 기준)")}
         ${matrixRow("매출 공급가액", sales)}
         ${matrixRow("매입", purchase)}
-        ${matrixRow("카드 지출", card)}
+        ${matrixRow("카드 대금 (전월 6일~당월 5일 사용분)", card)}
         ${matrixRow("월 순현금흐름", net, "row-sum")}
         ${matrixRow("기말 현금", close, "row-final")}
       </table></div>
@@ -437,6 +454,33 @@ function renderDetail(data, rows) {
     </div>`;
 }
 
+function cycleTable(data) {
+  const cycles = data.cardCycles || [];
+  if (!cycles.length) return "";
+  const body = cycles
+    .map((item) => {
+      const [year, month] = String(item.billMonth).split("-").map(Number);
+      const used = item.usedSoFar != null ? `${fmt(item.usedSoFar)}원 사용 (${esc(item.usedAsOf || "")} · ${esc(item.usedSource || "")})` : esc(item.source || "");
+      return `<tr>
+        <td>${year}년 ${month}월 25일</td>
+        <td>${esc(item.from)} ~ ${esc(item.to)}</td>
+        <td class="num" style="font-weight:700">${fmt(item.amount)}</td>
+        <td style="text-align:center">${esc(item.status)}</td>
+        <td class="detail-note">${used}</td>
+      </tr>`;
+    })
+    .join("");
+  return `
+    <div class="cf-card">
+      <h2>결제주기별 카드대금 <span class="file-tag">전월 6일~당월 5일 사용분</span></h2>
+      <p class="cf-note">당월 25일 통장에서 나가는 카드대금은 전월 6일부터 당월 5일까지의 사용분입니다. 실제는 그 달 통장에서 나간 카드대금이고, 예상은 끝난 최근 3개 결제주기 평균과 지금까지 쓴 금액 중 큰 금액입니다.</p>
+      <div class="tbl-wrap"><table class="cf">
+        <tr><th style="text-align:left">결제일</th><th style="text-align:left">사용 기간</th><th class="num">금액</th><th style="text-align:center">구분</th><th style="text-align:left">근거</th></tr>
+        ${body}
+      </table></div>
+    </div>`;
+}
+
 function renderCards(data) {
   const mix = data.cardMix || [];
   const total = mix.reduce((sum, row) => sum + row.amount, 0) || 1;
@@ -451,7 +495,7 @@ function renderCards(data) {
         )
         .join("")
     : '<tr><td colspan="3" class="empty">카드 구성이 없습니다.</td></tr>';
-  return `
+  return `${cycleTable(data)}
     <div class="cf-card">
       <h2>${esc(data.cardMixMonth || "")} 카드 구성 <span class="file-tag">${esc(data.cardMixSource || "자비스 카드매입")}</span></h2>
       <p class="cf-note">${(data.cardMixMonth || "") === String(data.asOf || "").slice(0, 7) ? "이번 달 이용 금액입니다." : "지난달 승인 금액입니다."} 취소는 제외하고, 해외 결제는 원화 환산 금액을 씁니다.</p>

@@ -29,6 +29,9 @@ class MonthActual:
     vat_paid: int = 0
     bank_out_lines: tuple[tuple[str, int], ...] = ()
     bank_in_lines: tuple[tuple[str, int], ...] = ()
+    # Card payments from the 25th on, i.e. the bill itself. A prepayment made
+    # earlier in the month is in card_paid but not here.
+    card_bill_paid: int = 0
 
 
 @dataclass(frozen=True)
@@ -65,6 +68,45 @@ class PlannedExpense:
     @property
     def gross(self) -> int:
         return self.supply + self.vat
+
+
+@dataclass(frozen=True)
+class CardCycle:
+    """Card usage known for one billing cycle, keyed by the month the bill is paid.
+
+    The bill paid on the 25th of month M is the usage from the 6th of M-1
+    through the 5th of M. `complete` means the amount is the whole cycle
+    (a statement or a finished cycle); otherwise it is usage so far.
+    """
+
+    year: int
+    month: int
+    amount: int
+    as_of: date | None = None
+    complete: bool = False
+    source: str = ""
+
+
+CYCLE_START_DAY = 6
+CARD_PAY_DAY = 25
+
+
+def billing_month(day: date) -> tuple[int, int]:
+    """Month whose card bill includes a purchase made on `day`."""
+    if day.day >= CYCLE_START_DAY:
+        return _add_month(day.year, day.month, 1)
+    return day.year, day.month
+
+
+def cycle_range(year: int, month: int) -> tuple[date, date]:
+    """Usage window of the bill paid in (year, month): M-1/06 through M/05."""
+    prev_year, prev_month = _add_month(year, month, -1)
+    return date(prev_year, prev_month, CYCLE_START_DAY), date(year, month, CYCLE_START_DAY - 1)
+
+
+def cycle_label(year: int, month: int) -> str:
+    start, end = cycle_range(year, month)
+    return f"{start.month}/{start.day:02d}~{end.month}/{end.day:02d} 사용분"
 
 
 # Corporate interest withholding: 14% income tax + 1.4% local income tax.
@@ -132,6 +174,7 @@ def build_forecast(
     expenses: list[PlannedExpense] | None = None,
     settled_vat: list[tuple[int, int]] | None = None,
     time_deposits: list[TimeDeposit] | None = None,
+    card_cycles: list[CardCycle] | None = None,
 ) -> dict:
     if not actuals:
         raise ValueError("no actual months")
@@ -143,13 +186,15 @@ def build_forecast(
     days = calendar.monthrange(as_of.year, as_of.month)[1]
     month_complete = as_of.day >= days
     current_row = by_month[current]
-    previous = _add_month(as_of.year, as_of.month, -1)
-    last_full_card = by_month[previous].card if previous in by_month else 0
-    # Forecast card spend is the average of the last three finished months.
-    # A finished month's own card is already known and is paid the next month.
-    history_end = current if month_complete else previous
-    base = _average_recent_card(by_month, history_end)
-    anchor_card = current_row.card if month_complete else max(current_row.card, base)
+    known = {_key(item.year, item.month): item for item in (card_cycles or [])}
+    # Card bills follow the billing cycle: the bill paid on the 25th of month M
+    # is the usage from M-1/06 through M/05. The forecast card amount is the
+    # average of the last three finished cycles.
+    base = _average_recent_cycles(by_month, known, as_of)
+    current_bill, current_source = _current_bill(by_month, known, as_of, base)
+    next_key = _add_month(as_of.year, as_of.month, 1)
+    next_bill = _open_cycle_estimate(known.get(next_key), base)
+    cycles = _cycle_summary(by_month, known, as_of, base, current_bill, current_source, next_bill)
 
     booked = _booked_plans(plans, by_month, as_of, month_complete)
     booked_expenses = _open_expenses(expenses or [], as_of, month_complete)
@@ -164,9 +209,12 @@ def build_forecast(
             continue
         row = by_month[key]
         if key < current or month_complete:
-            rows.append(_actual_row(row))
+            actual_row = _actual_row(row)
+            settled_cycle = _cycle_actual(key, by_month, known, as_of)
+            actual_row["card"] = settled_cycle[0] if settled_cycle else 0
+            rows.append(actual_row)
             continue
-        remaining_bill = max(0, last_full_card - row.card_paid)
+        remaining_bill = max(0, current_bill - row.card_paid)
         unpaid_vat = _vat_still_due(key, vat_by_month, row.vat_paid, settled)
         plan_supply, plan_gross = _plan_amounts(booked, key, row.sales)
         expense_supply, expense_gross = _expense_amounts(booked_expenses, key)
@@ -183,7 +231,9 @@ def build_forecast(
         income.extend(_sale_lines(booked, key, row.sales))
         income.extend(maturity_lines)
         if remaining_bill:
-            expense.append({"name": "카드 대금", "amount": remaining_bill, "note": "지난달 사용분"})
+            expense.append(
+                {"name": "카드 대금", "amount": remaining_bill, "note": f"{cycle_label(*key)} · {current_source}"}
+            )
         if unpaid_vat:
             expense.append({"name": "매출 부가세", "amount": unpaid_vat, "note": "납부 예정"})
         expense.extend(_expense_lines(booked_expenses, key))
@@ -194,7 +244,7 @@ def build_forecast(
                 "status": "예정" if plan_supply or expense_supply or maturity_in else "진행",
                 "sales": row.sales + plan_supply,
                 "purchase": row.purchase + expense_supply,
-                "card": anchor_card,
+                "card": current_bill,
                 "bankIn": row.bank_in + plan_gross + maturity_in,
                 "bankOut": row.bank_out + remaining_bill + unpaid_vat + expense_gross,
                 "endCash": end_cash,
@@ -206,8 +256,7 @@ def build_forecast(
     if month_complete:
         rows[-1]["endCash"] = cash_now
     cash = rows[-1]["endCash"]
-    bill = anchor_card
-    spend = base
+    bill = next_bill
     end_key = _key(as_of.year + horizon_years, 12)
     # A finished month is already an actual row. Its card bill leaves next month.
     cursor = _add_month(as_of.year, as_of.month, 1)
@@ -223,7 +272,7 @@ def build_forecast(
         income.extend(maturity_lines)
         expense: list[dict] = []
         if bill:
-            expense.append({"name": "카드 대금", "amount": bill, "note": "예상"})
+            expense.append({"name": "카드 대금", "amount": bill, "note": f"{cycle_label(*cursor)} · 예상"})
         if vat:
             expense.append({"name": "매출 부가세", "amount": vat, "note": "납부 예정"})
         expense.extend(_expense_lines(booked_expenses, cursor))
@@ -234,7 +283,7 @@ def build_forecast(
                 "status": "예정" if plan_supply or expense_supply or maturity_in else "예상",
                 "sales": plan_supply,
                 "purchase": expense_supply,
-                "card": spend,
+                "card": bill,
                 "bankIn": plan_gross + maturity_in,
                 "bankOut": bank_out,
                 "endCash": cash,
@@ -244,32 +293,141 @@ def build_forecast(
         )
         if cursor >= end_key and cash < 0:
             break
-        bill = spend
+        bill = base
         cursor = _add_month(cursor[0], cursor[1], 1)
 
     depletion = _depletion(rows)
     return {
         "baseExpense": base,
-        "currentMonthCard": anchor_card,
+        "currentMonthCard": current_bill,
+        "nextMonthCard": next_bill,
+        "cardCycles": cycles,
         "monthComplete": month_complete,
         "depletion": depletion,
         "rows": rows,
     }
 
 
-def _average_recent_card(by_month: dict[tuple[int, int], MonthActual], end: tuple[int, int]) -> int:
-    """Half-up average of card spend in up to three finished months ending at `end`."""
+def _cycle_actual(
+    key: tuple[int, int],
+    by_month: dict[tuple[int, int], MonthActual],
+    known: dict[tuple[int, int], CardCycle],
+    as_of: date,
+) -> tuple[int, str] | None:
+    """Whole-cycle amount of the bill paid in `key`, once that cycle has ended.
+
+    1. A bill already paid (an earlier month, or this month once a card
+       payment on or after the 25th is in the bank) uses all card payments
+       that left the bank in that month, prepayments included.
+    2. A finished cycle recorded as complete (a statement or Jobis) uses that.
+    3. An earlier month with no card payment falls back to the previous
+       calendar month's card usage, because daily dates are not stored there.
+    """
+    _, end = cycle_range(*key)
+    if as_of <= end:
+        return None
+    current = _key(as_of.year, as_of.month)
+    row = by_month.get(key)
+    due = key < current or (key == current and row is not None and row.card_bill_paid > 0)
+    if due and row is not None and row.card_paid > 0:
+        return row.card_paid, "통장 출금 실제"
+    item = known.get(key)
+    if item is not None and item.complete:
+        return item.amount, item.source or "카드 내역"
+    if key < current and row is not None:
+        previous = by_month.get(_add_month(key[0], key[1], -1))
+        if previous is not None:
+            return previous.card, "전월 사용액(일별 자료 없음)"
+    return None
+
+
+def _average_recent_cycles(
+    by_month: dict[tuple[int, int], MonthActual],
+    known: dict[tuple[int, int], CardCycle],
+    as_of: date,
+) -> int:
+    """Half-up average of up to three finished billing cycles.
+
+    The newest finished cycle is the one before the cycle as_of falls in. A
+    finished cycle whose amount is not known yet is skipped.
+    """
+    open_year, open_month = billing_month(as_of)
     amounts: list[int] = []
-    cursor = end
-    for _ in range(3):
-        row = by_month.get(cursor)
-        if row is None:
+    cursor = _add_month(open_year, open_month, -1)
+    for _ in range(4):
+        if len(amounts) == 3 or cursor not in by_month:
             break
-        amounts.append(row.card)
+        settled = _cycle_actual(cursor, by_month, known, as_of)
+        if settled is not None:
+            amounts.append(settled[0])
         cursor = _add_month(cursor[0], cursor[1], -1)
     if not amounts:
         return 0
     return half_up(Decimal(sum(amounts)) / Decimal(len(amounts)))
+
+
+def _open_cycle_estimate(item: CardCycle | None, base: int) -> int:
+    """An unfinished cycle is the larger of the average and the usage so far."""
+    if item is None:
+        return base
+    if item.complete:
+        return item.amount
+    return max(base, item.amount)
+
+
+def _current_bill(
+    by_month: dict[tuple[int, int], MonthActual],
+    known: dict[tuple[int, int], CardCycle],
+    as_of: date,
+    base: int,
+) -> tuple[int, str]:
+    key = _key(as_of.year, as_of.month)
+    settled = _cycle_actual(key, by_month, known, as_of)
+    if settled is not None:
+        return settled
+    item = known.get(key)
+    amount = _open_cycle_estimate(item, base)
+    if item is not None and not item.complete and item.amount >= base:
+        return amount, "사용액"
+    return amount, "예상"
+
+
+def _cycle_summary(
+    by_month: dict[tuple[int, int], MonthActual],
+    known: dict[tuple[int, int], CardCycle],
+    as_of: date,
+    base: int,
+    current_bill: int,
+    current_source: str,
+    next_bill: int,
+) -> list[dict]:
+    """Billing cycles around as_of: three before this month, this month, and the next."""
+    current = _key(as_of.year, as_of.month)
+    out: list[dict] = []
+    for step in (-3, -2, -1, 0, 1):
+        key = _add_month(current[0], current[1], step)
+        start, end = cycle_range(*key)
+        item = known.get(key)
+        entry = {
+            "billMonth": f"{key[0]}-{key[1]:02d}",
+            "from": start.isoformat(),
+            "to": end.isoformat(),
+        }
+        if step < 0 or (step == 0 and current_source not in ("예상", "사용액")):
+            settled = _cycle_actual(key, by_month, known, as_of)
+            if settled is None:
+                continue
+            status = "실제" if settled[1].startswith("통장") else "확정"
+            entry.update({"amount": settled[0], "status": status, "source": settled[1]})
+        else:
+            amount = current_bill if step == 0 else next_bill
+            entry.update({"amount": amount, "status": "예상", "source": "최근 3개 결제주기 평균과 사용액 중 큰 금액"})
+            if item is not None:
+                entry["usedSoFar"] = item.amount
+                entry["usedAsOf"] = item.as_of.isoformat() if item.as_of else ""
+                entry["usedSource"] = item.source
+        out.append(entry)
+    return out
 
 
 def _vat_still_due(

@@ -114,8 +114,8 @@ class PlansTest(unittest.TestCase):
                         "purchase": 0,
                         "card": 2_949_981,
                         "bankIn": 0,
-                        "bankOut": 0,
-                        "cardPaid": 0,
+                        "bankOut": 2_949_981,
+                        "cardPaid": 2_949_981,
                         "vatPaid": 0,
                     },
                     {

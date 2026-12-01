@@ -22,12 +22,15 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from forecast import (
+    CardCycle,
     MonthActual,
     PlannedExpense,
     PlannedSale,
     TimeDeposit,
     apply_actual_balances,
+    CARD_PAY_DAY,
     build_forecast,
+    cycle_range,
     time_deposit_interest,
 )
 from jobis_client import JobisClient
@@ -36,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLANS_PATH = ROOT / "data" / "plans.json"
 VAT_SETTLED_PATH = ROOT / "data" / "vat_settled.json"
 DEPOSITS_PATH = ROOT / "data" / "deposits.json"
+CARD_CYCLES_PATH = ROOT / "data" / "card_cycles.json"
 BANK_PATH = ROOT / "data" / "bank_nh.json"
 OUTPUT_PATH = ROOT / "data" / "cashflow.json"
 KST = ZoneInfo("Asia/Seoul")
@@ -46,9 +50,10 @@ CARD_FALLBACK_NOTE = "이번 계산은 자비스를 읽지 못해, 카드 사용
 ASSUMPTIONS = [
     "통장 잔액과 통장 입출금은 농협 법인통장(****6481) 빠른조회입니다. 자비스의 통장 숫자는 쓰지 않습니다.",
     "카드 사용액은 자비스 카드 내역입니다. 자비스를 읽지 못하면 마지막으로 저장한 카드 금액을 유지합니다.",
-    "카드 대금은 사용 다음 달 통장 출금입니다.",
-    "예상 카드 금액은 실제 발생한 최근 3개월 카드 지출의 평균입니다.",
-    "이번 달 카드는 그 평균과 이미 쓴 금액 중 큰 금액으로 보고, 다음 달에 출금됩니다.",
+    "카드 대금은 결제 기준입니다. 당월 25일 통장에서 나가는 카드대금은 전월 6일부터 당월 5일까지의 사용분입니다.",
+    "끝난 결제주기의 금액은 그 달 통장에서 실제로 나간 카드대금입니다. 일별 사용 자료가 없는 달만 전월 사용액으로 대신합니다.",
+    "예상 카드 금액은 끝난 최근 3개 결제주기 카드대금의 평균입니다.",
+    "아직 끝나지 않은 결제주기는 그 평균과 지금까지 쓴 금액 중 큰 금액으로 보고, 그 주기가 끝나는 달 25일에 출금됩니다. 지금까지 쓴 금액은 data/card_cycles.json 또는 자비스 카드 승인일 기준입니다.",
     "예정 매출의 통장 입금은 공급가액에 부가세 10%를 더한 금액입니다.",
     "예정 지출의 통장 출금은 공급가액에 부가세 10%를 더한 금액입니다.",
     "예정 매출과 예정 지출은 화면에서 저장하면 data/plans.json에 기록됩니다.",
@@ -139,7 +144,12 @@ def _valid_date(value: str) -> bool:
     return True
 
 
-def forecast_document(cash: dict, plans_doc: dict, deposits_doc: list | dict | None = None) -> dict:
+def forecast_document(
+    cash: dict,
+    plans_doc: dict,
+    deposits_doc: list | dict | None = None,
+    card_cycles_doc: list | dict | None = None,
+) -> dict:
     """Rebuild forecast rows from cashflow actuals and a plans document.
 
     Bank figures already stored on the document stay as they are. This path
@@ -161,6 +171,11 @@ def forecast_document(cash: dict, plans_doc: dict, deposits_doc: list | dict | N
         _merge_deposit_items(cash.get("deposits") or [], _configured_deposits(deposits_doc)),
         as_of,
     )
+    cycle_usage = _merge_cycle_usage(
+        _configured_card_cycles(card_cycles_doc),
+        cash.get("cardCycleUsage") or [],
+        as_of=as_of,
+    )
     forecast = build_forecast(
         actuals,
         as_of,
@@ -169,6 +184,7 @@ def forecast_document(cash: dict, plans_doc: dict, deposits_doc: list | dict | N
         expenses=expenses,
         settled_vat=load_settled_vat(),
         time_deposits=_time_deposit_models(deposits),
+        card_cycles=_card_cycle_models(cycle_usage),
     )
     apply_actual_balances(forecast["rows"], balances)
     updated = dict(cash)
@@ -181,6 +197,9 @@ def forecast_document(cash: dict, plans_doc: dict, deposits_doc: list | dict | N
     updated["assumptions"] = assumptions
     updated["baseExpense"] = forecast["baseExpense"]
     updated["currentMonthCard"] = forecast["currentMonthCard"]
+    updated["nextMonthCard"] = forecast["nextMonthCard"]
+    updated["cardCycles"] = forecast["cardCycles"]
+    updated["cardCycleUsage"] = cycle_usage
     updated["monthComplete"] = forecast["monthComplete"]
     updated["depletion"] = forecast["depletion"]
     updated["plans"] = document["sales"]
@@ -233,6 +252,10 @@ def fetch_jobis_cards(today: date) -> dict | None:
         "cards": cards,
         "cardMix": list(snapshot.get("cardMix") or []),
         "cardMixMonth": str(snapshot.get("cardMixMonth") or ""),
+        "cycles": {
+            (int(label[:4]), int(label[5:7])): int(amount)
+            for label, amount in (snapshot.get("cardCycles") or {}).items()
+        },
     }
 
 
@@ -300,6 +323,7 @@ def assemble_cashflow(
     cards: dict | None,
     plans_doc: dict | None = None,
     deposits_doc: list | dict | None = None,
+    card_cycles_doc: list | dict | None = None,
 ) -> dict:
     """Build a cashflow document from the last file, the NH account, and optional Jobis cards."""
     if "queriedOn" not in bank:
@@ -313,7 +337,7 @@ def assemble_cashflow(
     plans_doc = normalize_plans(plans_doc)
     configured = _configured_deposits(deposits_doc)
     merged = _merge_bank_and_cards(previous, bank, cards, plans_doc["sales"], configured)
-    return forecast_document(merged, plans_doc, deposits_doc=configured)
+    return forecast_document(merged, plans_doc, deposits_doc=configured, card_cycles_doc=card_cycles_doc)
 
 
 def _merge_bank_and_cards(
@@ -362,6 +386,10 @@ def _merge_bank_and_cards(
         card_as_of = cards["asOf"]
         source = "농협 통장 · 자비스 카드"
         card_fallback = False
+        cycle_usage = _merge_cycle_usage(
+            previous.get("cardCycleUsage") or [],
+            _jobis_cycle_usage(cards),
+        )
     else:
         card_mix = [dict(item) for item in previous.get("cardMix") or []]
         card_mix_month = str(previous.get("cardMixMonth") or "")
@@ -371,6 +399,7 @@ def _merge_bank_and_cards(
         card_as_of = stored.isoformat() if stored else ""
         source = "농협 통장 · 자비스 카드" if "자비스" in card_mix_source else "농협 통장 · 현대카드"
         card_fallback = True
+        cycle_usage = [dict(item) for item in previous.get("cardCycleUsage") or [] if isinstance(item, dict)]
     return {
         "company": previous.get("company") or "주식회사 투핸즈",
         "source": source,
@@ -386,7 +415,115 @@ def _merge_bank_and_cards(
         "cardMixNote": card_mix_note,
         "cardAsOf": card_as_of,
         "cardFallback": card_fallback,
+        "cardCycleUsage": cycle_usage,
     }
+
+
+def load_card_cycles(path: Path | None = None) -> list[dict]:
+    """Card usage per billing cycle written by hand. See data/card_cycles.json."""
+    file = path or CARD_CYCLES_PATH
+    if not file.exists():
+        return []
+    payload = json.loads(file.read_text(encoding="utf-8"))
+    items = payload.get("cycles") if isinstance(payload, dict) else None
+    if not isinstance(items, list):
+        raise ValueError("card_cycles.json의 cycles는 목록이어야 합니다.")
+    return items
+
+
+def _configured_card_cycles(doc: list | dict | None) -> list[dict]:
+    if doc is None:
+        return load_card_cycles()
+    if isinstance(doc, dict):
+        doc = doc.get("cycles") or []
+    if not isinstance(doc, list):
+        raise ValueError("카드 결제주기 목록이 올바르지 않습니다.")
+    return doc
+
+
+def _clean_cycle(item: object) -> dict | None:
+    if not isinstance(item, dict):
+        return None
+    label = str(item.get("billMonth") or "")
+    parts = label.split("-")
+    if len(parts) != 2 or not all(part.isdigit() for part in parts):
+        return None
+    year, month = int(parts[0]), int(parts[1])
+    if not 1 <= month <= 12:
+        return None
+    amount = item.get("amount")
+    if isinstance(amount, bool) or not isinstance(amount, int) or amount < 0:
+        return None
+    as_of = str(item.get("asOf") or "")
+    row = {
+        "billMonth": f"{year}-{month:02d}",
+        "amount": amount,
+        "asOf": as_of if _valid_date(as_of) else "",
+        "complete": bool(item.get("complete")),
+        "source": str(item.get("source") or "").strip(),
+    }
+    return row
+
+
+def _merge_cycle_usage(*groups: list, as_of: date | None = None) -> list[dict]:
+    """One entry per bill month; the newer asOf wins, and a later group wins a tie."""
+    by_month: dict[str, dict] = {}
+    for group in groups:
+        for item in group or []:
+            row = _clean_cycle(item)
+            if row is None:
+                continue
+            old = by_month.get(row["billMonth"])
+            if old is not None and (old["asOf"] or "") > (row["asOf"] or ""):
+                continue
+            by_month[row["billMonth"]] = row
+    rows = sorted(by_month.values(), key=lambda row: row["billMonth"])
+    if as_of is not None:
+        year, month = as_of.year, as_of.month - 3
+        if month < 1:
+            year, month = year - 1, month + 12
+        floor = f"{year}-{month:02d}"
+        rows = [row for row in rows if row["billMonth"] >= floor]
+    return rows
+
+
+def _jobis_cycle_usage(cards: dict) -> list[dict]:
+    """Jobis card approvals bucketed by billing cycle (전월 6일~당월 5일)."""
+    as_of = str(cards.get("asOf") or "")
+    if not _valid_date(as_of):
+        return []
+    as_of_date = date.fromisoformat(as_of)
+    rows = []
+    for key, amount in sorted((cards.get("cycles") or {}).items()):
+        year, month = key
+        _, end = cycle_range(year, month)
+        rows.append(
+            {
+                "billMonth": f"{year}-{month:02d}",
+                "amount": int(amount),
+                "asOf": as_of,
+                "complete": end < as_of_date,
+                "source": "자비스 카드 승인일 기준",
+            }
+        )
+    return rows
+
+
+def _card_cycle_models(items: list[dict]) -> list[CardCycle]:
+    models = []
+    for item in items:
+        year, month = (int(part) for part in item["billMonth"].split("-"))
+        models.append(
+            CardCycle(
+                year=year,
+                month=month,
+                amount=int(item["amount"]),
+                as_of=date.fromisoformat(item["asOf"]) if item.get("asOf") else None,
+                complete=bool(item.get("complete")),
+                source=str(item.get("source") or ""),
+            )
+        )
+    return models
 
 
 def _jobis_cards_usable(previous: dict, cards: dict | None) -> bool:
@@ -463,6 +600,7 @@ def _fill_bank_row(row: dict, txns: list[dict], live_balance: int | None) -> Non
     incoming: dict[str, int] = defaultdict(int)
     outgoing: dict[str, int] = defaultdict(int)
     card_paid = 0
+    card_bill_paid = 0
     vat_paid = 0
     for tx in txns:
         name = tx["memo"] or tx["description"] or "미분류"
@@ -473,6 +611,8 @@ def _fill_bank_row(row: dict, txns: list[dict], live_balance: int | None) -> Non
             outgoing[name] += tx["withdrawal"]
             if "카드" in text:
                 card_paid += tx["withdrawal"]
+                if datetime.fromisoformat(tx["datetime"]).day >= CARD_PAY_DAY:
+                    card_bill_paid += tx["withdrawal"]
             if "부가세" in text:
                 vat_paid += tx["withdrawal"]
     row["bankIn"] = sum(incoming.values())
@@ -480,6 +620,7 @@ def _fill_bank_row(row: dict, txns: list[dict], live_balance: int | None) -> Non
     row["bankInLines"] = _sorted_lines(incoming)
     row["bankOutLines"] = _sorted_lines(outgoing)
     row["cardPaid"] = card_paid
+    row["cardBillPaid"] = card_bill_paid
     row["vatPaid"] = vat_paid
     if live_balance is not None:
         row["endCash"] = live_balance
@@ -770,6 +911,7 @@ def _month_actual(row: dict) -> MonthActual:
         bank_in=int(row["bankIn"]),
         bank_out=int(row["bankOut"]),
         card_paid=int(row.get("cardPaid") or 0),
+        card_bill_paid=int(row.get("cardBillPaid") or 0),
         vat_paid=int(row.get("vatPaid") or 0),
         bank_out_lines=_line_pairs(row.get("bankOutLines")),
         bank_in_lines=_line_pairs(row.get("bankInLines")),
