@@ -91,6 +91,7 @@ class CardCycle:
 CYCLE_START_DAY = 6
 CYCLE_END_DAY = 5
 CARD_PAY_DAY = 25
+AVERAGE_CYCLES = 12
 
 
 def billing_month(day: date) -> tuple[int, int]:
@@ -184,6 +185,7 @@ def build_forecast(
     settled_vat: list[tuple[int, int]] | None = None,
     time_deposits: list[TimeDeposit] | None = None,
     card_cycles: list[CardCycle] | None = None,
+    first_card_cycle: tuple[int, int] | None = None,
 ) -> dict:
     if not actuals:
         raise ValueError("no actual months")
@@ -198,12 +200,14 @@ def build_forecast(
     known = {_key(item.year, item.month): item for item in (card_cycles or [])}
     # Card bills follow the billing cycle: the bill paid on the 25th of month M
     # is the usage from M-1/06 through M/05. The forecast card amount is the
-    # average of the last three finished cycles.
-    base = _average_recent_cycles(by_month, known, as_of)
+    # average of up to twelve bills before this month's (owner's rule).
+    base = _average_recent_cycles(by_month, known, as_of, first_card_cycle)
     current_bill, current_source = _current_bill(by_month, known, as_of, base)
-    # Every bill after this month's is the three-month average.
+    # Every bill after this month's is that average.
     next_bill = base
-    cycles = _cycle_summary(by_month, known, as_of, base, current_bill, current_source, next_bill)
+    cycles = _cycle_summary(
+        by_month, known, as_of, base, current_bill, current_source, next_bill, first_card_cycle
+    )
 
     booked = _booked_plans(plans, by_month, as_of, month_complete)
     booked_expenses = _open_expenses(expenses or [], as_of, month_complete)
@@ -354,18 +358,20 @@ def _average_recent_cycles(
     by_month: dict[tuple[int, int], MonthActual],
     known: dict[tuple[int, int], CardCycle],
     as_of: date,
+    first_cycle: tuple[int, int] | None = None,
 ) -> int:
-    """Half-up average of the three bills before this month's bill.
+    """Half-up average of up to twelve bills before this month's bill.
 
-    Owner's rule: months after the current month use the average of the three
-    months before it, the current month excluded. For a December as_of that is
-    the September, October and November bills. A bill whose amount is unknown
-    is skipped.
+    Owner's rule: months after the current month use the average of the last
+    twelve billing cycles, the current month excluded; with fewer than twelve,
+    every available cycle. Bills before `first_cycle` (the first full cycle
+    after the company started) are left out. A bill whose amount is unknown is
+    skipped.
     """
     amounts: list[int] = []
     cursor = _add_month(as_of.year, as_of.month, -1)
-    for _ in range(3):
-        if cursor not in by_month:
+    for _ in range(AVERAGE_CYCLES):
+        if cursor not in by_month or (first_cycle is not None and cursor < first_cycle):
             break
         settled = _cycle_actual(cursor, by_month, known, as_of)
         if settled is not None:
@@ -402,12 +408,15 @@ def _cycle_summary(
     current_bill: int,
     current_source: str,
     next_bill: int,
+    first_cycle: tuple[int, int] | None = None,
 ) -> list[dict]:
-    """Billing cycles around as_of: three before this month, this month, and the next."""
+    """Billing cycles around as_of: the bills averaged (up to twelve), this month, and the next."""
     current = _key(as_of.year, as_of.month)
     out: list[dict] = []
-    for step in (-3, -2, -1, 0, 1):
+    for step in range(-AVERAGE_CYCLES, 2):
         key = _add_month(current[0], current[1], step)
+        if step < 0 and (key not in by_month or (first_cycle is not None and key < first_cycle)):
+            continue
         start, end = cycle_range(*key)
         item = known.get(key)
         entry = {
@@ -437,9 +446,11 @@ def _cycle_summary(
                 continue
             status = "실제" if settled[1].startswith("통장") else "확정"
             entry.update({"amount": settled[0], "status": status, "source": settled[1]})
+            if step < 0:
+                entry["averaged"] = True
         else:
             amount = current_bill if step == 0 else next_bill
-            entry.update({"amount": amount, "status": "예상", "source": "당월 제외 최근 3개월 결제분 평균"})
+            entry.update({"amount": amount, "status": "예상", "source": "당월 제외 최근 12개월(최대) 결제분 평균"})
             if item is not None and step == 0:
                 entry["usedSoFar"] = item.amount
                 entry["usedAsOf"] = item.as_of.isoformat() if item.as_of else ""

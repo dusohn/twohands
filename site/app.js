@@ -346,7 +346,7 @@ function renderDashboard(data, rows) {
     </div>
     <div class="cf-card"><h2>계산</h2>
       <ul class="assumptions">${(data.assumptions || []).map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
-      <p class="cf-note">당월 이후 월 카드대금 예상 ${fmt(data.baseExpense)}원 (당월 제외 최근 3개월 결제분 평균, 결제 기준 전월 6일~당월 5일 사용분).</p>
+      <p class="cf-note">당월 이후 월 카드대금 예상 ${fmt(data.baseExpense)}원 (당월 제외 최근 12개월 결제분 평균, 12개월 미만이면 있는 결제분 전부, 결제 기준 전월 6일~당월 5일 사용분).</p>
     </div>`;
 }
 
@@ -475,7 +475,7 @@ function cycleTable(data) {
   return `
     <div class="cf-card">
       <h2>결제주기별 카드대금 <span class="file-tag">전월 6일~당월 5일 사용분</span></h2>
-      <p class="cf-note">당월 25일 통장에서 나가는 카드대금은 전월 6일부터 당월 5일까지의 사용분입니다. 지난 결제분의 실제는 그 달 통장에서 나간 카드대금입니다. 당월 결제분은 카드 사용내역의 실제 사용액이고, 실제(진행)는 사용내역이 주기 마지막 날 전에 끝난 경우입니다. 당월 이후는 당월을 제외한 최근 3개월 결제분 평균입니다.</p>
+      <p class="cf-note">당월 25일 통장에서 나가는 카드대금은 전월 6일부터 당월 5일까지의 사용분입니다. 지난 결제분의 실제는 그 달 통장에서 나간 카드대금입니다. 당월 결제분은 카드 사용내역의 실제 사용액이고, 실제(진행)는 사용내역이 주기 마지막 날 전에 끝난 경우입니다. 당월 이후는 당월을 제외한 최근 12개월 결제분 평균이고, 12개월이 안 되면 있는 결제분 전부의 평균입니다(2026년 7월 결제분은 설립 직후 부분 주기라 제외).</p>
       <div class="tbl-wrap"><table class="cf">
         <tr><th style="text-align:left">결제일</th><th style="text-align:left">사용 기간</th><th class="num">금액</th><th style="text-align:center">구분</th><th style="text-align:left">근거</th></tr>
         ${body}

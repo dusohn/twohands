@@ -364,14 +364,14 @@
       "source": "현대카드 매출내역 (11월 이용분, 사용자가 보낸 파일) · 11/06~11/30"
     }
   ],
-  "updatedAt": "2026-12-01T14:47:48+09:00",
+  "updatedAt": "2026-12-01T14:50:34+09:00",
   "assumptions": [
     "통장 잔액과 통장 입출금은 농협 법인통장(****6481) 빠른조회입니다. 자비스의 통장 숫자는 쓰지 않습니다.",
     "카드 사용액은 자비스 카드 내역입니다. 자비스를 읽지 못하면 마지막으로 저장한 카드 금액을 유지합니다.",
     "카드 대금은 결제 기준입니다. 당월 25일 통장에서 나가는 카드대금은 전월 6일부터 당월 5일까지의 사용분입니다.",
     "끝난 결제주기의 금액은 그 달 통장에서 실제로 나간 카드대금입니다. 일별 사용 자료가 없는 달만 전월 사용액으로 대신합니다.",
     "당월 25일 카드대금은 그 결제주기의 실제 사용액입니다. 카드 사용내역 파일(data/card_tx_*.json), data/card_cycles.json, 자비스 승인 내역 중 가장 최근 것을 쓰고, 파일이 끝난 뒤부터 주기 마지막 날까지는 아직 들어 있지 않습니다. 사용액 자료가 없으면 아래 평균을 씁니다.",
-    "당월 이후 달의 카드대금 예상은 당월을 제외한 최근 3개월 결제분(12월 기준 9·10·11월 25일 결제분)의 평균입니다.",
+    "당월 이후 달의 카드대금 예상은 당월을 제외한 최근 12개월 결제분의 평균입니다. 12개월이 안 되면 있는 결제분 전부의 평균입니다. 법인 설립 직후의 부분 주기인 2026년 7월 결제분(161,080원)은 빼고 8월 결제분부터 셉니다.",
     "예정 매출의 통장 입금은 공급가액에 부가세 10%를 더한 금액입니다.",
     "예정 지출의 통장 출금은 공급가액에 부가세 10%를 더한 금액입니다.",
     "예정 매출과 예정 지출은 화면에서 저장하면 data/plans.json에 기록됩니다.",
@@ -382,17 +382,27 @@
     "적요에 정기예금이 들어 있는 출금은 지출이 아닙니다. 원금과 세후 이자는 만기에 통장으로 돌아오는 것으로 보고, 세전 이자에서 법인세 원천징수 14%와 지방소득세 1.4%(합계 15.4%)를 뗍니다. 금리는 data/deposits.json에 둡니다.",
     "이번 계산은 자비스를 읽지 못해, 카드 사용액과 카드 구성을 마지막으로 저장한 금액으로 유지합니다."
   ],
-  "baseExpense": 6645774,
+  "baseExpense": 6391476,
   "currentMonthCard": 1939668,
-  "nextMonthCard": 6645774,
+  "nextMonthCard": 6391476,
   "cardCycles": [
+    {
+      "billMonth": "2026-08",
+      "from": "2026-07-06",
+      "to": "2026-08-05",
+      "amount": 5628584,
+      "status": "실제",
+      "source": "통장 출금 실제",
+      "averaged": true
+    },
     {
       "billMonth": "2026-09",
       "from": "2026-08-06",
       "to": "2026-09-05",
       "amount": 7456887,
       "status": "실제",
-      "source": "통장 출금 실제"
+      "source": "통장 출금 실제",
+      "averaged": true
     },
     {
       "billMonth": "2026-10",
@@ -400,7 +410,8 @@
       "to": "2026-10-05",
       "amount": 3088141,
       "status": "실제",
-      "source": "통장 출금 실제"
+      "source": "통장 출금 실제",
+      "averaged": true
     },
     {
       "billMonth": "2026-11",
@@ -408,7 +419,8 @@
       "to": "2026-11-05",
       "amount": 9392293,
       "status": "실제",
-      "source": "통장 출금 실제"
+      "source": "통장 출금 실제",
+      "averaged": true
     },
     {
       "billMonth": "2026-12",
@@ -425,16 +437,16 @@
       "billMonth": "2027-01",
       "from": "2026-12-06",
       "to": "2027-01-05",
-      "amount": 6645774,
+      "amount": 6391476,
       "status": "예상",
-      "source": "당월 제외 최근 3개월 결제분 평균"
+      "source": "당월 제외 최근 12개월(최대) 결제분 평균"
     }
   ],
   "monthComplete": false,
   "depletion": {
     "year": 2029,
-    "month": 2,
-    "day": 9
+    "month": 3,
+    "day": 10
   },
   "plans": [
     {
@@ -755,10 +767,10 @@
       "status": "예정",
       "sales": 27000000,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 29700000,
-      "bankOut": 12245774,
-      "endCash": 42740640,
+      "bankOut": 11991476,
+      "endCash": 42994938,
       "income": [
         {
           "name": "NRV",
@@ -769,7 +781,7 @@
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "12/06~1/05 사용분 · 예상"
         },
         {
@@ -785,15 +797,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 36094866,
+      "bankOut": 6391476,
+      "endCash": 36603462,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "1/06~2/05 사용분 · 예상"
         }
       ]
@@ -804,15 +816,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 29449092,
+      "bankOut": 6391476,
+      "endCash": 30211986,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "2/06~3/05 사용분 · 예상"
         }
       ]
@@ -823,10 +835,10 @@
       "status": "예정",
       "sales": 42000000,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 46200000,
-      "bankOut": 9345774,
-      "endCash": 66303318,
+      "bankOut": 9091476,
+      "endCash": 67320510,
       "income": [
         {
           "name": "AX 잔금",
@@ -837,7 +849,7 @@
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "3/06~4/05 사용분 · 예상"
         },
         {
@@ -853,15 +865,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 59657544,
+      "bankOut": 6391476,
+      "endCash": 60929034,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "4/06~5/05 사용분 · 예상"
         }
       ]
@@ -872,15 +884,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 53011770,
+      "bankOut": 6391476,
+      "endCash": 54537558,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "5/06~6/05 사용분 · 예상"
         }
       ]
@@ -891,15 +903,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 10845774,
-      "endCash": 42165996,
+      "bankOut": 10591476,
+      "endCash": 43946082,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "6/06~7/05 사용분 · 예상"
         },
         {
@@ -915,15 +927,15 @@
       "status": "예정",
       "sales": 0,
       "purchase": 10000000,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 17645774,
-      "endCash": 24520222,
+      "bankOut": 17391476,
+      "endCash": 26554606,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "7/06~8/05 사용분 · 예상"
         },
         {
@@ -939,15 +951,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 17874448,
+      "bankOut": 6391476,
+      "endCash": 20163130,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "8/06~9/05 사용분 · 예상"
         }
       ]
@@ -958,10 +970,10 @@
       "status": "예정",
       "sales": 50000000,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 55000000,
-      "bankOut": 6645774,
-      "endCash": 66228674,
+      "bankOut": 6391476,
+      "endCash": 68771654,
       "income": [
         {
           "name": "MES",
@@ -972,7 +984,7 @@
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "9/06~10/05 사용분 · 예상"
         }
       ]
@@ -983,10 +995,10 @@
       "status": "예정",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 51535490,
-      "bankOut": 6645774,
-      "endCash": 111118390,
+      "bankOut": 6391476,
+      "endCash": 113915668,
       "income": [
         {
           "name": "정기예금",
@@ -1002,7 +1014,7 @@
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "10/06~11/05 사용분 · 예상"
         }
       ]
@@ -1013,15 +1025,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 104472616,
+      "bankOut": 6391476,
+      "endCash": 107524192,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "11/06~12/05 사용분 · 예상"
         }
       ]
@@ -1032,15 +1044,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 11645774,
-      "endCash": 92826842,
+      "bankOut": 11391476,
+      "endCash": 96132716,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "12/06~1/05 사용분 · 예상"
         },
         {
@@ -1056,15 +1068,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 86181068,
+      "bankOut": 6391476,
+      "endCash": 89741240,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "1/06~2/05 사용분 · 예상"
         }
       ]
@@ -1075,15 +1087,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 79535294,
+      "bankOut": 6391476,
+      "endCash": 83349764,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "2/06~3/05 사용분 · 예상"
         }
       ]
@@ -1094,15 +1106,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 72889520,
+      "bankOut": 6391476,
+      "endCash": 76958288,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "3/06~4/05 사용분 · 예상"
         }
       ]
@@ -1113,15 +1125,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 66243746,
+      "bankOut": 6391476,
+      "endCash": 70566812,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "4/06~5/05 사용분 · 예상"
         }
       ]
@@ -1132,15 +1144,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 59597972,
+      "bankOut": 6391476,
+      "endCash": 64175336,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "5/06~6/05 사용분 · 예상"
         }
       ]
@@ -1151,15 +1163,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 52952198,
+      "bankOut": 6391476,
+      "endCash": 57783860,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "6/06~7/05 사용분 · 예상"
         }
       ]
@@ -1170,15 +1182,15 @@
       "status": "예정",
       "sales": 0,
       "purchase": 10000000,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 17645774,
-      "endCash": 35306424,
+      "bankOut": 17391476,
+      "endCash": 40392384,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "7/06~8/05 사용분 · 예상"
         },
         {
@@ -1194,15 +1206,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 28660650,
+      "bankOut": 6391476,
+      "endCash": 34000908,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "8/06~9/05 사용분 · 예상"
         }
       ]
@@ -1213,15 +1225,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 22014876,
+      "bankOut": 6391476,
+      "endCash": 27609432,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "9/06~10/05 사용분 · 예상"
         }
       ]
@@ -1232,15 +1244,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 15369102,
+      "bankOut": 6391476,
+      "endCash": 21217956,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "10/06~11/05 사용분 · 예상"
         }
       ]
@@ -1251,15 +1263,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 8723328,
+      "bankOut": 6391476,
+      "endCash": 14826480,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "11/06~12/05 사용분 · 예상"
         }
       ]
@@ -1270,15 +1282,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": 2077554,
+      "bankOut": 6391476,
+      "endCash": 8435004,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "12/06~1/05 사용분 · 예상"
         }
       ]
@@ -1289,15 +1301,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": -4568220,
+      "bankOut": 6391476,
+      "endCash": 2043528,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "1/06~2/05 사용분 · 예상"
         }
       ]
@@ -1308,15 +1320,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": -11213994,
+      "bankOut": 6391476,
+      "endCash": -4347948,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "2/06~3/05 사용분 · 예상"
         }
       ]
@@ -1327,15 +1339,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": -17859768,
+      "bankOut": 6391476,
+      "endCash": -10739424,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "3/06~4/05 사용분 · 예상"
         }
       ]
@@ -1346,15 +1358,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": -24505542,
+      "bankOut": 6391476,
+      "endCash": -17130900,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "4/06~5/05 사용분 · 예상"
         }
       ]
@@ -1365,15 +1377,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": -31151316,
+      "bankOut": 6391476,
+      "endCash": -23522376,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "5/06~6/05 사용분 · 예상"
         }
       ]
@@ -1384,15 +1396,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": -37797090,
+      "bankOut": 6391476,
+      "endCash": -29913852,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "6/06~7/05 사용분 · 예상"
         }
       ]
@@ -1403,15 +1415,15 @@
       "status": "예정",
       "sales": 0,
       "purchase": 10000000,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 17645774,
-      "endCash": -55442864,
+      "bankOut": 17391476,
+      "endCash": -47305328,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "7/06~8/05 사용분 · 예상"
         },
         {
@@ -1427,15 +1439,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": -62088638,
+      "bankOut": 6391476,
+      "endCash": -53696804,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "8/06~9/05 사용분 · 예상"
         }
       ]
@@ -1446,15 +1458,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": -68734412,
+      "bankOut": 6391476,
+      "endCash": -60088280,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "9/06~10/05 사용분 · 예상"
         }
       ]
@@ -1465,15 +1477,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": -75380186,
+      "bankOut": 6391476,
+      "endCash": -66479756,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "10/06~11/05 사용분 · 예상"
         }
       ]
@@ -1484,15 +1496,15 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6645774,
+      "card": 6391476,
       "bankIn": 0,
-      "bankOut": 6645774,
-      "endCash": -82025960,
+      "bankOut": 6391476,
+      "endCash": -72871232,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
-          "amount": 6645774,
+          "amount": 6391476,
           "note": "11/06~12/05 사용분 · 예상"
         }
       ]

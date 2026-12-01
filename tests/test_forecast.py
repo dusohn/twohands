@@ -70,7 +70,7 @@ class ForecastTest(unittest.TestCase):
             PlannedSale(2026, 11, 30, 56_000_000),
             PlannedSale(2027, 4, 30, 42_000_000),
         ]
-        forecast = build_forecast(actuals, date(2026, 10, 12), 33_571_393, plans)
+        forecast = build_forecast(actuals, date(2026, 10, 12), 33_571_393, plans, first_card_cycle=(2026, 7))
         apply_actual_balances(forecast["rows"], balances)
         # Finished cycles are the card bills paid from the bank in Jul, Aug, Sep.
         # The Oct cycle (9/06~10/05) ended but has no statement, so it is skipped.
@@ -120,16 +120,16 @@ class ForecastTest(unittest.TestCase):
         ]
         so_far = CardCycle(2026, 12, 1_457_638, date(2026, 11, 24), False, "현대카드 매출내역")
         forecast = build_forecast(actuals, date(2026, 12, 1), 29_206_082, [], card_cycles=[so_far])
-        # Later months: average of the Sep, Oct, Nov bills (December excluded).
-        self.assertEqual(forecast["baseExpense"], 6_645_774)
+        # Later months: average of every bill before December (Aug–Nov, fewer than 12).
+        self.assertEqual(forecast["baseExpense"], 6_391_476)
         # December itself is the usage actually recorded, not max(average, usage).
         self.assertEqual(forecast["currentMonthCard"], 1_457_638)
-        self.assertEqual(forecast["nextMonthCard"], 6_645_774)
+        self.assertEqual(forecast["nextMonthCard"], 6_391_476)
         by = {(row["year"], row["month"]): row for row in forecast["rows"]}
         self.assertNotEqual(by[(2026, 12)]["card"], 7_992_038)
         self.assertEqual(by[(2026, 12)]["bankOut"], 1_457_638)
         self.assertEqual(by[(2026, 12)]["expense"][0]["note"], "11/06~12/05 사용분 · 실제 사용액")
-        self.assertEqual(by[(2027, 1)]["bankOut"], 6_645_774)
+        self.assertEqual(by[(2027, 1)]["bankOut"], 6_391_476)
         self.assertEqual(by[(2026, 11)]["card"], 9_392_293)
         cycles = {item["billMonth"]: item for item in forecast["cardCycles"]}
         self.assertEqual(cycles["2026-12"]["usedSoFar"], 1_457_638)
@@ -148,8 +148,8 @@ class ForecastTest(unittest.TestCase):
         self.assertEqual(closed["currentMonthCard"], 2_100_000)
         december = next(row for row in closed["rows"] if (row["year"], row["month"]) == (2026, 12))
         self.assertEqual(december["bankOut"], 2_100_000)
-        # The current month stays out of the average (Sep, Oct, Nov).
-        self.assertEqual(closed["baseExpense"], 6_645_774)
+        # The current month stays out of the average (Aug–Nov).
+        self.assertEqual(closed["baseExpense"], 6_391_476)
 
         # After the 25th the bill paid from the bank is the bill; nothing more is added.
         paid = [*actuals[:-1], month(2026, 12, bank_out=2_000_000, card_paid=2_000_000, card_bill_paid=2_000_000)]
@@ -158,6 +158,29 @@ class ForecastTest(unittest.TestCase):
         self.assertEqual(after["currentMonthCard"], 2_000_000)
         self.assertEqual(december["bankOut"], 2_000_000)
         self.assertEqual(december["endCash"], 27_206_082)
+
+    def test_later_months_average_up_to_twelve_bills_from_the_first_full_cycle(self):
+        actuals = [month(2026, 7, card_paid=161_080)]
+        actuals += [month(2026, 8, card_paid=5_628_584), month(2026, 9, card_paid=7_456_887)]
+        actuals += [month(2026, 10, card_paid=3_088_141), month(2026, 11, card_paid=9_392_293), month(2026, 12)]
+        forecast = build_forecast(actuals, date(2026, 12, 1), 29_206_082, [], first_card_cycle=(2026, 8))
+        # July is a partial start-up cycle and is left out: Aug, Sep, Oct, Nov.
+        self.assertEqual(forecast["baseExpense"], 6_391_476)
+        averaged = [item["billMonth"] for item in forecast["cardCycles"] if item.get("averaged")]
+        self.assertEqual(averaged, ["2026-08", "2026-09", "2026-10", "2026-11"])
+        with_july = build_forecast(actuals, date(2026, 12, 1), 29_206_082, [], first_card_cycle=(2026, 7))
+        self.assertEqual(with_july["baseExpense"], 5_145_397)
+
+        # With more than twelve bills only the last twelve count.
+        many = []
+        for index in range(15):
+            year, mon = divmod(index + 7, 12)
+            many.append(month(2026 + year, mon + 1, card_paid=1_000_000 if index < 3 else 2_000_000))
+        year, mon = divmod(15 + 7, 12)
+        many.append(month(2026 + year, mon + 1))
+        capped = build_forecast(many, date(2026 + year, mon + 1, 1), 10_000_000, [], first_card_cycle=(2026, 8))
+        self.assertEqual(capped["baseExpense"], 2_000_000)
+        self.assertEqual(len([item for item in capped["cardCycles"] if item.get("averaged")]), 12)
 
     def test_a_prepayment_before_the_25th_is_not_the_whole_bill(self):
         actuals = [

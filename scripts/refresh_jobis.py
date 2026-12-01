@@ -42,6 +42,9 @@ VAT_SETTLED_PATH = ROOT / "data" / "vat_settled.json"
 DEPOSITS_PATH = ROOT / "data" / "deposits.json"
 CARD_CYCLES_PATH = ROOT / "data" / "card_cycles.json"
 CARD_TX_GLOB = "card_tx_*.json"
+# 법인은 2026년 7월에 시작했습니다. 7월 25일 결제분(161,080원, 6/06~7/05 주기)은
+# 설립 직후 며칠뿐인 부분 주기라 평균에서 빼고, 8월 25일 결제분부터 셉니다.
+FIRST_CARD_CYCLE = (2026, 8)
 BANK_PATH = ROOT / "data" / "bank_nh.json"
 OUTPUT_PATH = ROOT / "data" / "cashflow.json"
 KST = ZoneInfo("Asia/Seoul")
@@ -55,7 +58,7 @@ ASSUMPTIONS = [
     "카드 대금은 결제 기준입니다. 당월 25일 통장에서 나가는 카드대금은 전월 6일부터 당월 5일까지의 사용분입니다.",
     "끝난 결제주기의 금액은 그 달 통장에서 실제로 나간 카드대금입니다. 일별 사용 자료가 없는 달만 전월 사용액으로 대신합니다.",
     "당월 25일 카드대금은 그 결제주기의 실제 사용액입니다. 카드 사용내역 파일(data/card_tx_*.json), data/card_cycles.json, 자비스 승인 내역 중 가장 최근 것을 쓰고, 파일이 끝난 뒤부터 주기 마지막 날까지는 아직 들어 있지 않습니다. 사용액 자료가 없으면 아래 평균을 씁니다.",
-    "당월 이후 달의 카드대금 예상은 당월을 제외한 최근 3개월 결제분(12월 기준 9·10·11월 25일 결제분)의 평균입니다.",
+    "당월 이후 달의 카드대금 예상은 당월을 제외한 최근 12개월 결제분의 평균입니다. 12개월이 안 되면 있는 결제분 전부의 평균입니다. 법인 설립 직후의 부분 주기인 2026년 7월 결제분(161,080원)은 빼고 8월 결제분부터 셉니다.",
     "예정 매출의 통장 입금은 공급가액에 부가세 10%를 더한 금액입니다.",
     "예정 지출의 통장 출금은 공급가액에 부가세 10%를 더한 금액입니다.",
     "예정 매출과 예정 지출은 화면에서 저장하면 data/plans.json에 기록됩니다.",
@@ -189,6 +192,7 @@ def forecast_document(
         settled_vat=load_settled_vat(),
         time_deposits=_time_deposit_models(deposits),
         card_cycles=_card_cycle_models(cycle_usage),
+        first_card_cycle=FIRST_CARD_CYCLE,
     )
     apply_actual_balances(forecast["rows"], balances)
     updated = dict(cash)
