@@ -254,7 +254,6 @@ function depositKpis(data) {
   );
   const first = deposits[0];
   const bits = [];
-  if (deposits.length === 1 && first.rate != null) bits.push(`금리 ${esc(String(first.rate))}%`);
   if (deposits.length === 1 && first.maturity) bits.push(`만기 ${esc(first.maturity)}`);
   if (deposits.length !== 1) bits.push(`${deposits.length}건`);
   const label = bits.length ? `정기예금 (${bits.join(" · ")})` : "정기예금";
@@ -278,8 +277,7 @@ function cardBillKpi(data) {
   const cycle = (data.cardCycles || []).find((item) => item.billMonth === label);
   const actual = cycle && cycle.status && cycle.status !== "예상";
   const status = actual ? "" : " 예상";
-  const until = actual && cycle.usedAsOf && cycle.usedAsOf < cycle.to ? ` · ${Number(cycle.usedAsOf.slice(5, 7))}/${cycle.usedAsOf.slice(8, 10)}까지 실제` : "";
-  return `<div class="kpi"><div class="k">${month}월 25일 카드대금${status} (${esc(cycleWindow(label))}${until})</div><div class="v neg">${fmt(data.currentMonthCard)}원</div></div>`;
+  return `<div class="kpi"><div class="k">${month}월 25일 카드대금${status}</div><div class="v neg">${fmt(data.currentMonthCard)}원</div></div>`;
 }
 
 function renderDashboard(data, rows) {
