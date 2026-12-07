@@ -60,7 +60,7 @@ ASSUMPTIONS = [
     "끝난 현대 결제주기의 금액은 그 달 통장에서 나간 현대 카드대금입니다. 일별 사용 자료가 없는 달만 전월 사용액으로 대신합니다. 적요에 NH나 농협카드가 있는 출금은 농협 카드대금으로 따로 셉니다.",
     "당월 현대 카드대금은 그 결제주기의 실제 사용액입니다. 카드 사용내역 파일(data/card_tx_20*.json), data/card_cycles.json, 자비스 승인 내역 중 가장 최근 것을 쓰고, 파일이 끝난 뒤부터 주기 마지막 날까지는 아직 들어 있지 않습니다. 사용액 자료가 없으면 아래 평균을 씁니다.",
     "당월 이후 현대 카드대금 예상은 당월을 제외한 최근 12개월 결제분의 평균입니다. 12개월이 안 되면 있는 결제분 전부의 평균입니다. 법인 설립 직후의 부분 주기인 2026년 7월 결제분(161,080원)은 빼고 8월 결제분부터 셉니다.",
-    "농협 카드대금은 data/card_tx_nh_*.json 명세서의 청구액(원금+수수료)입니다. 이미 통장에서 나간 달은 통장 출금을 쓰고 명세서와 겹치면 두 번 넣지 않습니다. 당월 이후 예상은 명세서가 두 건 이상이면 당월을 제외한 최근 평균이고, 한 건뿐이면 그 청구액입니다. 할부 남은 회차는 해당 결제월에 따로 넣습니다.",
+    "농협 카드대금은 data/card_tx_nh_*.json 명세서의 청구액(원금+수수료)입니다. 이미 통장에서 나간 달은 통장 출금을 쓰고 명세서와 겹치면 두 번 넣지 않습니다. 당월 이후 예상은 명세서에서 일회성(oneOff) 거래를 수수료까지 뺀 정기 사용액이고, 명세서가 두 건 이상이면 당월을 제외한 최근 평균, 한 건뿐이면 그 금액입니다. 남은 거래의 수수료는 넣습니다. 할부 남은 회차는 해당 결제월에 따로 넣습니다.",
     "예정 매출의 통장 입금은 공급가액에 부가세 10%를 더한 금액입니다.",
     "예정 지출의 통장 출금은 공급가액에 부가세 10%를 더한 금액입니다.",
     "예정 매출과 예정 지출은 화면에서 저장하면 data/plans.json에 기록됩니다.",
@@ -522,11 +522,13 @@ def _nh_cycle_usage(docs: list[dict] | None, as_of: date | None = None) -> list[
             as_of_value = as_of
             complete = False
         source = str(doc.get("source") or "농협카드 이용대금명세서")
+        one_off = _one_off_total(doc)
         rows.append(
             {
                 "issuer": "nh",
                 "billMonth": f"{year}-{month:02d}",
                 "amount": amount,
+                "recurring": max(0, amount - one_off),
                 "asOf": as_of_value.isoformat() if as_of_value else str(doc.get("asOf") or ""),
                 "complete": complete,
                 "source": source,
@@ -558,6 +560,21 @@ def _nh_cycle_usage(docs: list[dict] | None, as_of: date | None = None) -> list[
                 }
             )
     return rows
+
+
+def _one_off_total(doc: dict) -> int:
+    """Billed amount (principal + fee) of transactions marked oneOff.
+
+    They stay in that month's bill but are left out of later-month estimates.
+    Fees on the other transactions are part of regular usage and stay in.
+    """
+    total = 0
+    for tx in doc.get("transactions") or []:
+        if isinstance(tx, dict) and tx.get("oneOff"):
+            value = tx.get("amount")
+            if isinstance(value, int) and not isinstance(value, bool):
+                total += value
+    return total
 
 
 def _nh_cycles_from_bank(months: list[dict], as_of: date) -> list[dict]:
@@ -698,6 +715,9 @@ def _clean_cycle(item: object) -> dict | None:
         "issuer": str(item.get("issuer") or "hyundai"),
         "payDay": int(item.get("payDay") or (28 if item.get("issuer") == "nh" else 25)),
     }
+    recurring = item.get("recurring")
+    if isinstance(recurring, int) and not isinstance(recurring, bool) and 0 <= recurring <= amount:
+        row["recurring"] = recurring
     start = str(item.get("from") or "")
     end = str(item.get("to") or "")
     if _valid_date(start):
@@ -766,6 +786,7 @@ def _card_cycle_models(items: list[dict]) -> list[CardCycle]:
                 source=str(item.get("source") or ""),
                 issuer=str(item.get("issuer") or "hyundai"),
                 pay_day=int(item.get("payDay") or (28 if item.get("issuer") == "nh" else 25)),
+                recurring=int(item["recurring"]) if isinstance(item.get("recurring"), int) else None,
             )
         )
     return models

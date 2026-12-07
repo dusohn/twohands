@@ -519,7 +519,24 @@ class CardCycleTest(unittest.TestCase):
         december = next(row for row in updated["rows"] if (row["year"], row["month"]) == (2026, 12))
         self.assertEqual(december["card"], 2_465_928)
 
+    def test_nh_one_off_total_uses_billed_amount_including_fees(self):
+        from refresh_jobis import _one_off_total
+
+        self.assertEqual(
+            _one_off_total(
+                {
+                    "transactions": [
+                        {"merchant": "일상", "amount": 100_000, "fee": 1_000},
+                        {"merchant": "AIRBNB", "amount": 1_076_684, "oneOff": True},
+                        {"merchant": "AIRBNB", "amount": 926_142, "oneOff": True},
+                    ]
+                }
+            ),
+            2_002_826,
+        )
+
     def test_hyundai_glob_does_not_read_nh_statement_files(self):
+
         from refresh_jobis import load_card_transactions, load_nh_card_transactions
 
         for doc in load_card_transactions():
@@ -562,7 +579,8 @@ class CardCycleTest(unittest.TestCase):
         self.assertEqual(updated["hyundaiCard"], 2_465_928)
         self.assertEqual(updated["nhCard"], 2_356_726)
         self.assertEqual(updated["currentMonthCard"], 4_822_654)
-        self.assertEqual(updated["nhBase"], 2_356_726)
+        # AIRBNB 런던 두 건(수수료 포함 2,002,826)은 일회성이라 이후 달 예상에서 뺍니다.
+        self.assertEqual(updated["nhBase"], 353_900)
         december = next(row for row in updated["rows"] if (row["year"], row["month"]) == (2026, 12))
         self.assertEqual(
             next(line for line in december["expense"] if line["name"] == "농협 카드대금")["amount"],

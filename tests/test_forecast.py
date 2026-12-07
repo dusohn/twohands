@@ -576,6 +576,36 @@ class ForecastTest(unittest.TestCase):
             2_356_726,
         )
 
+    def test_nh_one_off_transactions_are_left_out_of_later_month_estimates(self):
+        actuals = [month(2026, 11), month(2026, 12)]
+        forecast = build_forecast(
+            actuals,
+            date(2026, 12, 7),
+            10_000_000,
+            [],
+            card_cycles=[
+                CardCycle(
+                    2026, 12, 2_356_726, as_of=date(2026, 12, 2), complete=True,
+                    source="농협카드 이용대금명세서", issuer="nh", pay_day=28,
+                    recurring=353_900,
+                ),
+            ],
+        )
+        self.assertEqual(forecast["nhCard"], 2_356_726)
+        self.assertEqual(forecast["currentMonthCard"], 2_356_726)
+        self.assertEqual(forecast["nhBase"], 353_900)
+        self.assertEqual(forecast["nextMonthCard"], 353_900)
+        december = next(row for row in forecast["rows"] if row["year"] == 2026 and row["month"] == 12)
+        self.assertEqual(
+            next(line for line in december["expense"] if line["name"] == "농협 카드대금")["amount"],
+            2_356_726,
+        )
+        january = next(row for row in forecast["rows"] if row["year"] == 2027 and row["month"] == 1)
+        self.assertEqual(
+            next(line for line in january["expense"] if line["name"] == "농협 카드대금")["amount"],
+            353_900,
+        )
+
     def test_bank_only_nh_payment_is_not_the_future_estimate(self):
         actuals = [
             month(2026, 11, card_paid=22_000, card_bill_paid=22_000, nh_card_paid=22_000, nh_bill_paid=22_000),

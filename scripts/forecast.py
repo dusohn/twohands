@@ -91,6 +91,9 @@ class CardCycle:
     source: str = ""
     issuer: str = "hyundai"
     pay_day: int = 25
+    # Amount that repeats every month: the bill minus one-off transactions
+    # (with their fees). None means the whole amount repeats.
+    recurring: int | None = None
 
 
 # Owner's rule: the bill paid on the 25th of M covers M-1/06 through M/05.
@@ -443,6 +446,11 @@ def _installment_extras(cycles: list[CardCycle]) -> dict[tuple[int, int], int]:
     return extras
 
 
+def _recurring(item: CardCycle) -> int:
+    """Repeating part of a statement; one-off transactions are left out of estimates."""
+    return item.amount if item.recurring is None else item.recurring
+
+
 def _nh_future_average(
     by_month: dict[tuple[int, int], MonthActual],
     known: dict[tuple[int, int], CardCycle],
@@ -460,14 +468,14 @@ def _nh_future_average(
     prior = [item for item in statements if _key(item.year, item.month) < current and item.complete]
     if len(prior) >= 2:
         prior = sorted(prior, key=lambda item: (item.year, item.month))[-AVERAGE_CYCLES:]
-        return half_up(Decimal(sum(item.amount for item in prior)) / Decimal(len(prior)))
+        return half_up(Decimal(sum(_recurring(item) for item in prior)) / Decimal(len(prior)))
     if prior:
         # One earlier statement: average would be just that one amount.
-        return prior[0].amount
+        return _recurring(prior[0])
     latest = [item for item in statements if item.complete]
     if latest:
         latest = max(latest, key=lambda item: (item.year, item.month, item.amount))
-        return latest.amount
+        return _recurring(latest)
     return _average_recent_cycles(by_month, known, as_of, issuer="nh")
 
 
