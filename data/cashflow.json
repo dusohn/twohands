@@ -364,7 +364,7 @@
       "source": "현대카드 매출내역 파일 합산 · 11/06~12/05"
     }
   ],
-  "updatedAt": "2026-12-07T13:25:42+09:00",
+  "updatedAt": "2026-12-07T13:32:36+09:00",
   "assumptions": [
     "통장 잔액과 통장 입출금은 농협 법인통장(****6481) 빠른조회입니다. 자비스의 통장 숫자는 쓰지 않습니다.",
     "카드 사용액은 자비스 카드 내역입니다. 자비스를 읽지 못하면 마지막으로 저장한 카드 금액을 유지합니다.",
@@ -442,8 +442,8 @@
   "monthComplete": false,
   "depletion": {
     "year": 2030,
-    "month": 1,
-    "day": 22
+    "month": 2,
+    "day": 14
   },
   "plans": [
     {
@@ -458,7 +458,7 @@
     },
     {
       "date": "2027-10-31",
-      "supply": 95000000,
+      "supply": 100000000,
       "note": "MES"
     }
   ],
@@ -945,17 +945,17 @@
       "year": 2027,
       "month": 10,
       "status": "예정",
-      "sales": 95000000,
+      "sales": 100000000,
       "purchase": 0,
       "card": 6391476,
-      "bankIn": 104500000,
+      "bankIn": 110000000,
       "bankOut": 6391476,
-      "endCash": 128745394,
+      "endCash": 134245394,
       "income": [
         {
           "name": "MES",
-          "amount": 104500000,
-          "note": "31일 · 공급가 95,000,000원 · 부가세 9,500,000원"
+          "amount": 110000000,
+          "note": "31일 · 공급가 100,000,000원 · 부가세 10,000,000원"
         }
       ],
       "expense": [
@@ -975,7 +975,7 @@
       "card": 6391476,
       "bankIn": 51535490,
       "bankOut": 6391476,
-      "endCash": 173889408,
+      "endCash": 179389408,
       "income": [
         {
           "name": "정기예금",
@@ -1005,7 +1005,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 167497932,
+      "endCash": 172997932,
       "income": [],
       "expense": [
         {
@@ -1023,8 +1023,8 @@
       "purchase": 0,
       "card": 6391476,
       "bankIn": 0,
-      "bankOut": 15891476,
-      "endCash": 151606456,
+      "bankOut": 16391476,
+      "endCash": 156606456,
       "income": [],
       "expense": [
         {
@@ -1034,7 +1034,7 @@
         },
         {
           "name": "매출 부가세",
-          "amount": 9500000,
+          "amount": 10000000,
           "note": "납부 예정"
         }
       ]
@@ -1048,7 +1048,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 145214980,
+      "endCash": 150214980,
       "income": [],
       "expense": [
         {
@@ -1067,7 +1067,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 138823504,
+      "endCash": 143823504,
       "income": [],
       "expense": [
         {
@@ -1086,7 +1086,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 132432028,
+      "endCash": 137432028,
       "income": [],
       "expense": [
         {
@@ -1105,7 +1105,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 126040552,
+      "endCash": 131040552,
       "income": [],
       "expense": [
         {
@@ -1124,7 +1124,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 119649076,
+      "endCash": 124649076,
       "income": [],
       "expense": [
         {
@@ -1143,7 +1143,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 113257600,
+      "endCash": 118257600,
       "income": [],
       "expense": [
         {
@@ -1162,7 +1162,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 106866124,
+      "endCash": 111866124,
       "income": [],
       "expense": [
         {
@@ -1181,7 +1181,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 100474648,
+      "endCash": 105474648,
       "income": [],
       "expense": [
         {
@@ -1200,7 +1200,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 94083172,
+      "endCash": 99083172,
       "income": [],
       "expense": [
         {
@@ -1219,7 +1219,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 87691696,
+      "endCash": 92691696,
       "income": [],
       "expense": [
         {
@@ -1238,7 +1238,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 81300220,
+      "endCash": 86300220,
       "income": [],
       "expense": [
         {
@@ -1257,7 +1257,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 74908744,
+      "endCash": 79908744,
       "income": [],
       "expense": [
         {
@@ -1276,7 +1276,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 68517268,
+      "endCash": 73517268,
       "income": [],
       "expense": [
         {
@@ -1295,7 +1295,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 62125792,
+      "endCash": 67125792,
       "income": [],
       "expense": [
         {
@@ -1314,7 +1314,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 55734316,
+      "endCash": 60734316,
       "income": [],
       "expense": [
         {
@@ -1333,7 +1333,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 49342840,
+      "endCash": 54342840,
       "income": [],
       "expense": [
         {
@@ -1352,7 +1352,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 42951364,
+      "endCash": 47951364,
       "income": [],
       "expense": [
         {
@@ -1371,7 +1371,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 36559888,
+      "endCash": 41559888,
       "income": [],
       "expense": [
         {
@@ -1390,7 +1390,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 30168412,
+      "endCash": 35168412,
       "income": [],
       "expense": [
         {
@@ -1409,7 +1409,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 23776936,
+      "endCash": 28776936,
       "income": [],
       "expense": [
         {
@@ -1428,7 +1428,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 17385460,
+      "endCash": 22385460,
       "income": [],
       "expense": [
         {
@@ -1447,7 +1447,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 10993984,
+      "endCash": 15993984,
       "income": [],
       "expense": [
         {
@@ -1466,7 +1466,7 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": 4602508,
+      "endCash": 9602508,
       "income": [],
       "expense": [
         {
@@ -1485,13 +1485,32 @@
       "card": 6391476,
       "bankIn": 0,
       "bankOut": 6391476,
-      "endCash": -1788968,
+      "endCash": 3211032,
       "income": [],
       "expense": [
         {
           "name": "카드 대금",
           "amount": 6391476,
           "note": "12/06~1/05 사용분 · 예상"
+        }
+      ]
+    },
+    {
+      "year": 2030,
+      "month": 2,
+      "status": "예상",
+      "sales": 0,
+      "purchase": 0,
+      "card": 6391476,
+      "bankIn": 0,
+      "bankOut": 6391476,
+      "endCash": -3180444,
+      "income": [],
+      "expense": [
+        {
+          "name": "카드 대금",
+          "amount": 6391476,
+          "note": "1/06~2/05 사용분 · 예상"
         }
       ]
     }
