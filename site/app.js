@@ -263,21 +263,37 @@ function depositKpis(data) {
       <div class="kpi"><div class="k">통장+정기예금</div><div class="v">${fmt(total)}원</div></div>`;
 }
 
-function cycleWindow(billMonth) {
-  const [year, month] = String(billMonth || "").split("-").map(Number);
+function cycleWindow(item) {
+  if (item && item.from && item.to) {
+    const from = String(item.from).slice(5).replace("-", "/");
+    const to = String(item.to).slice(5).replace("-", "/");
+    return `${from}~${to} 사용분`;
+  }
+  const billMonth = typeof item === "string" ? item : (item && item.billMonth) || "";
+  const [year, month] = String(billMonth).split("-").map(Number);
   if (!year || !month) return "";
   const prev = month === 1 ? 12 : month - 1;
-  return `${prev}/06~${month}/05 사용분`;
+  const issuer = item && item.issuer;
+  return issuer === "nh" ? `${prev}/03~${month}/02 사용분` : `${prev}/06~${month}/05 사용분`;
 }
 
 function cardBillKpi(data) {
   if (data.currentMonthCard == null) return "";
   const label = String(data.asOf || "").slice(0, 7);
   const month = Number(label.slice(5, 7));
-  const cycle = (data.cardCycles || []).find((item) => item.billMonth === label);
-  const actual = cycle && cycle.status && cycle.status !== "예상";
+  const bills = (data.cardBills || data.cardCycles || []).filter((item) => item.billMonth === label);
+  const cycle = bills[0] || (data.cardCycles || []).find((item) => item.billMonth === label);
+  const actual = bills.length
+    ? bills.every((item) => item.status && item.status !== "예상")
+    : cycle && cycle.status && cycle.status !== "예상";
   const status = actual ? "" : " 예상";
-  return `<div class="kpi"><div class="k">${month}월 25일 카드대금${status}</div><div class="v neg">${fmt(data.currentMonthCard)}원</div></div>`;
+  const nh = data.nhCard || 0;
+  const hyundai = data.hyundaiCard != null ? data.hyundaiCard : data.currentMonthCard - nh;
+  const title = nh ? `${month}월 카드대금${status}` : `${month}월 25일 카드대금${status}`;
+  const breakdown = nh
+    ? `<div class="k">현대 25일 ${fmt(hyundai)} · 농협 28일 ${fmt(nh)}</div>`
+    : "";
+  return `<div class="kpi"><div class="k">${title}</div><div class="v neg">${fmt(data.currentMonthCard)}원</div>${breakdown}</div>`;
 }
 
 function renderDashboard(data, rows) {
@@ -344,7 +360,7 @@ function renderDashboard(data, rows) {
     </div>
     <div class="cf-card"><h2>계산</h2>
       <ul class="assumptions">${(data.assumptions || []).map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
-      <p class="cf-note">당월 이후 월 카드대금 예상 ${fmt(data.baseExpense)}원 (당월 제외 최근 12개월 결제분 평균, 12개월 미만이면 있는 결제분 전부, 결제 기준 전월 6일~당월 5일 사용분).</p>
+      <p class="cf-note">당월 이후 월 카드대금 예상 ${fmt(data.baseExpense)}원${cardAverageNote(data)}</p>
     </div>`;
 }
 
@@ -454,15 +470,29 @@ function renderDetail(data, rows) {
     </div>`;
 }
 
+function cardAverageNote(data) {
+  const nh = data.nhBase || 0;
+  if (!nh && data.hyundaiBase == null) {
+    return " (당월 제외 최근 12개월 결제분 평균, 12개월 미만이면 있는 결제분 전부, 현대는 전월 6일~당월 5일 사용분).";
+  }
+  const hyundai = data.hyundaiBase != null ? data.hyundaiBase : Math.max(0, (data.baseExpense || 0) - nh);
+  if (!nh) {
+    return ` (현대 ${fmt(hyundai)}원, 당월 제외 최근 12개월 평균, 전월 6일~당월 5일 사용분).`;
+  }
+  return ` (현대 ${fmt(hyundai)}원: 당월 제외 최근 12개월 평균 · 농협 ${fmt(nh)}원: 명세서가 한 건이면 그 청구액, 두 건 이상이면 당월 제외 평균).`;
+}
+
 function cycleTable(data) {
-  const cycles = data.cardCycles || [];
+  const cycles = data.cardBills || data.cardCycles || [];
   if (!cycles.length) return "";
   const body = cycles
     .map((item) => {
       const [year, month] = String(item.billMonth).split("-").map(Number);
       const used = item.usedSoFar != null ? `${fmt(item.usedSoFar)}원 사용 (${esc(item.usedAsOf || "")} · ${esc(item.usedSource || "")})` : esc(item.source || "");
+      const issuer = item.issuerName || (item.issuer === "nh" ? "농협" : "현대");
+      const payDay = item.payDay || (item.issuer === "nh" ? 28 : 25);
       return `<tr>
-        <td>${year}년 ${month}월 25일</td>
+        <td>${issuer} ${year}년 ${month}월 ${payDay}일</td>
         <td>${esc(item.from)} ~ ${esc(item.to)}</td>
         <td class="num" style="font-weight:700">${fmt(item.amount)}</td>
         <td style="text-align:center">${esc(item.status)}</td>
@@ -472,8 +502,8 @@ function cycleTable(data) {
     .join("");
   return `
     <div class="cf-card">
-      <h2>결제주기별 카드대금 <span class="file-tag">전월 6일~당월 5일 사용분</span></h2>
-      <p class="cf-note">당월 25일 통장에서 나가는 카드대금은 전월 6일부터 당월 5일까지의 사용분입니다. 지난 결제분의 실제는 그 달 통장에서 나간 카드대금입니다. 당월 결제분은 카드 사용내역의 실제 사용액이고, 실제(진행)는 사용내역이 주기 마지막 날 전에 끝난 경우입니다. 당월 이후는 당월을 제외한 최근 12개월 결제분 평균이고, 12개월이 안 되면 있는 결제분 전부의 평균입니다(2026년 7월 결제분은 설립 직후 부분 주기라 제외).</p>
+      <h2>결제주기별 카드대금 <span class="file-tag">현대 전월 6일~당월 5일 · 농협 전월 3일~당월 2일</span></h2>
+      <p class="cf-note">카드대금은 현대와 농협을 더합니다. 현대는 당월 25일 출금이고 전월 6일부터 당월 5일까지의 사용분입니다. 농협은 결제일 25일·출금일 28일이고 전월 3일부터 당월 2일까지의 사용분입니다. 지난 현대 결제분의 실제는 그 달 통장에서 나간 현대 카드대금입니다. 당월 현대 결제분은 카드 사용내역의 실제 사용액이고, 농협 당월분은 명세서 청구액입니다. 당월 이후 현대는 당월 제외 최근 12개월 평균(2026년 7월 부분 주기는 제외)이고, 농협은 명세서가 한 건이면 그 청구액, 두 건 이상이면 당월 제외 평균입니다. 할부 남은 회차는 해당 결제월에 넣습니다.</p>
       <div class="tbl-wrap"><table class="cf">
         <tr><th style="text-align:left">결제일</th><th style="text-align:left">사용 기간</th><th class="num">금액</th><th style="text-align:center">구분</th><th style="text-align:left">근거</th></tr>
         ${body}

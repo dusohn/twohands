@@ -82,6 +82,7 @@ class PlansTest(unittest.TestCase):
                 "rows": [],
             },
             {"sales": [], "expenses": []},
+            nh_tx_docs=[]
         )
         october = next(row for row in updated["rows"] if row["month"] == 10)
         self.assertEqual(october["bankOut"], 0)
@@ -137,6 +138,7 @@ class PlansTest(unittest.TestCase):
                 "sales": [],
                 "expenses": [{"date": "2026-10-30", "supply": 4_500_000, "note": "침대구입"}],
             },
+            nh_tx_docs=[]
         )
         actual = next(row for row in updated["actuals"] if row["month"] == 10)
         forecast = next(row for row in updated["rows"] if row["month"] == 10)
@@ -172,6 +174,7 @@ class PlansTest(unittest.TestCase):
                 "sales": [{"date": "2026-11-30", "supply": 1_000_000}],
                 "expenses": [{"date": "2026-10-20", "supply": 2_000_000, "note": "외주"}],
             },
+            nh_tx_docs=[]
         )
         by = {(row["year"], row["month"]): row for row in updated["rows"]}
         self.assertEqual(by[(2026, 10)]["bankOut"], 2_200_000)

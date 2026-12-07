@@ -41,7 +41,8 @@ PLANS_PATH = ROOT / "data" / "plans.json"
 VAT_SETTLED_PATH = ROOT / "data" / "vat_settled.json"
 DEPOSITS_PATH = ROOT / "data" / "deposits.json"
 CARD_CYCLES_PATH = ROOT / "data" / "card_cycles.json"
-CARD_TX_GLOB = "card_tx_*.json"
+CARD_TX_GLOB = "card_tx_2*.json"
+NH_TX_GLOB = "card_tx_nh_*.json"
 # 법인은 2026년 7월에 시작했습니다. 7월 25일 결제분(161,080원, 6/06~7/05 주기)은
 # 설립 직후 며칠뿐인 부분 주기라 평균에서 빼고, 8월 25일 결제분부터 셉니다.
 FIRST_CARD_CYCLE = (2026, 8)
@@ -55,10 +56,11 @@ CARD_FALLBACK_NOTE = "이번 계산은 자비스를 읽지 못해, 카드 사용
 ASSUMPTIONS = [
     "통장 잔액과 통장 입출금은 농협 법인통장(****6481) 빠른조회입니다. 자비스의 통장 숫자는 쓰지 않습니다.",
     "카드 사용액은 자비스 카드 내역입니다. 자비스를 읽지 못하면 마지막으로 저장한 카드 금액을 유지합니다.",
-    "카드 대금은 결제 기준입니다. 당월 25일 통장에서 나가는 카드대금은 전월 6일부터 당월 5일까지의 사용분입니다.",
-    "끝난 결제주기의 금액은 그 달 통장에서 실제로 나간 카드대금입니다. 일별 사용 자료가 없는 달만 전월 사용액으로 대신합니다.",
-    "당월 25일 카드대금은 그 결제주기의 실제 사용액입니다. 카드 사용내역 파일(data/card_tx_*.json), data/card_cycles.json, 자비스 승인 내역 중 가장 최근 것을 쓰고, 파일이 끝난 뒤부터 주기 마지막 날까지는 아직 들어 있지 않습니다. 사용액 자료가 없으면 아래 평균을 씁니다.",
-    "당월 이후 달의 카드대금 예상은 당월을 제외한 최근 12개월 결제분의 평균입니다. 12개월이 안 되면 있는 결제분 전부의 평균입니다. 법인 설립 직후의 부분 주기인 2026년 7월 결제분(161,080원)은 빼고 8월 결제분부터 셉니다.",
+    "카드 대금은 현대카드와 농협카드를 더합니다. 현대는 당월 25일 출금이고 전월 6일부터 당월 5일까지의 사용분입니다. 농협은 결제일 25일·출금일 28일이고, 전월 3일부터 당월 2일까지의 사용분입니다.",
+    "끝난 현대 결제주기의 금액은 그 달 통장에서 나간 현대 카드대금입니다. 일별 사용 자료가 없는 달만 전월 사용액으로 대신합니다. 적요에 NH나 농협카드가 있는 출금은 농협 카드대금으로 따로 셉니다.",
+    "당월 현대 카드대금은 그 결제주기의 실제 사용액입니다. 카드 사용내역 파일(data/card_tx_20*.json), data/card_cycles.json, 자비스 승인 내역 중 가장 최근 것을 쓰고, 파일이 끝난 뒤부터 주기 마지막 날까지는 아직 들어 있지 않습니다. 사용액 자료가 없으면 아래 평균을 씁니다.",
+    "당월 이후 현대 카드대금 예상은 당월을 제외한 최근 12개월 결제분의 평균입니다. 12개월이 안 되면 있는 결제분 전부의 평균입니다. 법인 설립 직후의 부분 주기인 2026년 7월 결제분(161,080원)은 빼고 8월 결제분부터 셉니다.",
+    "농협 카드대금은 data/card_tx_nh_*.json 명세서의 청구액(원금+수수료)입니다. 이미 통장에서 나간 달은 통장 출금을 쓰고 명세서와 겹치면 두 번 넣지 않습니다. 당월 이후 예상은 명세서가 두 건 이상이면 당월을 제외한 최근 평균이고, 한 건뿐이면 그 청구액입니다. 할부 남은 회차는 해당 결제월에 따로 넣습니다.",
     "예정 매출의 통장 입금은 공급가액에 부가세 10%를 더한 금액입니다.",
     "예정 지출의 통장 출금은 공급가액에 부가세 10%를 더한 금액입니다.",
     "예정 매출과 예정 지출은 화면에서 저장하면 data/plans.json에 기록됩니다.",
@@ -155,6 +157,7 @@ def forecast_document(
     deposits_doc: list | dict | None = None,
     card_cycles_doc: list | dict | None = None,
     card_tx_docs: list[dict] | None = None,
+    nh_tx_docs: list[dict] | None = None,
 ) -> dict:
     """Rebuild forecast rows from cashflow actuals and a plans document.
 
@@ -177,10 +180,17 @@ def forecast_document(
         _merge_deposit_items(cash.get("deposits") or [], _configured_deposits(deposits_doc)),
         as_of,
     )
+    previous_cycles = cash.get("cardCycleUsage") or []
     cycle_usage = _merge_cycle_usage(
         _configured_card_cycles(card_cycles_doc),
-        cash.get("cardCycleUsage") or [],
+        [item for item in previous_cycles if (item.get("issuer") or "hyundai") != "nh"],
         _card_tx_cycle_usage(card_tx_docs, as_of=as_of),
+        as_of=as_of,
+    )
+    nh_usage = _merge_cycle_usage(
+        [item for item in previous_cycles if item.get("issuer") == "nh"],
+        _nh_cycle_usage(nh_tx_docs, as_of=as_of),
+        _nh_cycles_from_bank(months, as_of),
         as_of=as_of,
     )
     forecast = build_forecast(
@@ -191,7 +201,7 @@ def forecast_document(
         expenses=expenses,
         settled_vat=load_settled_vat(),
         time_deposits=_time_deposit_models(deposits),
-        card_cycles=_card_cycle_models(cycle_usage),
+        card_cycles=_card_cycle_models(cycle_usage) + _card_cycle_models(nh_usage),
         first_card_cycle=FIRST_CARD_CYCLE,
     )
     apply_actual_balances(forecast["rows"], balances)
@@ -207,7 +217,12 @@ def forecast_document(
     updated["currentMonthCard"] = forecast["currentMonthCard"]
     updated["nextMonthCard"] = forecast["nextMonthCard"]
     updated["cardCycles"] = forecast["cardCycles"]
-    updated["cardCycleUsage"] = cycle_usage
+    updated["cardBills"] = forecast["cardBills"]
+    updated["hyundaiCard"] = forecast["hyundaiCard"]
+    updated["nhCard"] = forecast["nhCard"]
+    updated["hyundaiBase"] = forecast["hyundaiBase"]
+    updated["nhBase"] = forecast["nhBase"]
+    updated["cardCycleUsage"] = cycle_usage + nh_usage
     updated["monthComplete"] = forecast["monthComplete"]
     updated["depletion"] = forecast["depletion"]
     updated["plans"] = document["sales"]
@@ -333,6 +348,7 @@ def assemble_cashflow(
     deposits_doc: list | dict | None = None,
     card_cycles_doc: list | dict | None = None,
     card_tx_docs: list[dict] | None = None,
+    nh_tx_docs: list[dict] | None = None,
 ) -> dict:
     """Build a cashflow document from the last file, the NH account, and optional Jobis cards."""
     if "queriedOn" not in bank:
@@ -352,6 +368,7 @@ def assemble_cashflow(
         deposits_doc=configured,
         card_cycles_doc=card_cycles_doc,
         card_tx_docs=card_tx_docs,
+        nh_tx_docs=nh_tx_docs,
     )
 
 
@@ -447,9 +464,127 @@ def load_card_cycles(path: Path | None = None) -> list[dict]:
 
 
 def load_card_transactions(folder: Path | None = None) -> list[dict]:
-    """Card usage files (data/card_tx_*.json), e.g. a 현대카드 매출내역 export."""
+    """Hyundai card usage files (data/card_tx_20*.json). 농협 명세서는 넣지 않습니다."""
     base = folder or (ROOT / "data")
     return [json.loads(path.read_text(encoding="utf-8")) for path in sorted(base.glob(CARD_TX_GLOB))]
+
+
+def load_nh_card_transactions(folder: Path | None = None) -> list[dict]:
+    """농협 이용대금명세서 files (data/card_tx_nh_*.json)."""
+    base = folder or (ROOT / "data")
+    return [json.loads(path.read_text(encoding="utf-8")) for path in sorted(base.glob(NH_TX_GLOB))]
+
+
+def _is_nh_card_text(text: str) -> bool:
+    return "NH" in text or "농협카드" in text or "농협기업" in text
+
+
+def _paid_from_lines(row: dict, issuer: str) -> int:
+    nh = 0
+    for name, amount in _line_pairs(row.get("bankOutLines")):
+        if "카드" in name and _is_nh_card_text(name):
+            nh += amount
+    card_paid = int(row.get("cardPaid") or 0)
+    stored_nh = int(row.get("nhCardPaid") or 0)
+    stored_h = int(row.get("hyundaiCardPaid") or 0)
+    if issuer == "nh":
+        return stored_nh or nh
+    if stored_h:
+        return stored_h
+    if stored_nh or nh:
+        return max(0, card_paid - (stored_nh or nh))
+    return 0
+
+
+def _nh_cycle_usage(docs: list[dict] | None, as_of: date | None = None) -> list[dict]:
+    """Billing cycles from 농협 이용대금명세서 files, plus remaining installment months."""
+    if docs is None:
+        docs = load_nh_card_transactions()
+    rows = []
+    for doc in docs:
+        if not isinstance(doc, dict):
+            continue
+        label = str(doc.get("billMonth") or "")
+        parts = label.split("-")
+        if len(parts) != 2 or not all(part.isdigit() for part in parts):
+            continue
+        year, month = int(parts[0]), int(parts[1])
+        amount = doc.get("amount")
+        if isinstance(amount, bool) or not isinstance(amount, int) or amount < 0:
+            continue
+        coverage = doc.get("coverage") or {}
+        start_raw = str(coverage.get("from") or "")
+        end_raw = str(coverage.get("to") or "")
+        end = date.fromisoformat(end_raw) if _valid_date(end_raw) else None
+        complete = True
+        as_of_value = end
+        if as_of is not None and end is not None and end > as_of:
+            as_of_value = as_of
+            complete = False
+        source = str(doc.get("source") or "농협카드 이용대금명세서")
+        rows.append(
+            {
+                "issuer": "nh",
+                "billMonth": f"{year}-{month:02d}",
+                "amount": amount,
+                "asOf": as_of_value.isoformat() if as_of_value else str(doc.get("asOf") or ""),
+                "complete": complete,
+                "source": source,
+                "payDay": 28,
+                "from": start_raw,
+                "to": end_raw,
+            }
+        )
+        for inst in doc.get("futureInstallments") or []:
+            if not isinstance(inst, dict):
+                continue
+            bill = str(inst.get("billMonth") or "")
+            inst_amount = inst.get("amount")
+            inst_parts = bill.split("-")
+            if not isinstance(inst_amount, int) or inst_amount <= 0:
+                continue
+            if len(inst_parts) != 2 or not all(part.isdigit() for part in inst_parts):
+                continue
+            merchant = str(inst.get("merchant") or "").strip()
+            rows.append(
+                {
+                    "issuer": "nh",
+                    "billMonth": f"{int(inst_parts[0])}-{int(inst_parts[1]):02d}",
+                    "amount": inst_amount,
+                    "asOf": "",
+                    "complete": False,
+                    "source": f"{source} · 할부 잔여" + (f" ({merchant})" if merchant else ""),
+                    "payDay": 28,
+                }
+            )
+    return rows
+
+
+def _nh_cycles_from_bank(months: list[dict], as_of: date) -> list[dict]:
+    """Past 농협 카드 출금 already in the bank, so a statement is not added again."""
+    rows = []
+    for row in months:
+        year, month = int(row["year"]), int(row["month"])
+        paid = int(row.get("nhCardPaid") or 0) or _paid_from_lines(row, "nh")
+        if paid <= 0:
+            continue
+        if (year, month) > (as_of.year, as_of.month):
+            continue
+        start, end = cycle_range(year, month, "nh")
+        rows.append(
+            {
+                "issuer": "nh",
+                "billMonth": f"{year}-{month:02d}",
+                "amount": paid,
+                "asOf": end.isoformat() if (year, month) < (as_of.year, as_of.month) else as_of.isoformat(),
+                "complete": True,
+                "source": "통장 출금 실제",
+                "payDay": 28,
+                "from": start.isoformat(),
+                "to": end.isoformat(),
+            }
+        )
+    return rows
 
 
 def _card_tx_cycle_usage(docs: list[dict] | None, as_of: date | None = None) -> list[dict]:
@@ -560,23 +695,32 @@ def _clean_cycle(item: object) -> dict | None:
         "asOf": as_of if _valid_date(as_of) else "",
         "complete": bool(item.get("complete")),
         "source": str(item.get("source") or "").strip(),
+        "issuer": str(item.get("issuer") or "hyundai"),
+        "payDay": int(item.get("payDay") or (28 if item.get("issuer") == "nh" else 25)),
     }
+    start = str(item.get("from") or "")
+    end = str(item.get("to") or "")
+    if _valid_date(start):
+        row["from"] = start
+    if _valid_date(end):
+        row["to"] = end
     return row
 
 
 def _merge_cycle_usage(*groups: list, as_of: date | None = None) -> list[dict]:
     """One entry per bill month; the newer asOf wins, and a later group wins a tie."""
-    by_month: dict[str, dict] = {}
+    by_month: dict[tuple[str, str], dict] = {}
     for group in groups:
         for item in group or []:
             row = _clean_cycle(item)
             if row is None:
                 continue
-            old = by_month.get(row["billMonth"])
+            key = (row["issuer"], row["billMonth"])
+            old = by_month.get(key)
             if old is not None and (old["asOf"] or "") > (row["asOf"] or ""):
                 continue
-            by_month[row["billMonth"]] = row
-    rows = sorted(by_month.values(), key=lambda row: row["billMonth"])
+            by_month[key] = row
+    rows = sorted(by_month.values(), key=lambda row: (row["billMonth"], row["issuer"]))
     if as_of is not None:
         year, month = as_of.year, as_of.month - 3
         if month < 1:
@@ -620,6 +764,8 @@ def _card_cycle_models(items: list[dict]) -> list[CardCycle]:
                 as_of=date.fromisoformat(item["asOf"]) if item.get("asOf") else None,
                 complete=bool(item.get("complete")),
                 source=str(item.get("source") or ""),
+                issuer=str(item.get("issuer") or "hyundai"),
+                pay_day=int(item.get("payDay") or (28 if item.get("issuer") == "nh" else 25)),
             )
         )
     return models
@@ -700,6 +846,10 @@ def _fill_bank_row(row: dict, txns: list[dict], live_balance: int | None) -> Non
     outgoing: dict[str, int] = defaultdict(int)
     card_paid = 0
     card_bill_paid = 0
+    hyundai_card_paid = 0
+    nh_card_paid = 0
+    hyundai_bill_paid = 0
+    nh_bill_paid = 0
     vat_paid = 0
     for tx in txns:
         name = tx["memo"] or tx["description"] or "미분류"
@@ -710,8 +860,17 @@ def _fill_bank_row(row: dict, txns: list[dict], live_balance: int | None) -> Non
             outgoing[name] += tx["withdrawal"]
             if "카드" in text:
                 card_paid += tx["withdrawal"]
+                is_nh = _is_nh_card_text(text)
+                if is_nh:
+                    nh_card_paid += tx["withdrawal"]
+                else:
+                    hyundai_card_paid += tx["withdrawal"]
                 if datetime.fromisoformat(tx["datetime"]).day >= CARD_PAY_DAY:
                     card_bill_paid += tx["withdrawal"]
+                    if is_nh:
+                        nh_bill_paid += tx["withdrawal"]
+                    else:
+                        hyundai_bill_paid += tx["withdrawal"]
             if "부가세" in text:
                 vat_paid += tx["withdrawal"]
     row["bankIn"] = sum(incoming.values())
@@ -720,6 +879,10 @@ def _fill_bank_row(row: dict, txns: list[dict], live_balance: int | None) -> Non
     row["bankOutLines"] = _sorted_lines(outgoing)
     row["cardPaid"] = card_paid
     row["cardBillPaid"] = card_bill_paid
+    row["hyundaiCardPaid"] = hyundai_card_paid
+    row["nhCardPaid"] = nh_card_paid
+    row["hyundaiBillPaid"] = hyundai_bill_paid
+    row["nhBillPaid"] = nh_bill_paid
     row["vatPaid"] = vat_paid
     if live_balance is not None:
         row["endCash"] = live_balance
@@ -1014,6 +1177,10 @@ def _month_actual(row: dict) -> MonthActual:
         vat_paid=int(row.get("vatPaid") or 0),
         bank_out_lines=_line_pairs(row.get("bankOutLines")),
         bank_in_lines=_line_pairs(row.get("bankInLines")),
+        hyundai_card_paid=int(row.get("hyundaiCardPaid") or 0) or _paid_from_lines(row, "hyundai"),
+        nh_card_paid=int(row.get("nhCardPaid") or 0) or _paid_from_lines(row, "nh"),
+        hyundai_bill_paid=int(row.get("hyundaiBillPaid") or 0),
+        nh_bill_paid=int(row.get("nhBillPaid") or 0),
     )
 
 

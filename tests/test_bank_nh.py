@@ -144,7 +144,7 @@ class BankFileTest(unittest.TestCase):
 class RefreshTest(unittest.TestCase):
     def test_jobis_outage_keeps_cards_and_uses_the_nh_balance(self):
         previous = _previous()
-        updated = assemble_cashflow(previous, _today_bank(), None, _plans())
+        updated = assemble_cashflow(previous, _today_bank(), None, _plans(), nh_tx_docs=[])
         self.assertEqual(updated["cashNow"], 88_114_537)
         self.assertEqual(updated["asOf"], "2026-11-25")
         self.assertEqual(updated["source"], "농협 통장 · 현대카드")
@@ -196,7 +196,7 @@ class RefreshTest(unittest.TestCase):
             "cardMix": [{"name": "항공", "amount": 8_100_000}],
             "cardMixMonth": "2026-10",
         }
-        updated = assemble_cashflow(_previous(), _today_bank(), cards, _plans())
+        updated = assemble_cashflow(_previous(), _today_bank(), cards, _plans(), nh_tx_docs=[])
         self.assertEqual(updated["cashNow"], 88_114_537)
         self.assertFalse(updated["cardFallback"])
         self.assertEqual(updated["source"], "농협 통장 · 자비스 카드")
@@ -217,7 +217,7 @@ class RefreshTest(unittest.TestCase):
             "cardMix": [{"name": "기존", "amount": 1}],
             "cardMixMonth": "2026-10",
         }
-        updated = assemble_cashflow(_previous(), _today_bank(), cards, _plans())
+        updated = assemble_cashflow(_previous(), _today_bank(), cards, _plans(), nh_tx_docs=[])
         self.assertTrue(updated["cardFallback"])
         self.assertEqual(updated["cashNow"], 88_114_537)
         self.assertEqual(updated["currentMonthCard"], 5_391_204)
@@ -229,7 +229,7 @@ class RefreshTest(unittest.TestCase):
         previous = _previous()
         previous["actuals"][-1]["sales"] = 0
         plans = {"sales": [{"date": "2026-11-30", "supply": 56_000_000, "note": "AX 중도금"}], "expenses": []}
-        updated = assemble_cashflow(previous, _today_bank(), None, plans)
+        updated = assemble_cashflow(previous, _today_bank(), None, plans, nh_tx_docs=[])
         november = next(row for row in updated["actuals"] if row["month"] == 11)
         self.assertEqual(november["sales"], 56_000_000)
         forecast = next(row for row in updated["rows"] if row["month"] == 11)
@@ -249,7 +249,7 @@ class RefreshTest(unittest.TestCase):
                 "transactions": [],
             }
         )
-        updated = assemble_cashflow(previous, bank, None, _plans(), deposits_doc=[])
+        updated = assemble_cashflow(previous, bank, None, _plans(), deposits_doc=[], nh_tx_docs=[])
         november = next(row for row in updated["actuals"] if row["month"] == 11)
         december = next(row for row in updated["actuals"] if row["month"] == 12)
         self.assertEqual(november["bankIn"], 61_600_000)
@@ -278,7 +278,7 @@ class RefreshTest(unittest.TestCase):
                 *_today_bank()["transactions"],
             ],
         }
-        updated = assemble_cashflow(_previous(), bank, None, _plans())
+        updated = assemble_cashflow(_previous(), bank, None, _plans(), nh_tx_docs=[])
         self.assertEqual(updated["cashNow"], 29_172_844)
         self.assertEqual(updated["totalFunds"], 79_172_844)
         self.assertEqual(updated["baseExpense"], 5_391_204)
@@ -334,7 +334,7 @@ class RefreshTest(unittest.TestCase):
                 "transactions": [],
             }
         )
-        updated = assemble_cashflow(previous, bank, None, _plans())
+        updated = assemble_cashflow(previous, bank, None, _plans(), nh_tx_docs=[])
         self.assertEqual(updated["cashNow"], 29_000_000)
         self.assertEqual(updated["totalFunds"], 79_000_000)
         self.assertEqual(updated["deposits"][0]["principal"], 50_000_000)
@@ -358,7 +358,7 @@ class RefreshTest(unittest.TestCase):
         # forecast_document needs actuals to include the as-of month
         previous["actuals"].append(_month(2027, 11))
         previous["balances"]["2027-11"] = 80_000_000
-        updated = forecast_document(previous, {"sales": [], "expenses": []})
+        updated = forecast_document(previous, {"sales": [], "expenses": []}, nh_tx_docs=[])
         self.assertEqual(updated["deposits"], [])
         self.assertEqual(updated["totalFunds"], 80_000_000)
         november = next(row for row in updated["rows"] if row["year"] == 2027 and row["month"] == 11)
@@ -369,7 +369,7 @@ class RefreshTest(unittest.TestCase):
         cash["cashNow"] = 123
         cash["asOf"] = "2026-11-20"
         cash["actuals"][-1]["bankIn"] = 10
-        updated = forecast_document(cash, _plans())
+        updated = forecast_document(cash, _plans(), nh_tx_docs=[])
         self.assertEqual(updated["cashNow"], 123)
         self.assertEqual(updated["actuals"][-1]["bankIn"], 10)
         self.assertNotIn("자비스 숫자로", " ".join(updated["assumptions"]))
@@ -402,16 +402,19 @@ class CardCycleTest(unittest.TestCase):
 
     def test_bill_paid_on_the_25th_closes_the_november_cycle(self):
         cycles = {"cycles": [{"billMonth": "2026-12", "amount": 1_457_638, "asOf": "2026-11-24", "source": "현대카드"}]}
-        updated = assemble_cashflow(_previous(), self._paid_bank(), None, _plans(), deposits_doc=[], card_cycles_doc=cycles, card_tx_docs=[])
+        updated = assemble_cashflow(_previous(), self._paid_bank(), None, _plans(), deposits_doc=[], card_cycles_doc=cycles, card_tx_docs=[], nh_tx_docs=[])
         november = next(row for row in updated["actuals"] if row["month"] == 11)
         self.assertEqual(november["cardPaid"], 9_392_293)
         self.assertEqual(november["cardBillPaid"], 8_941_693)
         by = {item["billMonth"]: item for item in updated["cardCycles"]}
-        self.assertEqual(by["2026-11"]["amount"], 9_392_293)
+        self.assertEqual(by["2026-11"]["amount"], 9_370_293)
         self.assertEqual(by["2026-11"]["status"], "실제")
         self.assertEqual(by["2026-11"]["from"], "2026-10-06")
         self.assertEqual(by["2026-11"]["to"], "2026-11-05")
         # Later months: Aug, Sep, Oct bills (November, the current month, excluded).
+        # 11월 통장 카드출금 9,392,293원 중 NH기업카드 22,000원은 농협 카드대금이다.
+        self.assertEqual(updated["hyundaiCard"], 9_370_293)
+        self.assertEqual(updated["nhCard"], 22_000)
         self.assertEqual(updated["baseExpense"], 5_391_204)
         self.assertEqual(updated["currentMonthCard"], 9_392_293)
         self.assertEqual(updated["nextMonthCard"], 5_391_204)
@@ -429,18 +432,18 @@ class CardCycleTest(unittest.TestCase):
             "cycles": {(2026, 11): 6_600_000, (2026, 12): 2_000_000},
         }
         cycles = {"cycles": [{"billMonth": "2026-12", "amount": 1_457_638, "asOf": "2026-11-24", "source": "현대카드"}]}
-        updated = assemble_cashflow(_previous(), self._paid_bank(), cards, _plans(), deposits_doc=[], card_cycles_doc=cycles, card_tx_docs=[])
+        updated = assemble_cashflow(_previous(), self._paid_bank(), cards, _plans(), deposits_doc=[], card_cycles_doc=cycles, card_tx_docs=[], nh_tx_docs=[])
         usage = {item["billMonth"]: item for item in updated["cardCycleUsage"]}
         self.assertEqual(usage["2026-12"]["amount"], 2_000_000)
         self.assertFalse(usage["2026-12"]["complete"])
         self.assertTrue(usage["2026-11"]["complete"])
         # The bank bill beats Jobis usage for a month already paid.
         by = {item["billMonth"]: item for item in updated["cardCycles"]}
-        self.assertEqual(by["2026-11"]["amount"], 9_392_293)
+        self.assertEqual(by["2026-11"]["amount"], 9_370_293)
 
         later = self._paid_bank()
         later["queriedAt"] = "2026-11-27T06:40:00+09:00"
-        again = assemble_cashflow(updated, later, None, _plans(), deposits_doc=[], card_cycles_doc=cycles, card_tx_docs=[])
+        again = assemble_cashflow(updated, later, None, _plans(), deposits_doc=[], card_cycles_doc=cycles, card_tx_docs=[], nh_tx_docs=[])
         usage = {item["billMonth"]: item for item in again["cardCycleUsage"]}
         self.assertEqual(usage["2026-12"]["amount"], 2_000_000)
 
@@ -507,7 +510,7 @@ class CardCycleTest(unittest.TestCase):
                 "transactions": [],
             }
         )
-        updated = assemble_cashflow(previous, bank, None, _plans(), deposits_doc=[], card_cycles_doc=[])
+        updated = assemble_cashflow(previous, bank, None, _plans(), deposits_doc=[], card_cycles_doc=[], nh_tx_docs=[])
         self.assertEqual(updated["currentMonthCard"], 2_465_928)
         by = {item["billMonth"]: item for item in updated["cardCycles"]}
         self.assertEqual(by["2026-12"]["status"], "확정")
@@ -515,6 +518,57 @@ class CardCycleTest(unittest.TestCase):
         self.assertIn("12/05", by["2026-12"]["source"])
         december = next(row for row in updated["rows"] if (row["year"], row["month"]) == (2026, 12))
         self.assertEqual(december["card"], 2_465_928)
+
+    def test_hyundai_glob_does_not_read_nh_statement_files(self):
+        from refresh_jobis import load_card_transactions, load_nh_card_transactions
+
+        for doc in load_card_transactions():
+            self.assertNotEqual(doc.get("issuer"), "nh")
+            self.assertNotIn("농협카드", str(doc.get("source") or ""))
+        nh = load_nh_card_transactions()
+        self.assertTrue(nh)
+        self.assertEqual(nh[0]["issuer"], "nh")
+        self.assertEqual(nh[0]["amount"], 2_356_726)
+        self.assertEqual(nh[0]["card"], "M973")
+        raw = (ROOT / "data" / "card_tx_nh_2026-12.json").read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"\d{4}-\d{4}-\d{4}", raw))
+        self.assertNotIn("301-", raw)
+
+    def test_nh_statement_file_is_added_to_the_december_bill(self):
+        from refresh_jobis import load_nh_card_transactions
+
+        previous = _previous()
+        previous["actuals"][-1].update(bankOut=9_392_293, cardPaid=9_392_293, cardBillPaid=8_941_693)
+        previous["actuals"][-2]["cardPaid"] = 3_088_141
+        previous["cardCycleUsage"] = []
+        bank = parse_bank_nh(
+            {
+                "account": "****6481",
+                "queriedAt": "2026-12-07T06:37:00+09:00",
+                "balance": 29_206_082,
+                "available": 29_206_082,
+                "transactions": [],
+            }
+        )
+        updated = assemble_cashflow(
+            previous,
+            bank,
+            None,
+            _plans(),
+            deposits_doc=[],
+            card_cycles_doc=[],
+            nh_tx_docs=load_nh_card_transactions(),
+        )
+        self.assertEqual(updated["hyundaiCard"], 2_465_928)
+        self.assertEqual(updated["nhCard"], 2_356_726)
+        self.assertEqual(updated["currentMonthCard"], 4_822_654)
+        self.assertEqual(updated["nhBase"], 2_356_726)
+        december = next(row for row in updated["rows"] if (row["year"], row["month"]) == (2026, 12))
+        self.assertEqual(
+            next(line for line in december["expense"] if line["name"] == "농협 카드대금")["amount"],
+            2_356_726,
+        )
+        self.assertIn("28일 출금", next(line for line in december["expense"] if line["name"] == "농협 카드대금")["note"])
 
     def test_jobis_card_approvals_are_bucketed_by_billing_cycle(self):
         from jobis_client import _billing_month

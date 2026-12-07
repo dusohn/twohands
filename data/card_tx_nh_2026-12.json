@@ -1,0 +1,78 @@
+{
+  "issuer": "nh",
+  "source": "농협카드 이용대금명세서 (사용자가 보낸 파일)",
+  "card": "M973",
+  "cardLabel": "BIZ WITH POINT",
+  "coverage": {
+    "from": "2026-11-03",
+    "to": "2026-12-02"
+  },
+  "billMonth": "2026-12",
+  "payDate": "2026-12-25",
+  "withdrawDate": "2026-12-28",
+  "principal": 2351782,
+  "fees": 4944,
+  "amount": 2356726,
+  "note": "금액은 청구원금에 수수료를 더한 청구액입니다. 카드번호 끝 네 자리는 명세서에 없고, 이용카드 코드만 M973입니다. 결제계좌는 저장하지 않습니다.",
+  "transactions": [
+    {
+      "date": "2026-11-02",
+      "merchant": "알림톡이용료면제(10월분)",
+      "amount": 0,
+      "principal": 0,
+      "fee": 0
+    },
+    {
+      "date": "2026-11-03",
+      "merchant": "카카오T_주식회사 카카오모빌리티",
+      "amount": 23000,
+      "principal": 23000,
+      "fee": 0
+    },
+    {
+      "date": "2026-11-10",
+      "merchant": "AIRBNB * HMQJP25XZM [LONDON]",
+      "amount": 1076684,
+      "principal": 1074026,
+      "fee": 2658,
+      "foreignAmount": 1059796.0
+    },
+    {
+      "date": "2026-11-10",
+      "merchant": "AIRBNB * HMPTRZ2C8H [LONDON]",
+      "amount": 926142,
+      "principal": 923856,
+      "fee": 2286,
+      "foreignAmount": 674.42
+    },
+    {
+      "date": "2026-11-21",
+      "merchant": "현대아울렛 송도점(스케쳐스의류)",
+      "amount": 134100,
+      "principal": 134100,
+      "fee": 0
+    },
+    {
+      "date": "2026-11-21",
+      "merchant": "현대아울렛 송도점(이케아)",
+      "amount": 99900,
+      "principal": 99900,
+      "fee": 0
+    },
+    {
+      "date": "2026-11-22",
+      "merchant": "우아한형제들",
+      "amount": 77000,
+      "principal": 77000,
+      "fee": 0
+    },
+    {
+      "date": "2026-11-28",
+      "merchant": "우아한형제들",
+      "amount": 19900,
+      "principal": 19900,
+      "fee": 0
+    }
+  ],
+  "futureInstallments": []
+}

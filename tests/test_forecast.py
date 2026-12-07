@@ -35,6 +35,10 @@ def month(
     vat_paid=0,
     bank_out_lines=(),
     card_bill_paid=0,
+    hyundai_card_paid=0,
+    nh_card_paid=0,
+    hyundai_bill_paid=0,
+    nh_bill_paid=0,
 ):
     return MonthActual(
         year,
@@ -48,6 +52,10 @@ def month(
         vat_paid,
         bank_out_lines,
         card_bill_paid=card_bill_paid,
+        hyundai_card_paid=hyundai_card_paid,
+        nh_card_paid=nh_card_paid,
+        hyundai_bill_paid=hyundai_bill_paid,
+        nh_bill_paid=nh_bill_paid,
     )
 
 
@@ -489,6 +497,104 @@ class ForecastTest(unittest.TestCase):
         self.assertIn("279,510", matured["income"][1]["note"])
         october = next(row for row in forecast["rows"] if row["year"] == 2027 and row["month"] == 10)
         self.assertEqual(matured["endCash"], october["endCash"] - matured["bankOut"] + 51_535_490)
+
+    def test_nh_cycle_is_the_third_through_the_second(self):
+        self.assertEqual(cycle_range(2026, 12, "nh"), (date(2026, 11, 3), date(2026, 12, 2)))
+        self.assertEqual(cycle_range(2026, 12), (date(2026, 11, 6), date(2026, 12, 5)))
+
+    def test_one_nh_statement_is_the_future_estimate_and_installments_stay_on_their_month(self):
+        actuals = [month(2026, 11), month(2026, 12)]
+        forecast = build_forecast(
+            actuals,
+            date(2026, 12, 7),
+            10_000_000,
+            [],
+            card_cycles=[
+                CardCycle(
+                    2026, 12, 2_356_726, as_of=date(2026, 12, 2), complete=True,
+                    source="농협카드 이용대금명세서", issuer="nh", pay_day=28,
+                ),
+                CardCycle(
+                    2027, 1, 100_000, complete=False,
+                    source="농협카드 이용대금명세서 · 할부 잔여 (가게)", issuer="nh", pay_day=28,
+                ),
+            ],
+        )
+        self.assertEqual(forecast["hyundaiCard"], 0)
+        self.assertEqual(forecast["nhCard"], 2_356_726)
+        self.assertEqual(forecast["currentMonthCard"], 2_356_726)
+        self.assertEqual(forecast["nhBase"], 2_356_726)
+        self.assertEqual(forecast["nextMonthCard"], 2_356_726)
+        december = next(row for row in forecast["rows"] if row["year"] == 2026 and row["month"] == 12)
+        self.assertEqual(
+            next(line for line in december["expense"] if line["name"] == "농협 카드대금")["amount"],
+            2_356_726,
+        )
+        january = next(row for row in forecast["rows"] if row["year"] == 2027 and row["month"] == 1)
+        self.assertEqual(
+            next(line for line in january["expense"] if line["name"] == "농협 카드대금")["amount"],
+            2_456_726,
+        )
+        self.assertEqual(january["card"], 2_456_726)
+
+    def test_hyundai_payment_on_the_25th_does_not_drop_the_unpaid_nh_bill(self):
+        actuals = [
+            month(2026, 11, card=5_000_000, card_paid=5_000_000, card_bill_paid=5_000_000),
+            month(
+                2026, 12,
+                bank_out=2_465_928,
+                card_paid=2_465_928,
+                card_bill_paid=2_465_928,
+                hyundai_card_paid=2_465_928,
+                hyundai_bill_paid=2_465_928,
+            ),
+        ]
+        forecast = build_forecast(
+            actuals,
+            date(2026, 12, 26),
+            20_000_000,
+            [],
+            card_cycles=[
+                CardCycle(
+                    2026, 12, 2_465_928, as_of=date(2026, 12, 5), complete=True,
+                    source="현대카드 매출내역", issuer="hyundai",
+                ),
+                CardCycle(
+                    2026, 12, 2_356_726, as_of=date(2026, 12, 2), complete=True,
+                    source="농협카드 이용대금명세서", issuer="nh", pay_day=28,
+                ),
+            ],
+        )
+        self.assertEqual(forecast["currentMonthCard"], 2_465_928 + 2_356_726)
+        december = next(row for row in forecast["rows"] if row["year"] == 2026 and row["month"] == 12)
+        names = [line["name"] for line in december["expense"]]
+        self.assertIn("농협 카드대금", names)
+        self.assertNotIn("현대 카드대금", names)
+        self.assertNotIn("카드 대금", names)
+        self.assertEqual(
+            next(line for line in december["expense"] if line["name"] == "농협 카드대금")["amount"],
+            2_356_726,
+        )
+
+    def test_bank_only_nh_payment_is_not_the_future_estimate(self):
+        actuals = [
+            month(2026, 11, card_paid=22_000, card_bill_paid=22_000, nh_card_paid=22_000, nh_bill_paid=22_000),
+            month(2026, 12),
+        ]
+        forecast = build_forecast(
+            actuals,
+            date(2026, 12, 7),
+            10_000_000,
+            [],
+            card_cycles=[
+                CardCycle(
+                    2026, 12, 2_356_726, as_of=date(2026, 12, 2), complete=True,
+                    source="농협카드 이용대금명세서", issuer="nh", pay_day=28,
+                ),
+            ],
+        )
+        self.assertEqual(forecast["nhBase"], 2_356_726)
+        self.assertNotEqual(forecast["nhBase"], 1_189_363)
 
 if __name__ == "__main__":
     unittest.main()
