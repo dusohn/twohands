@@ -271,7 +271,11 @@
       "bankInLines": [],
       "bankOutLines": [],
       "endCash": 29206082,
-      "cardBillPaid": 0
+      "cardBillPaid": 0,
+      "hyundaiCardPaid": 0,
+      "nhCardPaid": 0,
+      "hyundaiBillPaid": 0,
+      "nhBillPaid": 0
     }
   ],
   "balances": {
@@ -388,7 +392,7 @@
       "to": "2026-12-02"
     }
   ],
-  "updatedAt": "2026-12-07T15:49:33+09:00",
+  "updatedAt": "2026-12-07T15:50:15+09:00",
   "assumptions": [
     "통장 잔액과 통장 입출금은 농협 법인통장(****6481) 빠른조회입니다. 자비스의 통장 숫자는 쓰지 않습니다.",
     "카드 사용액은 자비스 카드 내역입니다. 자비스를 읽지 못하면 마지막으로 저장한 카드 금액을 유지합니다.",
@@ -482,6 +486,116 @@
       "source": "당월 제외 최근 12개월(최대) 결제분 평균"
     }
   ],
+  "cardBills": [
+    {
+      "issuer": "hyundai",
+      "issuerName": "현대",
+      "payDay": 25,
+      "billMonth": "2026-08",
+      "from": "2026-07-06",
+      "to": "2026-08-05",
+      "amount": 5628584,
+      "status": "실제",
+      "source": "통장 출금 실제",
+      "averaged": true
+    },
+    {
+      "issuer": "hyundai",
+      "issuerName": "현대",
+      "payDay": 25,
+      "billMonth": "2026-09",
+      "from": "2026-08-06",
+      "to": "2026-09-05",
+      "amount": 7456887,
+      "status": "실제",
+      "source": "통장 출금 실제",
+      "averaged": true
+    },
+    {
+      "issuer": "hyundai",
+      "issuerName": "현대",
+      "payDay": 25,
+      "billMonth": "2026-10",
+      "from": "2026-09-06",
+      "to": "2026-10-05",
+      "amount": 3088141,
+      "status": "실제",
+      "source": "통장 출금 실제",
+      "averaged": true
+    },
+    {
+      "issuer": "hyundai",
+      "issuerName": "현대",
+      "payDay": 25,
+      "billMonth": "2026-11",
+      "from": "2026-10-06",
+      "to": "2026-11-05",
+      "amount": 9370293,
+      "status": "실제",
+      "source": "통장 출금 실제",
+      "averaged": true
+    },
+    {
+      "issuer": "nh",
+      "issuerName": "농협",
+      "payDay": 28,
+      "billMonth": "2026-11",
+      "from": "2026-10-03",
+      "to": "2026-11-02",
+      "amount": 22000,
+      "status": "실제",
+      "source": "통장 출금 실제",
+      "averaged": true
+    },
+    {
+      "issuer": "hyundai",
+      "issuerName": "현대",
+      "payDay": 25,
+      "billMonth": "2026-12",
+      "from": "2026-11-06",
+      "to": "2026-12-05",
+      "amount": 2465928,
+      "status": "확정",
+      "source": "현대카드 매출내역 파일 합산 · 11/06~12/05"
+    },
+    {
+      "issuer": "nh",
+      "issuerName": "농협",
+      "payDay": 28,
+      "billMonth": "2026-12",
+      "from": "2026-11-03",
+      "to": "2026-12-02",
+      "amount": 2356726,
+      "status": "확정",
+      "source": "농협카드 이용대금명세서 (사용자가 보낸 파일)"
+    },
+    {
+      "issuer": "hyundai",
+      "issuerName": "현대",
+      "payDay": 25,
+      "billMonth": "2027-01",
+      "from": "2026-12-06",
+      "to": "2027-01-05",
+      "amount": 6385976,
+      "status": "예상",
+      "source": "당월 제외 최근 12개월(최대) 결제분 평균"
+    },
+    {
+      "issuer": "nh",
+      "issuerName": "농협",
+      "payDay": 28,
+      "billMonth": "2027-01",
+      "from": "2026-12-03",
+      "to": "2027-01-02",
+      "amount": 2356726,
+      "status": "예상",
+      "source": "당월 제외 최근 12개월(최대) 결제분 평균"
+    }
+  ],
+  "hyundaiCard": 2465928,
+  "nhCard": 2356726,
+  "hyundaiBase": 6385976,
+  "nhBase": 2356726,
   "monthComplete": false,
   "depletion": {
     "year": 2029,
@@ -1704,115 +1818,5 @@
         }
       ]
     }
-  ],
-  "cardBills": [
-    {
-      "issuer": "hyundai",
-      "issuerName": "현대",
-      "payDay": 25,
-      "billMonth": "2026-08",
-      "from": "2026-07-06",
-      "to": "2026-08-05",
-      "amount": 5628584,
-      "status": "실제",
-      "source": "통장 출금 실제",
-      "averaged": true
-    },
-    {
-      "issuer": "hyundai",
-      "issuerName": "현대",
-      "payDay": 25,
-      "billMonth": "2026-09",
-      "from": "2026-08-06",
-      "to": "2026-09-05",
-      "amount": 7456887,
-      "status": "실제",
-      "source": "통장 출금 실제",
-      "averaged": true
-    },
-    {
-      "issuer": "hyundai",
-      "issuerName": "현대",
-      "payDay": 25,
-      "billMonth": "2026-10",
-      "from": "2026-09-06",
-      "to": "2026-10-05",
-      "amount": 3088141,
-      "status": "실제",
-      "source": "통장 출금 실제",
-      "averaged": true
-    },
-    {
-      "issuer": "hyundai",
-      "issuerName": "현대",
-      "payDay": 25,
-      "billMonth": "2026-11",
-      "from": "2026-10-06",
-      "to": "2026-11-05",
-      "amount": 9370293,
-      "status": "실제",
-      "source": "통장 출금 실제",
-      "averaged": true
-    },
-    {
-      "issuer": "nh",
-      "issuerName": "농협",
-      "payDay": 28,
-      "billMonth": "2026-11",
-      "from": "2026-10-03",
-      "to": "2026-11-02",
-      "amount": 22000,
-      "status": "실제",
-      "source": "통장 출금 실제",
-      "averaged": true
-    },
-    {
-      "issuer": "hyundai",
-      "issuerName": "현대",
-      "payDay": 25,
-      "billMonth": "2026-12",
-      "from": "2026-11-06",
-      "to": "2026-12-05",
-      "amount": 2465928,
-      "status": "확정",
-      "source": "현대카드 매출내역 파일 합산 · 11/06~12/05"
-    },
-    {
-      "issuer": "nh",
-      "issuerName": "농협",
-      "payDay": 28,
-      "billMonth": "2026-12",
-      "from": "2026-11-03",
-      "to": "2026-12-02",
-      "amount": 2356726,
-      "status": "확정",
-      "source": "농협카드 이용대금명세서 (사용자가 보낸 파일)"
-    },
-    {
-      "issuer": "hyundai",
-      "issuerName": "현대",
-      "payDay": 25,
-      "billMonth": "2027-01",
-      "from": "2026-12-06",
-      "to": "2027-01-05",
-      "amount": 6385976,
-      "status": "예상",
-      "source": "당월 제외 최근 12개월(최대) 결제분 평균"
-    },
-    {
-      "issuer": "nh",
-      "issuerName": "농협",
-      "payDay": 28,
-      "billMonth": "2027-01",
-      "from": "2026-12-03",
-      "to": "2027-01-02",
-      "amount": 2356726,
-      "status": "예상",
-      "source": "당월 제외 최근 12개월(최대) 결제분 평균"
-    }
-  ],
-  "hyundaiCard": 2465928,
-  "nhCard": 2356726,
-  "hyundaiBase": 6385976,
-  "nhBase": 2356726
+  ]
 }
