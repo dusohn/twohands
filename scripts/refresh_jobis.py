@@ -15,7 +15,7 @@ import os
 import re
 import sys
 from collections import defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -180,7 +180,7 @@ def forecast_document(
     cycle_usage = _merge_cycle_usage(
         _configured_card_cycles(card_cycles_doc),
         cash.get("cardCycleUsage") or [],
-        _card_tx_cycle_usage(card_tx_docs),
+        _card_tx_cycle_usage(card_tx_docs, as_of=as_of),
         as_of=as_of,
     )
     forecast = build_forecast(
@@ -452,53 +452,79 @@ def load_card_transactions(folder: Path | None = None) -> list[dict]:
     return [json.loads(path.read_text(encoding="utf-8")) for path in sorted(base.glob(CARD_TX_GLOB))]
 
 
-def _card_tx_cycle_usage(docs: list[dict] | None) -> list[dict]:
-    """Billing-cycle sums from card usage files.
+def _card_tx_cycle_usage(docs: list[dict] | None, as_of: date | None = None) -> list[dict]:
+    """Billing-cycle sums from card usage files, merged without duplicate transactions.
 
     The bill paid on the 25th of M is usage from M-1/06 through M/05. A cycle
-    is reported only when the
-    file covers its first day. asOf is the last covered day of the cycle, and
-    complete means the file covers the whole cycle.
+    is reported when the combined coverage of the files includes its first day.
+    Overlapping rows (same date, time, merchant, and amount) count once. asOf is
+    the last day of the cycle covered so far, and complete means the combined
+    coverage reaches the cycle's last day. Transactions after as_of are ignored.
     """
     if docs is None:
         docs = load_card_transactions()
-    totals: dict[tuple[int, int], int] = defaultdict(int)
-    covered: dict[tuple[int, int], tuple[date, str]] = {}
+    intervals: list[tuple[date, date, str]] = []
+    unique: dict[tuple, tuple[date, int]] = {}
+    sources: dict[tuple[int, int], set[str]] = defaultdict(set)
     for doc in docs:
         coverage = doc.get("coverage") or {}
         start_raw, end_raw = str(coverage.get("from") or ""), str(coverage.get("to") or "")
         if not _valid_date(start_raw) or not _valid_date(end_raw):
             raise ValueError("카드 사용내역 파일에는 coverage.from과 coverage.to가 있어야 합니다.")
         start, end = date.fromisoformat(start_raw), date.fromisoformat(end_raw)
+        if as_of is not None and end > as_of:
+            end = as_of
+        if end < start:
+            continue
         source = str(doc.get("source") or "카드 사용내역")
+        intervals.append((start, end, source))
         for tx in doc.get("transactions") or []:
             raw = str(tx.get("date") or "")
             amount = tx.get("amount")
             if not _valid_date(raw) or isinstance(amount, bool) or not isinstance(amount, int):
                 continue
             day = date.fromisoformat(raw)
-            bill = billing_month(day)
             if not start <= day <= end:
                 continue
-            cycle_start, _ = cycle_range(*bill)
-            if cycle_start < start:
-                continue
-            totals[bill] += amount
-            if bill not in covered or covered[bill][0] < end:
-                covered[bill] = (end, source)
+            key = (raw, str(tx.get("time") or ""), str(tx.get("merchant") or ""), amount)
+            unique[key] = (day, amount)
+            sources[billing_month(day)].add(source)
+
+    def day_covered(day: date) -> bool:
+        return any(start <= day <= end for start, end, _ in intervals)
+
+    def contiguous_end(cycle_start: date, cycle_end: date) -> date | None:
+        if not day_covered(cycle_start):
+            return None
+        cursor = cycle_start
+        last = cycle_start
+        while cursor <= cycle_end:
+            if not day_covered(cursor):
+                break
+            last = cursor
+            cursor += timedelta(days=1)
+        return last
+
+    totals: dict[tuple[int, int], int] = defaultdict(int)
+    for day, amount in unique.values():
+        if day_covered(day):
+            totals[billing_month(day)] += amount
+
     rows = []
     for bill, amount in sorted(totals.items()):
-        end, source = covered.get(bill, (None, "카드 사용내역"))
-        if end is None:
+        cycle_start, cycle_end = cycle_range(*bill)
+        last = contiguous_end(cycle_start, cycle_end)
+        if last is None:
             continue
-        _, cycle_end = cycle_range(*bill)
+        names = sorted(sources.get(bill) or [])
+        label = names[0] if len(names) == 1 else "현대카드 매출내역 파일 합산"
         rows.append(
             {
                 "billMonth": f"{bill[0]}-{bill[1]:02d}",
                 "amount": amount,
-                "asOf": min(end, cycle_end).isoformat(),
-                "complete": end >= cycle_end,
-                "source": f"{source} · {cycle_range(*bill)[0].strftime('%m/%d')}~{min(end, cycle_end).strftime('%m/%d')}",
+                "asOf": last.isoformat(),
+                "complete": last >= cycle_end,
+                "source": f"{label} · {cycle_start.strftime('%m/%d')}~{last.strftime('%m/%d')}",
             }
         )
     return rows
