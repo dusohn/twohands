@@ -1,0 +1,147 @@
+{
+  "source": "현대카드 승인내역 (2026-12-14 파일)",
+  "card": "****4200",
+  "coverage": {
+    "from": "2026-11-29",
+    "to": "2026-12-14"
+  },
+  "note": "승인금액(원)입니다. 거절은 넣지 않았습니다. 11월·12월 매출내역과 같은 날·비슷한 금액은 이미 있으므로 넣지 않았습니다. 취소는 음수입니다.",
+  "transactions": [
+    {
+      "date": "2026-11-29",
+      "time": "14:22:56",
+      "merchant": "이니시스",
+      "amount": -34047,
+      "status": "취소",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "21:17:19",
+      "merchant": "GS25송도현대점",
+      "amount": 16400,
+      "status": "승인",
+      "billDate": "2026-12-25"
+    },
+    {
+      "date": "2026-12-06",
+      "time": "14:44:42",
+      "merchant": "커피화코지점",
+      "amount": 22800,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-09",
+      "time": "08:19:17",
+      "merchant": "한국정보통신",
+      "amount": 45810,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "09:36:37",
+      "merchant": "TEMU.COM",
+      "amount": 32816,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "12:24:46",
+      "merchant": "칭칭차이나",
+      "amount": 20000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "15:00:49",
+      "merchant": "Apple",
+      "amount": 20900,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "17:46:35",
+      "merchant": "개성손만두",
+      "amount": 38000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "21:25:41",
+      "merchant": "양계장집아들",
+      "amount": 16900,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "21:38:23",
+      "merchant": "GS25송도현대점",
+      "amount": 26700,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "01:09:51",
+      "merchant": "SKT",
+      "amount": 124970,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "14:01:34",
+      "merchant": "논뜰애밥상",
+      "amount": 49000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "14:13:11",
+      "merchant": "PIM카페",
+      "amount": 29000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "18:50:39",
+      "merchant": "타펠룬데에프엔비",
+      "amount": 178000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "08:58:43",
+      "merchant": "Netflix",
+      "amount": 7000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "11:39:08",
+      "merchant": "쿠팡_쿠페이",
+      "amount": 2177600,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "13:28:17",
+      "merchant": "TeslaKorea_운영",
+      "amount": 9900,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    }
+  ]
+}

@@ -611,7 +611,8 @@ def _card_tx_cycle_usage(docs: list[dict] | None, as_of: date | None = None) -> 
     is reported when the combined coverage of the files includes its first day.
     Overlapping rows (same date, time, merchant, and amount) count once. asOf is
     the last day of the cycle covered so far, and complete means the combined
-    coverage reaches the cycle's last day. Transactions after as_of are ignored.
+    coverage reaches the cycle's last day. A file dated after as_of is still
+    counted through its own coverage, so a newer card export is not dropped.
     """
     if docs is None:
         docs = load_card_transactions()
@@ -624,8 +625,6 @@ def _card_tx_cycle_usage(docs: list[dict] | None, as_of: date | None = None) -> 
         if not _valid_date(start_raw) or not _valid_date(end_raw):
             raise ValueError("카드 사용내역 파일에는 coverage.from과 coverage.to가 있어야 합니다.")
         start, end = date.fromisoformat(start_raw), date.fromisoformat(end_raw)
-        if as_of is not None and end > as_of:
-            end = as_of
         if end < start:
             continue
         source = str(doc.get("source") or "카드 사용내역")
