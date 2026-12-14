@@ -304,7 +304,7 @@ function renderDashboard(data, rows) {
   const minCash = Math.min(...rows.map((row) => row.endCash));
   const avgNet = net.reduce((sum, value) => sum + value, 0) / 12;
   const depletion = data.depletion
-    ? `${data.depletion.year}년 ${data.depletion.month}월 ${data.depletion.day}일께`
+    ? `${data.depletion.year}년 ${data.depletion.month}월 ${data.depletion.day}일`
     : "표시 기간 이후";
   const plans = planEditor("sales", state.sales, "입금 예정일", "매출 추가");
   const expenses = planEditor("expenses", state.expenses, "출금 예정일", "지출 추가");
@@ -317,7 +317,7 @@ function renderDashboard(data, rows) {
       <div class="kpi"><div class="k">12월말 현금</div><div class="v ${endCash < 0 ? "neg" : ""}">${fmt(endCash)}원</div></div>
       <div class="kpi"><div class="k">연중 최저 현금</div><div class="v ${minCash < 0 ? "neg" : ""}">${fmt(minCash)}원</div></div>
       <div class="kpi"><div class="k">월평균 순현금흐름</div><div class="v ${avgNet < 0 ? "neg" : "pos"}">${fmt(avgNet)}원</div></div>
-      <div class="kpi"><div class="k">잔고가 닿는 때</div><div class="v ${data.depletion ? "neg" : ""}">${esc(depletion)}</div></div>
+      <div class="kpi"><div class="k">잔고 소진 시점</div><div class="v ${data.depletion ? "neg" : ""}">${esc(depletion)}</div></div>
     </div>
     <div class="cf-card"><h2>월별 순현금흐름 · 기말현금 추이</h2>
       <p class="cf-note">막대: 월 순현금흐름(통장 입금−통장 출금) / 선: 기말 현금. 기초 ${fmt(opening[0])}원.</p>
