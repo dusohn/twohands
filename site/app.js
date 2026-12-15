@@ -288,12 +288,8 @@ function cardBillKpi(data) {
     : cycle && cycle.status && cycle.status !== "예상";
   const status = actual ? "" : " 예상";
   const nh = data.nhCard || 0;
-  const hyundai = data.hyundaiCard != null ? data.hyundaiCard : data.currentMonthCard - nh;
   const title = nh ? `${month}월 카드대금${status}` : `${month}월 25일 카드대금${status}`;
-  const breakdown = nh
-    ? `<div class="k">현대 25일 ${fmt(hyundai)}</div><div class="k">농협 28일 ${fmt(nh)}</div>`
-    : "";
-  return `<div class="kpi"><div class="k">${title}</div><div class="v neg">${fmt(data.currentMonthCard)}원</div>${breakdown}</div>`;
+  return `<div class="kpi"><div class="k">${title}</div><div class="v neg">${fmt(data.currentMonthCard)}원</div></div>`;
 }
 
 function renderDashboard(data, rows) {
