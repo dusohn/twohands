@@ -488,7 +488,7 @@ class CardCycleTest(unittest.TestCase):
         self.assertIn("합산", merged[0]["source"])
 
     def test_committed_card_file_sets_the_december_bill_on_every_refresh(self):
-        for name in ("card_tx_2026-11.json", "card_tx_2026-12.json"):
+        for name in ("card_tx_2026-11.json", "card_tx_2026-12.json", "card_tx_2026-12-14.json"):
             path = ROOT / "data" / name
             tx = json.loads(path.read_text(encoding="utf-8"))
             self.assertRegex(tx["card"], r"^\*{4}\d{4}$")
@@ -511,13 +511,18 @@ class CardCycleTest(unittest.TestCase):
             }
         )
         updated = assemble_cashflow(previous, bank, None, _plans(), deposits_doc=[], card_cycles_doc=[], nh_tx_docs=[])
-        self.assertEqual(updated["currentMonthCard"], 2_465_928)
+        # 12/05 GS25 16,400 added and 11/29 이니시스 취소 34,047 removed from the 12/25 bill.
+        self.assertEqual(updated["currentMonthCard"], 2_448_281)
         by = {item["billMonth"]: item for item in updated["cardCycles"]}
         self.assertEqual(by["2026-12"]["status"], "확정")
         self.assertEqual(by["2026-12"]["to"], "2026-12-05")
         self.assertIn("12/05", by["2026-12"]["source"])
         december = next(row for row in updated["rows"] if (row["year"], row["month"]) == (2026, 12))
-        self.assertEqual(december["card"], 2_465_928)
+        self.assertEqual(december["card"], 2_448_281)
+        usage = {item["billMonth"]: item for item in updated["cardCycleUsage"] if item.get("issuer", "hyundai") != "nh"}
+        self.assertEqual(usage["2027-01"]["amount"], 2_799_396)
+        self.assertEqual(usage["2027-01"]["asOf"], "2026-12-14")
+        self.assertFalse(usage["2027-01"]["complete"])
 
     def test_nh_one_off_total_uses_billed_amount_including_fees(self):
         from refresh_jobis import _one_off_total
@@ -576,9 +581,9 @@ class CardCycleTest(unittest.TestCase):
             card_cycles_doc=[],
             nh_tx_docs=load_nh_card_transactions(),
         )
-        self.assertEqual(updated["hyundaiCard"], 2_465_928)
+        self.assertEqual(updated["hyundaiCard"], 2_448_281)
         self.assertEqual(updated["nhCard"], 2_356_726)
-        self.assertEqual(updated["currentMonthCard"], 4_822_654)
+        self.assertEqual(updated["currentMonthCard"], 4_805_007)
         # AIRBNB 런던 두 건(수수료 포함 2,002,826)은 일회성이라 이후 달 예상에서 뺍니다.
         self.assertEqual(updated["nhBase"], 353_900)
         december = next(row for row in updated["rows"] if (row["year"], row["month"]) == (2026, 12))
