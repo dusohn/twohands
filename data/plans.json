@@ -16,11 +16,5 @@
       "note": "MES"
     }
   ],
-  "expenses": [
-    {
-      "date": "2026-12-25",
-      "supply": 1800000,
-      "note": "현탁 핸드폰"
-    }
-  ]
+  "expenses": []
 }
