@@ -1,16 +1,48 @@
 {
   "account": "****6481",
-  "queriedAt": "2026-12-29T06:34:54+09:00",
+  "queriedAt": "2026-12-29T08:40:29+09:00",
   "balance": 24836592,
   "available": 24836592,
   "transactions": [
     {
-      "datetime": "2026-12-28T23:29:00+09:00",
+      "datetime": "2026-12-28T19:29:10+09:00",
       "deposit": 0,
       "withdrawal": 2031728,
       "balanceAfter": 24836592,
-      "description": "출금",
-      "memo": "빠른조회 최종거래(시각·내용 미표시, 거래점 농협 001220)"
+      "description": "카드대금",
+      "memo": "현대카드대금"
+    },
+    {
+      "datetime": "2026-12-28T17:28:44+09:00",
+      "deposit": 0,
+      "withdrawal": 2356726,
+      "balanceAfter": 26868320,
+      "description": "NH카드대금",
+      "memo": "NH기업카드"
+    },
+    {
+      "datetime": "2026-12-27T10:51:21+09:00",
+      "deposit": 0,
+      "withdrawal": 310,
+      "balanceAfter": 29225046,
+      "description": "결산지방세",
+      "memo": ""
+    },
+    {
+      "datetime": "2026-12-27T10:51:21+09:00",
+      "deposit": 0,
+      "withdrawal": 3130,
+      "balanceAfter": 29225356,
+      "description": "결산법인세",
+      "memo": ""
+    },
+    {
+      "datetime": "2026-12-27T10:51:21+09:00",
+      "deposit": 22404,
+      "withdrawal": 0,
+      "balanceAfter": 29228486,
+      "description": "예금이자",
+      "memo": ""
     }
   ]
 }
