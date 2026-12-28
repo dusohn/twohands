@@ -264,23 +264,40 @@
       "sales": 0,
       "purchase": 0,
       "card": 0,
-      "bankIn": 0,
-      "bankOut": 2031728,
-      "cardPaid": 0,
+      "bankIn": 22404,
+      "bankOut": 4391894,
+      "cardPaid": 4388454,
       "vatPaid": 0,
-      "bankInLines": [],
+      "bankInLines": [
+        {
+          "name": "예금이자",
+          "amount": 22404
+        }
+      ],
       "bankOutLines": [
         {
-          "name": "빠른조회 최종거래(시각·내용 미표시, 거래점 농협 001220)",
+          "name": "NH기업카드",
+          "amount": 2356726
+        },
+        {
+          "name": "현대카드대금",
           "amount": 2031728
+        },
+        {
+          "name": "결산법인세",
+          "amount": 3130
+        },
+        {
+          "name": "결산지방세",
+          "amount": 310
         }
       ],
       "endCash": 24836592,
-      "cardBillPaid": 0,
-      "hyundaiCardPaid": 0,
-      "nhCardPaid": 0,
-      "hyundaiBillPaid": 0,
-      "nhBillPaid": 0
+      "cardBillPaid": 4388454,
+      "hyundaiCardPaid": 2031728,
+      "nhCardPaid": 2356726,
+      "hyundaiBillPaid": 2031728,
+      "nhBillPaid": 2356726
     }
   ],
   "balances": {
@@ -397,17 +414,16 @@
     {
       "billMonth": "2026-12",
       "amount": 2356726,
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-29",
       "complete": true,
-      "source": "농협카드 이용대금명세서 (사용자가 보낸 파일)",
+      "source": "통장 출금 실제",
       "issuer": "nh",
       "payDay": 28,
-      "recurring": 353900,
       "from": "2026-11-03",
       "to": "2026-12-02"
     }
   ],
-  "updatedAt": "2026-12-29T07:19:03+09:00",
+  "updatedAt": "2026-12-29T08:43:08+09:00",
   "assumptions": [
     "통장 잔액과 통장 입출금은 농협 법인통장(****6481) 빠른조회입니다. 자비스의 통장 숫자는 쓰지 않습니다.",
     "카드 사용액은 자비스 카드 내역입니다. 자비스를 읽지 못하면 마지막으로 저장한 카드 금액을 유지합니다.",
@@ -426,9 +442,9 @@
     "적요에 정기예금이 들어 있는 출금은 지출이 아닙니다. 원금과 세후 이자는 만기에 통장으로 돌아오는 것으로 보고, 세전 이자에서 법인세 원천징수 14%와 지방소득세 1.4%(합계 15.4%)를 뗍니다. 금리는 data/deposits.json에 둡니다.",
     "이번 계산은 자비스를 읽지 못해, 카드 사용액과 카드 구성을 마지막으로 저장한 금액으로 유지합니다."
   ],
-  "baseExpense": 6739876,
-  "currentMonthCard": 4805007,
-  "nextMonthCard": 6739876,
+  "baseExpense": 6407976,
+  "currentMonthCard": 4388454,
+  "nextMonthCard": 6407976,
   "cardCycles": [
     {
       "issuer": "hyundai",
@@ -485,9 +501,9 @@
       "billMonth": "2026-12",
       "from": "2026-11-06",
       "to": "2026-12-05",
-      "amount": 2448281,
-      "status": "확정",
-      "source": "현대카드 매출내역 파일 합산 · 11/06~12/05"
+      "amount": 2031728,
+      "status": "실제",
+      "source": "통장 출금 실제"
     },
     {
       "issuer": "hyundai",
@@ -569,9 +585,9 @@
       "billMonth": "2026-12",
       "from": "2026-11-06",
       "to": "2026-12-05",
-      "amount": 2448281,
-      "status": "확정",
-      "source": "현대카드 매출내역 파일 합산 · 11/06~12/05"
+      "amount": 2031728,
+      "status": "실제",
+      "source": "통장 출금 실제"
     },
     {
       "issuer": "nh",
@@ -581,8 +597,8 @@
       "from": "2026-11-03",
       "to": "2026-12-02",
       "amount": 2356726,
-      "status": "확정",
-      "source": "농협카드 이용대금명세서 (사용자가 보낸 파일)"
+      "status": "실제",
+      "source": "통장 출금 실제"
     },
     {
       "issuer": "hyundai",
@@ -602,20 +618,20 @@
       "billMonth": "2027-01",
       "from": "2026-12-03",
       "to": "2027-01-02",
-      "amount": 353900,
+      "amount": 22000,
       "status": "예상",
       "source": "당월 제외 최근 12개월(최대) 결제분 평균"
     }
   ],
-  "hyundaiCard": 2448281,
+  "hyundaiCard": 2031728,
   "nhCard": 2356726,
   "hyundaiBase": 6385976,
-  "nhBase": 353900,
+  "nhBase": 22000,
   "monthComplete": false,
   "depletion": {
-    "year": 2029,
-    "month": 11,
-    "day": 4
+    "year": 2030,
+    "month": 1,
+    "day": 20
   },
   "plans": [
     {
@@ -891,26 +907,37 @@
       "status": "진행",
       "sales": 0,
       "purchase": 0,
-      "card": 4805007,
-      "bankIn": 0,
-      "bankOut": 6836735,
-      "endCash": 20031585,
-      "income": [],
+      "card": 4388454,
+      "bankIn": 22404,
+      "bankOut": 4391894,
+      "endCash": 24836592,
+      "income": [
+        {
+          "name": "예금이자",
+          "amount": 22404,
+          "note": "통장 입금"
+        }
+      ],
       "expense": [
         {
-          "name": "빠른조회 최종거래(시각·내용 미표시, 거래점 농협 001220)",
+          "name": "NH기업카드",
+          "amount": 2356726,
+          "note": "통장 출금"
+        },
+        {
+          "name": "현대카드대금",
           "amount": 2031728,
           "note": "통장 출금"
         },
         {
-          "name": "현대 카드대금",
-          "amount": 2448281,
-          "note": "11/06~12/05 사용분 · 현대카드 매출내역 파일 합산 · 11/06~12/05"
+          "name": "결산법인세",
+          "amount": 3130,
+          "note": "통장 출금"
         },
         {
-          "name": "농협 카드대금",
-          "amount": 2356726,
-          "note": "11/03~12/02 사용분 · 28일 출금 · 농협카드 이용대금명세서 (사용자가 보낸 파일)"
+          "name": "결산지방세",
+          "amount": 310,
+          "note": "통장 출금"
         }
       ]
     },
@@ -920,10 +947,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 12339876,
-      "endCash": 7691709,
+      "bankOut": 12007976,
+      "endCash": 12828616,
       "income": [],
       "expense": [
         {
@@ -933,7 +960,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "12/03~1/02 사용분 · 28일 출금 · 예상"
         },
         {
@@ -949,10 +976,10 @@
       "status": "예정",
       "sales": 27000000,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 29700000,
-      "bankOut": 6739876,
-      "endCash": 30651833,
+      "bankOut": 6407976,
+      "endCash": 36120640,
       "income": [
         {
           "name": "NRV",
@@ -968,7 +995,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "1/03~2/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -979,10 +1006,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 23911957,
+      "bankOut": 6407976,
+      "endCash": 29712664,
       "income": [],
       "expense": [
         {
@@ -992,7 +1019,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "2/03~3/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1003,10 +1030,10 @@
       "status": "예정",
       "sales": 42000000,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 46200000,
-      "bankOut": 9439876,
-      "endCash": 60672081,
+      "bankOut": 9107976,
+      "endCash": 66804688,
       "income": [
         {
           "name": "AX 잔금",
@@ -1022,7 +1049,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "3/03~4/02 사용분 · 28일 출금 · 예상"
         },
         {
@@ -1038,10 +1065,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 53932205,
+      "bankOut": 6407976,
+      "endCash": 60396712,
       "income": [],
       "expense": [
         {
@@ -1051,7 +1078,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "4/03~5/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1062,10 +1089,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 47192329,
+      "bankOut": 6407976,
+      "endCash": 53988736,
       "income": [],
       "expense": [
         {
@@ -1075,7 +1102,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "5/03~6/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1086,10 +1113,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 10939876,
-      "endCash": 36252453,
+      "bankOut": 10607976,
+      "endCash": 43380760,
       "income": [],
       "expense": [
         {
@@ -1099,7 +1126,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "6/03~7/02 사용분 · 28일 출금 · 예상"
         },
         {
@@ -1115,10 +1142,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 29512577,
+      "bankOut": 6407976,
+      "endCash": 36972784,
       "income": [],
       "expense": [
         {
@@ -1128,7 +1155,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "7/03~8/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1139,10 +1166,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 22772701,
+      "bankOut": 6407976,
+      "endCash": 30564808,
       "income": [],
       "expense": [
         {
@@ -1152,7 +1179,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "8/03~9/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1163,10 +1190,10 @@
       "status": "예정",
       "sales": 95000000,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 104500000,
-      "bankOut": 6739876,
-      "endCash": 120532825,
+      "bankOut": 6407976,
+      "endCash": 128656832,
       "income": [
         {
           "name": "MES",
@@ -1182,7 +1209,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "9/03~10/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1193,10 +1220,10 @@
       "status": "예정",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 51535490,
-      "bankOut": 6739876,
-      "endCash": 165328439,
+      "bankOut": 6407976,
+      "endCash": 173784346,
       "income": [
         {
           "name": "정기예금",
@@ -1217,7 +1244,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "10/03~11/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1228,10 +1255,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 158588563,
+      "bankOut": 6407976,
+      "endCash": 167376370,
       "income": [],
       "expense": [
         {
@@ -1241,7 +1268,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "11/03~12/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1252,10 +1279,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 16239876,
-      "endCash": 142348687,
+      "bankOut": 15907976,
+      "endCash": 151468394,
       "income": [],
       "expense": [
         {
@@ -1265,7 +1292,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "12/03~1/02 사용분 · 28일 출금 · 예상"
         },
         {
@@ -1281,10 +1308,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 135608811,
+      "bankOut": 6407976,
+      "endCash": 145060418,
       "income": [],
       "expense": [
         {
@@ -1294,7 +1321,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "1/03~2/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1305,10 +1332,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 128868935,
+      "bankOut": 6407976,
+      "endCash": 138652442,
       "income": [],
       "expense": [
         {
@@ -1318,7 +1345,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "2/03~3/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1329,10 +1356,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 122129059,
+      "bankOut": 6407976,
+      "endCash": 132244466,
       "income": [],
       "expense": [
         {
@@ -1342,7 +1369,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "3/03~4/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1353,10 +1380,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 115389183,
+      "bankOut": 6407976,
+      "endCash": 125836490,
       "income": [],
       "expense": [
         {
@@ -1366,7 +1393,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "4/03~5/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1377,10 +1404,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 108649307,
+      "bankOut": 6407976,
+      "endCash": 119428514,
       "income": [],
       "expense": [
         {
@@ -1390,7 +1417,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "5/03~6/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1401,10 +1428,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 101909431,
+      "bankOut": 6407976,
+      "endCash": 113020538,
       "income": [],
       "expense": [
         {
@@ -1414,7 +1441,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "6/03~7/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1425,10 +1452,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 95169555,
+      "bankOut": 6407976,
+      "endCash": 106612562,
       "income": [],
       "expense": [
         {
@@ -1438,7 +1465,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "7/03~8/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1449,10 +1476,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 88429679,
+      "bankOut": 6407976,
+      "endCash": 100204586,
       "income": [],
       "expense": [
         {
@@ -1462,7 +1489,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "8/03~9/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1473,10 +1500,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 81689803,
+      "bankOut": 6407976,
+      "endCash": 93796610,
       "income": [],
       "expense": [
         {
@@ -1486,7 +1513,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "9/03~10/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1497,10 +1524,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 74949927,
+      "bankOut": 6407976,
+      "endCash": 87388634,
       "income": [],
       "expense": [
         {
@@ -1510,7 +1537,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "10/03~11/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1521,10 +1548,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 68210051,
+      "bankOut": 6407976,
+      "endCash": 80980658,
       "income": [],
       "expense": [
         {
@@ -1534,7 +1561,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "11/03~12/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1545,10 +1572,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 61470175,
+      "bankOut": 6407976,
+      "endCash": 74572682,
       "income": [],
       "expense": [
         {
@@ -1558,7 +1585,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "12/03~1/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1569,10 +1596,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 54730299,
+      "bankOut": 6407976,
+      "endCash": 68164706,
       "income": [],
       "expense": [
         {
@@ -1582,7 +1609,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "1/03~2/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1593,10 +1620,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 47990423,
+      "bankOut": 6407976,
+      "endCash": 61756730,
       "income": [],
       "expense": [
         {
@@ -1606,7 +1633,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "2/03~3/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1617,10 +1644,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 41250547,
+      "bankOut": 6407976,
+      "endCash": 55348754,
       "income": [],
       "expense": [
         {
@@ -1630,7 +1657,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "3/03~4/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1641,10 +1668,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 34510671,
+      "bankOut": 6407976,
+      "endCash": 48940778,
       "income": [],
       "expense": [
         {
@@ -1654,7 +1681,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "4/03~5/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1665,10 +1692,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 27770795,
+      "bankOut": 6407976,
+      "endCash": 42532802,
       "income": [],
       "expense": [
         {
@@ -1678,7 +1705,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "5/03~6/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1689,10 +1716,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 21030919,
+      "bankOut": 6407976,
+      "endCash": 36124826,
       "income": [],
       "expense": [
         {
@@ -1702,7 +1729,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "6/03~7/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1713,10 +1740,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 14291043,
+      "bankOut": 6407976,
+      "endCash": 29716850,
       "income": [],
       "expense": [
         {
@@ -1726,7 +1753,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "7/03~8/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1737,10 +1764,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 7551167,
+      "bankOut": 6407976,
+      "endCash": 23308874,
       "income": [],
       "expense": [
         {
@@ -1750,7 +1777,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "8/03~9/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1761,10 +1788,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": 811291,
+      "bankOut": 6407976,
+      "endCash": 16900898,
       "income": [],
       "expense": [
         {
@@ -1774,7 +1801,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "9/03~10/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1785,10 +1812,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": -5928585,
+      "bankOut": 6407976,
+      "endCash": 10492922,
       "income": [],
       "expense": [
         {
@@ -1798,7 +1825,7 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "10/03~11/02 사용분 · 28일 출금 · 예상"
         }
       ]
@@ -1809,10 +1836,10 @@
       "status": "예상",
       "sales": 0,
       "purchase": 0,
-      "card": 6739876,
+      "card": 6407976,
       "bankIn": 0,
-      "bankOut": 6739876,
-      "endCash": -12668461,
+      "bankOut": 6407976,
+      "endCash": 4084946,
       "income": [],
       "expense": [
         {
@@ -1822,8 +1849,32 @@
         },
         {
           "name": "농협 카드대금",
-          "amount": 353900,
+          "amount": 22000,
           "note": "11/03~12/02 사용분 · 28일 출금 · 예상"
+        }
+      ]
+    },
+    {
+      "year": 2030,
+      "month": 1,
+      "status": "예상",
+      "sales": 0,
+      "purchase": 0,
+      "card": 6407976,
+      "bankIn": 0,
+      "bankOut": 6407976,
+      "endCash": -2323030,
+      "income": [],
+      "expense": [
+        {
+          "name": "현대 카드대금",
+          "amount": 6385976,
+          "note": "12/06~1/05 사용분 · 예상"
+        },
+        {
+          "name": "농협 카드대금",
+          "amount": 22000,
+          "note": "12/03~1/02 사용분 · 28일 출금 · 예상"
         }
       ]
     }
