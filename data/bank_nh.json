@@ -1,7 +1,16 @@
 {
   "account": "****6481",
-  "queriedAt": "2026-12-23T06:35:07+09:00",
-  "balance": 29206082,
-  "available": 29206082,
-  "transactions": []
+  "queriedAt": "2026-12-28T23:29:42+09:00",
+  "balance": 24836592,
+  "available": 24836592,
+  "transactions": [
+    {
+      "datetime": "2026-12-28T23:29:00+09:00",
+      "deposit": 0,
+      "withdrawal": 2031728,
+      "balanceAfter": 24836592,
+      "description": "출금",
+      "memo": "빠른조회 최종거래(시각·내용 미표시, 거래점 농협 001220)"
+    }
+  ]
 }
