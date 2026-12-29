@@ -1,0 +1,403 @@
+{
+  "source": "현대카드 승인내역 (2026-12-29 파일)",
+  "card": "****4200",
+  "coverage": {
+    "from": "2026-12-15",
+    "to": "2026-12-29"
+  },
+  "note": "승인금액(원)입니다. 거절은 넣지 않았습니다. 12월 14일까지 저장한 거래는 넣지 않았습니다. 취소는 음수입니다.",
+  "transactions": [
+    {
+      "date": "2026-12-15",
+      "time": "13:24:10",
+      "merchant": "쿠팡_쿠페이",
+      "amount": 25800,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-15",
+      "time": "17:14:26",
+      "merchant": "CURSOR, AI POWERED IDE",
+      "amount": 31566,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-15",
+      "time": "21:58:33",
+      "merchant": "쿠팡_쿠페이",
+      "amount": 26260,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-16",
+      "time": "21:23:42",
+      "merchant": "GS25송도현대점",
+      "amount": 13600,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "18:48:42",
+      "merchant": "ANTHROPIC* CLAUDE SUB",
+      "amount": 30076,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "20:08:24",
+      "merchant": "현대아울렛송도점",
+      "amount": 215600,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "20:39:14",
+      "merchant": "포토이즘박스송도트리플점",
+      "amount": 12000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-18",
+      "time": "19:21:45",
+      "merchant": "마포서서갈비구월직영점",
+      "amount": 80600,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "08:49:25",
+      "merchant": "한국정보통신",
+      "amount": 54400,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "12:24:09",
+      "merchant": "한샘푸드마켓",
+      "amount": 70640,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "12:49:34",
+      "merchant": "우아한형제들",
+      "amount": 87000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "12:54:28",
+      "merchant": "우아한형제들",
+      "amount": 54000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "19:23:51",
+      "merchant": "현대아울렛송도점",
+      "amount": 112800,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "19:28:21",
+      "merchant": "이니시스",
+      "amount": 4000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "19:52:04",
+      "merchant": "현대아울렛송도점",
+      "amount": 8800,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "20:01:09",
+      "merchant": "현대아울렛송도점",
+      "amount": 119000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "20:19:58",
+      "merchant": "ZARA",
+      "amount": 91000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "20:32:13",
+      "merchant": "빅바이트컴퍼니쉐이크쉑송도",
+      "amount": 50200,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "18:24:26",
+      "merchant": "광희주관",
+      "amount": 69000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "18:51:21",
+      "merchant": "광희주관",
+      "amount": 1000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "23:32:18",
+      "merchant": "X CORP. PAID FEATURES",
+      "amount": 1339,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "17:41:20",
+      "merchant": "쿠팡_쿠페이",
+      "amount": -3290,
+      "status": "취소",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "21:00:15",
+      "merchant": "GS25송도현대점",
+      "amount": 3900,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "22:56:13",
+      "merchant": "쿠팡_쿠페이",
+      "amount": -281760,
+      "status": "취소",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "10:19:53",
+      "merchant": "인터넷상거래",
+      "amount": 31500,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "10:21:02",
+      "merchant": "인터넷상거래",
+      "amount": -54000,
+      "status": "취소",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "10:22:16",
+      "merchant": "인터넷상거래",
+      "amount": 31500,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "13:05:58",
+      "merchant": "코스트코코리아",
+      "amount": 525810,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "10:22:36",
+      "merchant": "인터넷상거래",
+      "amount": 269100,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "17:39:27",
+      "merchant": "우아한형제들",
+      "amount": 26900,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "17:44:38",
+      "merchant": "우아한형제들",
+      "amount": 47000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "10:38:45",
+      "merchant": "GS25송도현대점",
+      "amount": 17000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "11:16:32",
+      "merchant": "Patreon* Membership",
+      "amount": 7429,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "11:37:42",
+      "merchant": "우아한형제들",
+      "amount": 87000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "11:49:01",
+      "merchant": "한샘푸드마켓",
+      "amount": 12660,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "11:49:53",
+      "merchant": "파리바게뜨",
+      "amount": 4200,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:25:41",
+      "merchant": "쿠팡_쿠페이",
+      "amount": 4400,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:45:51",
+      "merchant": "GS25송도현대점",
+      "amount": 8200,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:47:49",
+      "merchant": "PICKMEPICKME아이스크림",
+      "amount": 9300,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:49:09",
+      "merchant": "GS25송도현대점",
+      "amount": 15700,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "20:21:23",
+      "merchant": "MEO Blueticket",
+      "amount": 96832,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "01:18:38",
+      "merchant": "CERVEJARIA RAMIRO",
+      "amount": 144802,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "15:15:15",
+      "merchant": "NICE_통신판매",
+      "amount": 30000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "16:11:21",
+      "merchant": "스타벅스_충전",
+      "amount": 100000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "22:34:46",
+      "merchant": "한국정보통신",
+      "amount": 50500,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-28",
+      "time": "10:24:01",
+      "merchant": "인터넷상거래",
+      "amount": 54000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-28",
+      "time": "21:16:04",
+      "merchant": "GS25송도현대점",
+      "amount": 6200,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "10:43:49",
+      "merchant": "인터넷상거래",
+      "amount": 54000,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "14:33:17",
+      "merchant": "대한항공_온라인",
+      "amount": 267200,
+      "status": "승인",
+      "billDate": "2027-01-25"
+    }
+  ]
+}

@@ -488,7 +488,7 @@ class CardCycleTest(unittest.TestCase):
         self.assertIn("합산", merged[0]["source"])
 
     def test_committed_card_file_sets_the_december_bill_on_every_refresh(self):
-        for name in ("card_tx_2026-11.json", "card_tx_2026-12.json", "card_tx_2026-12-14.json"):
+        for name in ("card_tx_2026-11.json", "card_tx_2026-12.json", "card_tx_2026-12-14.json", "card_tx_2026-12-29.json"):
             path = ROOT / "data" / name
             tx = json.loads(path.read_text(encoding="utf-8"))
             self.assertRegex(tx["card"], r"^\*{4}\d{4}$")
@@ -520,9 +520,14 @@ class CardCycleTest(unittest.TestCase):
         december = next(row for row in updated["rows"] if (row["year"], row["month"]) == (2026, 12))
         self.assertEqual(december["card"], 2_448_281)
         usage = {item["billMonth"]: item for item in updated["cardCycleUsage"] if item.get("issuer", "hyundai") != "nh"}
-        self.assertEqual(usage["2027-01"]["amount"], 2_799_396)
-        self.assertEqual(usage["2027-01"]["asOf"], "2026-12-14")
+        # 12/15~12/29 승인에서 취소 세 건을 뺀 2,724,764원을 더합니다.
+        self.assertEqual(usage["2027-01"]["amount"], 5_524_160)
+        self.assertEqual(usage["2027-01"]["asOf"], "2026-12-29")
         self.assertFalse(usage["2027-01"]["complete"])
+        january = next(item for item in updated["cardCycles"] if item["billMonth"] == "2027-01" and item.get("issuer") == "hyundai")
+        self.assertEqual(january["status"], "예상")
+        self.assertEqual(january["usedSoFar"], 5_524_160)
+        self.assertEqual(january["usedAsOf"], "2026-12-29")
 
     def test_nh_one_off_total_uses_billed_amount_including_fees(self):
         from refresh_jobis import _one_off_total
