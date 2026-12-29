@@ -563,6 +563,11 @@ def _cycle_summary(
                 entry["usedSoFar"] = item.amount
                 entry["usedAsOf"] = item.as_of.isoformat() if item.as_of else ""
                 entry["usedSource"] = item.source
+            # The next bill stays the average, and the usage recorded so far is shown beside it.
+            if item is not None and step == 1 and not item.complete:
+                entry["usedSoFar"] = item.amount
+                entry["usedAsOf"] = item.as_of.isoformat() if item.as_of else ""
+                entry["usedSource"] = item.source
         out.append(entry)
     return out
 
