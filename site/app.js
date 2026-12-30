@@ -15,6 +15,7 @@ const state = {
   tab: "dashboard",
   year: null,
   detailMonth: null,
+  cardMixCategory: null,
   sales: [],
   expenses: [],
   saveMessage: "",
@@ -509,28 +510,55 @@ function cycleTable(data) {
 
 function renderCards(data) {
   const mix = data.cardMix || [];
+  const lines = data.cardMixLines || [];
   const total = mix.reduce((sum, row) => sum + row.amount, 0) || 1;
+  const selected = state.cardMixCategory;
   const body = mix.length
     ? mix
         .map(
-          (row) => `<tr>
-            <td>${esc(row.name)}</td>
+          (row) => `<tr class="mix-row ${selected === row.name ? "on" : ""}" data-mix-cat="${esc(row.name)}">
+            <td><button type="button" class="month-link">${esc(row.name)}</button></td>
             <td class="num" style="font-weight:700">${fmt(row.amount)}</td>
             <td class="num">${((row.amount / total) * 100).toFixed(1)}%</td>
           </tr>`
         )
         .join("")
     : '<tr><td colspan="3" class="empty">카드 구성이 없습니다.</td></tr>';
+  const shown = selected ? lines.filter((row) => row.category === selected) : lines;
+  const detail = lines.length
+    ? `<div class="toolbar">
+        <button type="button" class="btn ${selected ? "btn-g" : "btn-p"}" data-mix-cat="">전체 ${lines.length}건</button>
+        ${selected ? `<span class="cf-note" style="margin:0">${esc(selected)} ${shown.length}건</span>` : ""}
+      </div>
+      <div class="tbl-wrap"><table class="cf detail">
+        <tr><th style="text-align:left">날짜</th><th style="text-align:left">가맹점</th><th style="text-align:left">분류</th><th class="num">금액</th></tr>
+        ${shown
+          .map(
+            (row) => `<tr>
+              <td>${esc(row.date)}${row.time ? " " + esc(row.time) : ""}</td>
+              <td>${esc(row.merchant)}${row.amount < 0 || row.status === "취소" ? " · 취소" : ""}</td>
+              <td>${esc(row.category)}</td>
+              <td class="${cls(row.amount)}">${fmt(row.amount)}</td>
+            </tr>`
+          )
+          .join("")}
+        <tr class="row-sum"><td colspan="3">합계</td><td class="num">${fmt(shown.reduce((sum, row) => sum + row.amount, 0))}</td></tr>
+      </table></div>`
+    : "";
+  const note = lines.length
+    ? "분류를 누르면 그 분류의 건별 내역만 봅니다. 해외 결제는 원화 환산 금액입니다."
+    : `${(data.cardMixMonth || "") === String(data.asOf || "").slice(0, 7) ? "이번 달 이용 금액입니다." : "지난달 승인 금액입니다."} 취소는 제외하고, 해외 결제는 원화 환산 금액을 씁니다.`;
   return `${cycleTable(data)}
     <div class="cf-card">
       <h2>${esc(data.cardMixMonth || "")} 카드 구성 <span class="file-tag">${esc(data.cardMixSource || "자비스 카드매입")}</span></h2>
-      <p class="cf-note">${(data.cardMixMonth || "") === String(data.asOf || "").slice(0, 7) ? "이번 달 이용 금액입니다." : "지난달 승인 금액입니다."} 취소는 제외하고, 해외 결제는 원화 환산 금액을 씁니다.</p>
+      <p class="cf-note">${note}</p>
       ${data.cardMixNote ? `<p class="cf-note">${esc(data.cardMixNote)}</p>` : ""}
       <div class="tbl-wrap"><table class="cf">
         <tr><th style="text-align:left">분류</th><th class="num">금액</th><th class="num">비중</th></tr>
         ${body}
         <tr class="row-sum"><td class="sticky-col">합계</td><td class="num">${fmt(mix.reduce((sum, row) => sum + row.amount, 0))}</td><td class="num">100%</td></tr>
       </table></div>
+      ${detail ? `<h3 class="mix-detail-title">건별 내역</h3>${detail}` : ""}
     </div>`;
 }
 
@@ -578,6 +606,13 @@ function render(data) {
   body.querySelectorAll("[data-month]").forEach((button) => {
     button.onclick = () => {
       state.detailMonth = Number(button.dataset.month);
+      render(data);
+    };
+  });
+  body.querySelectorAll("[data-mix-cat]").forEach((button) => {
+    button.onclick = () => {
+      const name = button.dataset.mixCat || "";
+      state.cardMixCategory = !name || state.cardMixCategory === name ? null : name;
       render(data);
     };
   });
