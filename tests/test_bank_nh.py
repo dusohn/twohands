@@ -533,6 +533,9 @@ class CardCycleTest(unittest.TestCase):
         self.assertEqual(january["status"], "예상")
         self.assertEqual(january["usedSoFar"], 5_524_160)
         self.assertEqual(january["usedAsOf"], "2026-12-29")
+        self.assertFalse(any(item["category"] == "미분류" and "쿠팡" in item["merchant"] for item in updated["cardMixLines"]))
+        coupang = next(item for item in updated["cardMix"] if item["name"] == "쿠팡")
+        self.assertEqual(coupang["amount"], sum(item["amount"] for item in updated["cardMixLines"] if item["category"] == "쿠팡"))
 
     def test_nh_one_off_total_uses_billed_amount_including_fees(self):
         from refresh_jobis import _one_off_total
