@@ -316,69 +316,65 @@
   },
   "cardMix": [
     {
-      "name": "항공사",
-      "amount": 6291600
+      "name": "미분류",
+      "amount": 4017369
     },
     {
-      "name": "PG쇼핑몰",
-      "amount": 495960
-    },
-    {
-      "name": "정육점",
-      "amount": 326000
-    },
-    {
-      "name": "일반한식",
-      "amount": 189000
-    },
-    {
-      "name": "슈퍼마켓",
-      "amount": 154490
-    },
-    {
-      "name": "전화요금/통신비",
-      "amount": 124970
-    },
-    {
-      "name": "커피숍",
-      "amount": 90000
-    },
-    {
-      "name": "일식",
-      "amount": 63000
-    },
-    {
-      "name": "중국식",
-      "amount": 63000
-    },
-    {
-      "name": "컴퓨터소프트웨어매장",
-      "amount": 61962
-    },
-    {
-      "name": "편의점",
-      "amount": 56000
-    },
-    {
-      "name": "제과점",
-      "amount": 42900
-    },
-    {
-      "name": "기타식품",
-      "amount": 19800
+      "name": "대형할인매장",
+      "amount": 525810
     },
     {
       "name": "백화점",
-      "amount": 12000
+      "amount": 456200
+    },
+    {
+      "name": "항공사",
+      "amount": 267200
+    },
+    {
+      "name": "일식",
+      "amount": 212000
+    },
+    {
+      "name": "PG쇼핑몰",
+      "amount": 143060
+    },
+    {
+      "name": "일반주점",
+      "amount": 126500
+    },
+    {
+      "name": "편의점",
+      "amount": 107700
+    },
+    {
+      "name": "슈퍼마켓",
+      "amount": 83300
+    },
+    {
+      "name": "컴퓨터소프트웨어매장",
+      "amount": 61642
+    },
+    {
+      "name": "기타식품",
+      "amount": 36100
+    },
+    {
+      "name": "중국식",
+      "amount": 20000
+    },
+    {
+      "name": "커피숍",
+      "amount": 8600
     },
     {
       "name": "디지털 어플 (게임제외)",
-      "amount": 1356
+      "amount": 1339
     }
   ],
-  "cardMixMonth": "2026-11",
-  "cardMixSource": "현대카드 매출내역",
-  "cardMixNote": "11월 25일 결제 예정 6,534,400원, 12월 25일 결제 예정 1,457,638원입니다. 11월 17일에 450,600원을 선결제해서 통장에서 이미 나갔습니다.",
+  "cardMixMonth": "2026-12",
+  "cardMixSource": "현대카드 사용내역",
+  "cardMixNote": "12월 사용내역 76건입니다. 취소는 음수로 넣었습니다.",
   "cardAsOf": "2026-11-24",
   "cardFallback": true,
   "cardCycleUsage": [
@@ -423,7 +419,7 @@
       "to": "2026-12-02"
     }
   ],
-  "updatedAt": "2026-12-30T07:18:05+09:00",
+  "updatedAt": "2026-12-30T12:28:44+09:00",
   "assumptions": [
     "통장 잔액과 통장 입출금은 농협 법인통장(****6481) 빠른조회입니다. 자비스의 통장 숫자는 쓰지 않습니다.",
     "카드 사용액은 자비스 카드 내역입니다. 자비스를 읽지 못하면 마지막으로 저장한 카드 금액을 유지합니다.",
@@ -1883,6 +1879,616 @@
           "note": "12/03~1/02 사용분 · 28일 출금 · 예상"
         }
       ]
+    }
+  ],
+  "cardMixLines": [
+    {
+      "date": "2026-12-01",
+      "time": "16:11:06",
+      "merchant": "나이스 - 쿠팡",
+      "category": "PG쇼핑몰",
+      "amount": 28940,
+      "status": "정상"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "19:35:26",
+      "merchant": "KCP - 쿠팡페이 주식회사",
+      "category": "PG쇼핑몰",
+      "amount": 28900,
+      "status": "정상"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "13:15:45",
+      "merchant": "(주)다날 - 카카오",
+      "category": "PG쇼핑몰",
+      "amount": 32960,
+      "status": "정상"
+    },
+    {
+      "date": "2026-12-03",
+      "time": "16:00:57",
+      "merchant": "나이스 - 쿠팡",
+      "category": "PG쇼핑몰",
+      "amount": 26760,
+      "status": "정상"
+    },
+    {
+      "date": "2026-12-03",
+      "time": "16:46:21",
+      "merchant": "KCP - 쿠팡페이 주식회사",
+      "category": "PG쇼핑몰",
+      "amount": 14400,
+      "status": "정상"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "17:57:53",
+      "merchant": "투썸플레이스교대역점",
+      "category": "커피숍",
+      "amount": 8600,
+      "status": "정상"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "22:27:37",
+      "merchant": "삼풍치킨",
+      "category": "일반주점",
+      "amount": 70500,
+      "status": "정상"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "11:17:04",
+      "merchant": "KCP - Apple",
+      "category": "PG쇼핑몰",
+      "amount": 11100,
+      "status": "정상"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "19:49:44",
+      "merchant": "올드타운송도점",
+      "category": "일식",
+      "amount": 212000,
+      "status": "정상"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "20:01:07",
+      "merchant": "베이커리율교P3120",
+      "category": "기타식품",
+      "amount": 36100,
+      "status": "정상"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "20:47:30",
+      "merchant": "김정훈선술집",
+      "category": "일반주점",
+      "amount": 56000,
+      "status": "정상"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "21:17:19",
+      "merchant": "GS25송도현대점",
+      "category": "편의점",
+      "amount": 16400,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-06",
+      "time": "14:44:42",
+      "merchant": "커피화코지점",
+      "category": "미분류",
+      "amount": 22800,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-09",
+      "time": "08:19:17",
+      "merchant": "한국정보통신",
+      "category": "미분류",
+      "amount": 45810,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "09:36:37",
+      "merchant": "TEMU.COM",
+      "category": "미분류",
+      "amount": 32816,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "12:24:46",
+      "merchant": "칭칭차이나",
+      "category": "중국식",
+      "amount": 20000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "15:00:49",
+      "merchant": "Apple",
+      "category": "미분류",
+      "amount": 20900,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "17:46:35",
+      "merchant": "개성손만두",
+      "category": "미분류",
+      "amount": 38000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "21:25:41",
+      "merchant": "양계장집아들",
+      "category": "미분류",
+      "amount": 16900,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "21:38:23",
+      "merchant": "GS25송도현대점",
+      "category": "편의점",
+      "amount": 26700,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "01:09:51",
+      "merchant": "SKT",
+      "category": "미분류",
+      "amount": 124970,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "14:01:34",
+      "merchant": "논뜰애밥상",
+      "category": "미분류",
+      "amount": 49000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "14:13:11",
+      "merchant": "PIM카페",
+      "category": "미분류",
+      "amount": 29000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "18:50:39",
+      "merchant": "타펠룬데에프엔비",
+      "category": "미분류",
+      "amount": 178000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "08:58:43",
+      "merchant": "Netflix",
+      "category": "미분류",
+      "amount": 7000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "11:39:08",
+      "merchant": "쿠팡_쿠페이",
+      "category": "미분류",
+      "amount": 2177600,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "13:28:17",
+      "merchant": "TeslaKorea_운영",
+      "category": "미분류",
+      "amount": 9900,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-15",
+      "time": "13:24:10",
+      "merchant": "쿠팡_쿠페이",
+      "category": "미분류",
+      "amount": 25800,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-15",
+      "time": "17:14:26",
+      "merchant": "CURSOR, AI POWERED IDE",
+      "category": "컴퓨터소프트웨어매장",
+      "amount": 31566,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-15",
+      "time": "21:58:33",
+      "merchant": "쿠팡_쿠페이",
+      "category": "미분류",
+      "amount": 26260,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-16",
+      "time": "21:23:42",
+      "merchant": "GS25송도현대점",
+      "category": "편의점",
+      "amount": 13600,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "18:48:42",
+      "merchant": "ANTHROPIC* CLAUDE SUB",
+      "category": "컴퓨터소프트웨어매장",
+      "amount": 30076,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "20:08:24",
+      "merchant": "현대아울렛송도점",
+      "category": "백화점",
+      "amount": 215600,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "20:39:14",
+      "merchant": "포토이즘박스송도트리플점",
+      "category": "미분류",
+      "amount": 12000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-18",
+      "time": "19:21:45",
+      "merchant": "마포서서갈비구월직영점",
+      "category": "미분류",
+      "amount": 80600,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "08:49:25",
+      "merchant": "한국정보통신",
+      "category": "미분류",
+      "amount": 54400,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "12:24:09",
+      "merchant": "한샘푸드마켓",
+      "category": "슈퍼마켓",
+      "amount": 70640,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "12:49:34",
+      "merchant": "우아한형제들",
+      "category": "미분류",
+      "amount": 87000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "12:54:28",
+      "merchant": "우아한형제들",
+      "category": "미분류",
+      "amount": 54000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "19:23:51",
+      "merchant": "현대아울렛송도점",
+      "category": "백화점",
+      "amount": 112800,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "19:28:21",
+      "merchant": "이니시스",
+      "category": "미분류",
+      "amount": 4000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "19:52:04",
+      "merchant": "현대아울렛송도점",
+      "category": "백화점",
+      "amount": 8800,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "20:01:09",
+      "merchant": "현대아울렛송도점",
+      "category": "백화점",
+      "amount": 119000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "20:19:58",
+      "merchant": "ZARA",
+      "category": "미분류",
+      "amount": 91000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "20:32:13",
+      "merchant": "빅바이트컴퍼니쉐이크쉑송도",
+      "category": "미분류",
+      "amount": 50200,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "18:24:26",
+      "merchant": "광희주관",
+      "category": "미분류",
+      "amount": 69000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "18:51:21",
+      "merchant": "광희주관",
+      "category": "미분류",
+      "amount": 1000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "23:32:18",
+      "merchant": "X CORP. PAID FEATURES",
+      "category": "디지털 어플 (게임제외)",
+      "amount": 1339,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "17:41:20",
+      "merchant": "쿠팡_쿠페이",
+      "category": "미분류",
+      "amount": -3290,
+      "status": "취소"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "21:00:15",
+      "merchant": "GS25송도현대점",
+      "category": "편의점",
+      "amount": 3900,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "22:56:13",
+      "merchant": "쿠팡_쿠페이",
+      "category": "미분류",
+      "amount": -281760,
+      "status": "취소"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "10:19:53",
+      "merchant": "인터넷상거래",
+      "category": "미분류",
+      "amount": 31500,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "10:21:02",
+      "merchant": "인터넷상거래",
+      "category": "미분류",
+      "amount": -54000,
+      "status": "취소"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "10:22:16",
+      "merchant": "인터넷상거래",
+      "category": "미분류",
+      "amount": 31500,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "13:05:58",
+      "merchant": "코스트코코리아",
+      "category": "대형할인매장",
+      "amount": 525810,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "10:22:36",
+      "merchant": "인터넷상거래",
+      "category": "미분류",
+      "amount": 269100,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "17:39:27",
+      "merchant": "우아한형제들",
+      "category": "미분류",
+      "amount": 26900,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "17:44:38",
+      "merchant": "우아한형제들",
+      "category": "미분류",
+      "amount": 47000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "10:38:45",
+      "merchant": "GS25송도현대점",
+      "category": "편의점",
+      "amount": 17000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "11:16:32",
+      "merchant": "Patreon* Membership",
+      "category": "미분류",
+      "amount": 7429,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "11:37:42",
+      "merchant": "우아한형제들",
+      "category": "미분류",
+      "amount": 87000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "11:49:01",
+      "merchant": "한샘푸드마켓",
+      "category": "슈퍼마켓",
+      "amount": 12660,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "11:49:53",
+      "merchant": "파리바게뜨",
+      "category": "미분류",
+      "amount": 4200,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:25:41",
+      "merchant": "쿠팡_쿠페이",
+      "category": "미분류",
+      "amount": 4400,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:45:51",
+      "merchant": "GS25송도현대점",
+      "category": "편의점",
+      "amount": 8200,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:47:49",
+      "merchant": "PICKMEPICKME아이스크림",
+      "category": "미분류",
+      "amount": 9300,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:49:09",
+      "merchant": "GS25송도현대점",
+      "category": "편의점",
+      "amount": 15700,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "20:21:23",
+      "merchant": "MEO Blueticket",
+      "category": "미분류",
+      "amount": 96832,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "01:18:38",
+      "merchant": "CERVEJARIA RAMIRO",
+      "category": "미분류",
+      "amount": 144802,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "15:15:15",
+      "merchant": "NICE_통신판매",
+      "category": "미분류",
+      "amount": 30000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "16:11:21",
+      "merchant": "스타벅스_충전",
+      "category": "미분류",
+      "amount": 100000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "22:34:46",
+      "merchant": "한국정보통신",
+      "category": "미분류",
+      "amount": 50500,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-28",
+      "time": "10:24:01",
+      "merchant": "인터넷상거래",
+      "category": "미분류",
+      "amount": 54000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-28",
+      "time": "21:16:04",
+      "merchant": "GS25송도현대점",
+      "category": "편의점",
+      "amount": 6200,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "10:43:49",
+      "merchant": "인터넷상거래",
+      "category": "미분류",
+      "amount": 54000,
+      "status": "승인"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "14:33:17",
+      "merchant": "대한항공_온라인",
+      "category": "항공사",
+      "amount": 267200,
+      "status": "승인"
     }
   ]
 }

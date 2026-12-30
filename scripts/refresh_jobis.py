@@ -232,7 +232,76 @@ def forecast_document(
     updated["actuals"] = months
     updated["balances"] = {f"{year}-{month:02d}": amount for (year, month), amount in sorted(balances.items())}
     updated["rows"] = forecast["rows"]
+    mix = _card_mix_from_files(card_tx_docs, as_of)
+    if mix is not None:
+        updated.update(mix)
     return updated
+
+
+def _card_mix_from_files(docs: list[dict] | None, as_of: date) -> dict | None:
+    """Latest month's Hyundai usage, as category totals and the transactions behind them.
+
+    The month is the latest transaction month that is not after the bank date.
+    The same date, time, merchant, and amount counts once. A missing category
+    is shown as 미분류. Cancels stay in as negative amounts.
+    """
+    if docs is None:
+        docs = load_card_transactions()
+    if not docs:
+        return None
+    unique: dict[tuple, dict] = {}
+    merchant_categories: dict[str, set[str]] = defaultdict(set)
+    for doc in docs:
+        for tx in doc.get("transactions") or []:
+            raw = str(tx.get("date") or "")
+            amount = tx.get("amount")
+            if not _valid_date(raw) or isinstance(amount, bool) or not isinstance(amount, int):
+                continue
+            key = (raw, str(tx.get("time") or ""), str(tx.get("merchant") or ""), amount)
+            unique[key] = tx
+            category = str(tx.get("category") or "").strip()
+            merchant = str(tx.get("merchant") or "").strip()
+            if category and merchant:
+                merchant_categories[merchant].add(category)
+    limit = f"{as_of.year}-{as_of.month:02d}"
+    months = sorted({str(tx.get("date") or "")[:7] for tx in unique.values() if str(tx.get("date") or "")[:7] <= limit})
+    if not months:
+        return None
+    month = months[-1]
+    lines = []
+    for tx in unique.values():
+        if str(tx.get("date") or "")[:7] != month:
+            continue
+        category = str(tx.get("category") or "").strip()
+        if not category:
+            known = merchant_categories.get(str(tx.get("merchant") or "").strip()) or set()
+            category = next(iter(known)) if len(known) == 1 else "미분류"
+        lines.append(
+            {
+                "date": str(tx.get("date") or ""),
+                "time": str(tx.get("time") or ""),
+                "merchant": str(tx.get("merchant") or ""),
+                "category": category,
+                "amount": int(tx["amount"]),
+                "status": str(tx.get("status") or ""),
+            }
+        )
+    lines.sort(key=lambda item: (item["date"], item["time"], item["merchant"], item["amount"]))
+    totals: dict[str, int] = defaultdict(int)
+    for item in lines:
+        totals[item["category"]] += item["amount"]
+    mix = [
+        {"name": name, "amount": amount}
+        for name, amount in sorted(totals.items(), key=lambda item: item[1], reverse=True)
+        if amount
+    ]
+    return {
+        "cardMix": mix,
+        "cardMixLines": lines,
+        "cardMixMonth": month,
+        "cardMixSource": "현대카드 사용내역",
+        "cardMixNote": f"{int(month[5:7])}월 사용내역 {len(lines)}건입니다. 취소는 음수로 넣었습니다.",
+    }
 
 
 def save_plans(payload: dict) -> dict:

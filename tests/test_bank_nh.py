@@ -154,8 +154,13 @@ class RefreshTest(unittest.TestCase):
         # the average of the Aug, Sep, Oct bills paid from the bank.
         self.assertEqual(updated["currentMonthCard"], 5_391_204)
         self.assertEqual(updated["baseExpense"], 5_391_204)
-        self.assertEqual(sum(item["amount"] for item in updated["cardMix"]), 7_992_038)
-        self.assertIn("6,534,400", updated["cardMixNote"])
+        november_lines = [item for item in updated["cardMixLines"] if item["date"].startswith("2026-11")]
+        self.assertEqual(updated["cardMixMonth"], "2026-11")
+        self.assertEqual(sum(item["amount"] for item in updated["cardMix"]), sum(item["amount"] for item in november_lines))
+        # 11월 매출 8,263,068원에서 11월 29일 이니시스 취소 34,047원을 뺍니다.
+        self.assertEqual(sum(item["amount"] for item in updated["cardMix"]), 8_229_021)
+        self.assertTrue(november_lines)
+        self.assertNotIn("5810", json.dumps(updated["cardMixLines"], ensure_ascii=False))
         self.assertNotIn("자비스 숫자로", " ".join(updated["assumptions"]))
         self.assertIn(updated["depletion"]["year"], (2029,))
 
@@ -201,8 +206,8 @@ class RefreshTest(unittest.TestCase):
         self.assertFalse(updated["cardFallback"])
         self.assertEqual(updated["source"], "농협 통장 · 자비스 카드")
         self.assertEqual(updated["cardAsOf"], "2026-11-25")
-        self.assertEqual(updated["cardMixSource"], "자비스 카드매입")
-        self.assertEqual(updated["cardMixNote"], "")
+        self.assertEqual(updated["cardMixSource"], "현대카드 사용내역")
+        self.assertTrue(updated["cardMixLines"])
         november = next(row for row in updated["actuals"] if row["month"] == 11)
         self.assertEqual(november["card"], 8_100_000)
         self.assertEqual(november["bankIn"], 61_600_000)
