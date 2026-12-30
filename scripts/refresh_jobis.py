@@ -276,6 +276,8 @@ def _card_mix_from_files(docs: list[dict] | None, as_of: date) -> dict | None:
         if not category:
             known = merchant_categories.get(str(tx.get("merchant") or "").strip()) or set()
             category = next(iter(known)) if len(known) == 1 else "미분류"
+        if category == "미분류" and "쿠팡" in str(tx.get("merchant") or ""):
+            category = "쿠팡"
         lines.append(
             {
                 "date": str(tx.get("date") or ""),
