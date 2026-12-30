@@ -536,6 +536,9 @@ class CardCycleTest(unittest.TestCase):
         self.assertFalse(any(item["category"] == "미분류" and "쿠팡" in item["merchant"] for item in updated["cardMixLines"]))
         coupang = next(item for item in updated["cardMix"] if item["name"] == "쿠팡")
         self.assertEqual(coupang["amount"], sum(item["amount"] for item in updated["cardMixLines"] if item["category"] == "쿠팡"))
+        self.assertFalse(any(item["category"] == "미분류" and "우아한형제들" in item["merchant"] for item in updated["cardMixLines"]))
+        woowa = next(item for item in updated["cardMix"] if item["name"] == "우아한형제들")
+        self.assertEqual(woowa["amount"], sum(item["amount"] for item in updated["cardMixLines"] if item["category"] == "우아한형제들"))
 
     def test_nh_one_off_total_uses_billed_amount_including_fees(self):
         from refresh_jobis import _one_off_total
